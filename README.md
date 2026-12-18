@@ -1,34 +1,25 @@
 # Protocolo: Estrella Polar
 
-Una pequeña aventura de Navidad hecha para ella. Es una página estática: no necesita instalar dependencias ni tener servidor propio.
+Una aventura navideña jugable desde el navegador, sin instalar nada ni desplazarse por una página larga. Las escenas llenan la pantalla y cambian con transiciones cinematográficas; el avance de las cinco misiones se guarda en el navegador.
 
-## Vista previa
+## Controles
 
-Abre index.html en un navegador moderno. La misión, sus controles y la música de campanitas funcionan sin descargar recursos externos. Para comprobar la publicación, súbela a GitHub Pages y abre el enlace desde el celular.
+- **Música:** melodía suave de campanas, activada solo al tocar el botón.
+- **Nieve:** se puede encender y apagar.
+- **Diálogo inferior:** Chamber y Fade acompañan cada escena; avanza sus mensajes con la flecha.
+- **Mini misiones:** parejas, puntería sin cronómetro, paleta creativa, memoria de secuencia y árbol de deseos.
 
-## Personalizarla
+## Personalización
 
-Edita content.js:
+Edita `content.js` para poner el nombre de ella, el tuyo, deseos y la carta final. Cuando tengas fotos, jugadas, dibujos o música, guarda los archivos en `assets/photos/`, `assets/clips/`, `assets/art/` y `assets/music/`. Las carpetas están preparadas para ampliar el juego con sus recuerdos reales.
 
-- Cambia recipient y sender por los nombres o apodos que quieras usar.
-- Completa los gustos, los textos, los deseos y los diálogos del mini Chamber.
-- Cambia musicSrc por assets/music/tu-cancion.mp3 para usar una canción elegida. Si lo dejas vacío, se reproduce una melodía suave de campanitas al tocar el botón de música.
-- Reemplaza src vacío en photos, clips y artworks por rutas de tus archivos.
+Los retratos pixel art de Fade y Chamber se incluyeron a partir de las imágenes suministradas para esta página. El crédito a 9NATTAN aparece en la banda de conversación.
 
-Guarda los archivos aquí:
+## Archivos principales
 
-- assets/photos/ para fotos .jpg, .png o .webp
-- assets/clips/ para jugadas .mp4 o .webm
-- assets/art/ para dibujos .jpg, .png o .webp
-- assets/music/ para una canción .mp3, .ogg o .wav
+- `index.html`: estructura del juego y controles en pantalla.
+- `cinema.css`: escenas, HUD, animaciones y ajustes para móvil y PC.
+- `game.js`: minijuegos, transiciones, diálogos y progreso guardado.
+- `content.js`: nombres, deseos y dedicatoria personalizable.
 
-Usa clips cortos y comprime las imágenes grandes para que carguen bien con datos móviles. Las galerías muestran espacios de ejemplo hasta que agregues rutas reales.
-
-## Publicarla con GitHub Pages
-
-1. Crea un repositorio público en GitHub y sube el contenido de esta carpeta (incluidos index.html, styles.css, app.js, content.js y assets/).
-2. En el repositorio, abre Settings → Pages.
-3. En Build and deployment, selecciona Deploy from a branch, elige main y / (root), y guarda.
-4. GitHub mostrará el enlace publicado en esa misma sección.
-
-Quien tenga el enlace podrá abrir el sitio y los archivos que forman sus galerías. La misión guarda sus estrellas en el navegador de cada visitante.
+Publica esta carpeta en la raíz de un repositorio de GitHub y activa GitHub Pages desde `Settings → Pages` para compartir el enlace.

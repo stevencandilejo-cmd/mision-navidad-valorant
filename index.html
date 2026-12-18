@@ -2,269 +2,59 @@
 <html lang="es">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#090d1b">
-  <meta name="description" content="Una misión navideña, hecha con cariño para una agente muy especial.">
-  <title>Protocolo: Estrella Polar — una misión para ti</title>
-  <link rel="stylesheet" href="styles.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#080b18">
+  <meta name="description" content="Una aventura navideña en dúo, hecha con cariño.">
+  <title>Protocolo Estrella Polar · Misión en dúo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="cinema.css">
   <script src="content.js" defer></script>
-  <script src="app.js" defer></script>
+  <script src="game.js" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#contenido">Saltar al contenido</a>
-  <div class="reading-progress" aria-hidden="true"><span id="readingProgress"></span></div>
-  <div class="ambient ambient-grid" aria-hidden="true"></div>
-  <div class="ambient ambient-glow ambient-glow--one" aria-hidden="true"></div>
-  <div class="ambient ambient-glow ambient-glow--two" aria-hidden="true"></div>
-  <div class="starfield" id="starfield" aria-hidden="true"></div>
-  <div class="snow-layer" id="snowLayer" aria-hidden="true"></div>
+  <div class="game-shell" id="gameShell">
+    <div class="world world--stars" id="starfield" aria-hidden="true"></div>
+    <div class="world world--aurora" aria-hidden="true"></div>
+    <div class="world world--snow" id="snowfield" aria-hidden="true"></div>
+    <div class="world world--vignette" aria-hidden="true"></div>
 
-  <header class="topbar">
-    <a class="brand" href="#inicio" aria-label="Protocolo Estrella Polar, volver al inicio">
-      <span class="brand-mark" aria-hidden="true">✦</span>
-      <span class="brand-copy"><strong>PROTOCOLO</strong><small>ESTRELLA POLAR</small></span>
-    </a>
-    <nav class="main-nav" aria-label="Navegación principal">
-      <a href="#missionBoard">La misión</a>
-      <a href="#finalGift">La sorpresa</a>
-    </nav>
-    <div class="top-controls" aria-label="Controles de ambiente">
-      <button class="icon-button" id="musicToggle" type="button" aria-pressed="false" aria-label="Activar música">
-        <span class="control-icon" aria-hidden="true">♫</span><span class="control-label">Música</span>
-      </button>
-      <button class="icon-button" id="snowToggle" type="button" aria-pressed="true" aria-label="Apagar la nieve">
-        <span class="control-icon" aria-hidden="true">❄</span><span class="control-label">Nieve</span>
-      </button>
-      <button class="icon-button" id="lightsToggle" type="button" aria-pressed="true" aria-label="Apagar las luces">
-        <span class="control-icon" aria-hidden="true">✧</span><span class="control-label">Luces</span>
-      </button>
-    </div>
-  </header>
-
-  <main id="contenido">
-    <section class="hero page-shell" id="inicio" aria-labelledby="heroTitle">
-      <div class="hero-copy">
-        <p class="eyebrow"><span class="eyebrow-dot"></span> REGALO DE NAVIDAD <span class="eyebrow-rule"></span> 2026</p>
-        <h1 id="heroTitle">UNA MISIÓN<br><span>HECHA PARA TI</span></h1>
-        <p class="hero-lede">Para alguien que hace que cada partida, dibujo y pequeño momento se sienta un poco más especial.</p>
-        <div class="hero-meta">
-          <span class="meta-chip"><span aria-hidden="true">✦</span> 5 recuerdos por descubrir</span>
-          <span class="meta-chip"><span aria-hidden="true">♡</span> 1 sorpresa al final</span>
-        </div>
-        <div class="hero-actions">
-          <a class="button button-primary" href="#missionBoard">
-            <span>Comenzar aventura</span><span class="button-arrow" aria-hidden="true">↗</span>
-          </a>
-          <span class="hero-note"><span class="status-dot"></span> MISIÓN DISPONIBLE · SOLO PARA TI</span>
-        </div>
-        <div class="hero-bottomline">
-          <span>ARCHIVO N.º NV-25</span><span>UNA HISTORIA PEQUEÑA, UN CARIÑO ENORME</span>
-        </div>
+    <header class="hud-top">
+      <a class="game-brand" href="#inicio" id="brandLink" aria-label="Volver al inicio de la misión">
+        <span class="brand-emblem" aria-hidden="true"><i></i><b>✦</b></span>
+        <span><strong>PROTOCOLO</strong><small>ESTRELLA POLAR</small></span>
+      </a>
+      <div class="hud-center"><span class="status-led"></span><span id="hudStatus">SEÑAL ESTABLE</span><span class="hud-divider"></span><span id="hudChapter">INVIERNO · 2026</span></div>
+      <div class="hud-actions">
+        <div class="mission-progress" aria-label="Progreso de misión"><span id="progressLabel">00 / 05</span><div class="progress-pips" id="progressPips"></div></div>
+        <button class="hud-button" id="musicToggle" type="button" aria-label="Activar música" aria-pressed="false"><span aria-hidden="true">♫</span><i class="music-bars" aria-hidden="true"><b></b><b></b><b></b><b></b></i></button>
+        <button class="hud-button" id="snowToggle" type="button" aria-label="Apagar nieve" aria-pressed="true"><span aria-hidden="true">❄</span></button>
       </div>
+    </header>
 
-      <div class="hero-visual">
-        <div class="visual-ring visual-ring--outer" aria-hidden="true"></div>
-        <div class="visual-ring visual-ring--inner" aria-hidden="true"></div>
-        <div class="visual-glint visual-glint--one" aria-hidden="true">✦</div>
-        <div class="visual-glint visual-glint--two" aria-hidden="true">✧</div>
-        <div class="visual-corner visual-corner--tl" aria-hidden="true"></div>
-        <div class="visual-corner visual-corner--br" aria-hidden="true"></div>
-        <div class="agent-card">
-          <div class="agent-card-top"><span>AGENTE INVITADO · CHAMBER</span><span class="agent-rank">NV–01</span></div>
-          <div class="agent-art-wrap">
-            <svg class="agent-art" viewBox="0 0 520 590" role="img" aria-labelledby="agentTitle agentDesc">
-              <title id="agentTitle">Mini Chamber de invierno</title>
-              <desc id="agentDesc">Ilustración original estilo chibi de Chamber con traje oscuro, cabello rubio, lentes dorados y un detalle navideño.</desc>
-              <defs>
-                <radialGradient id="portal" cx="50%" cy="39%" r="66%">
-                  <stop offset="0" stop-color="#263d60"/>
-                  <stop offset=".65" stop-color="#141d36"/>
-                  <stop offset="1" stop-color="#0d1325"/>
-                </radialGradient>
-                <linearGradient id="jacket" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0" stop-color="#536178"/>
-                  <stop offset=".48" stop-color="#26344a"/>
-                  <stop offset="1" stop-color="#111927"/>
-                </linearGradient>
-                <linearGradient id="scarf" x1="0" y1="0" x2="1" y2="0">
-                  <stop offset="0" stop-color="#e9bd76"/>
-                  <stop offset="1" stop-color="#fff0bd"/>
-                </linearGradient>
-                <filter id="softGlow" x="-50%" y="-50%" width="200%" height="200%">
-                  <feGaussianBlur stdDeviation="9" result="blur"/>
-                  <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
-                </filter>
-              </defs>
-              <circle cx="260" cy="283" r="218" fill="url(#portal)" stroke="#456177" stroke-opacity=".4"/>
-              <circle cx="260" cy="283" r="191" fill="none" stroke="#a4f2e2" stroke-opacity=".18" stroke-dasharray="2 10"/>
-              <path d="M94 463c28-83 74-114 166-114s137 30 166 114" fill="#0a1120" opacity=".72"/>
-              <path d="M99 465h326" stroke="#8beadd" stroke-opacity=".45"/>
-              <path d="M126 403c22-41 54-68 94-80l40 50 39-50c40 12 72 39 95 80l-23 105H149z" fill="url(#jacket)" stroke="#d6b26d" stroke-opacity=".62" stroke-width="3"/>
-              <path d="m220 323 40 50-35 46-25-76zm80 0-40 50 35 46 25-76z" fill="#dce4e9" opacity=".92"/>
-              <path d="M207 357c19 17 39 25 53 25s34-8 53-25l15 30c-19 27-42 41-68 41s-49-14-68-41z" fill="#ad3147"/>
-              <path d="m253 406 7 15 8-15 8 83-16 17-16-17z" fill="#b32e43" stroke="#f0bd78" stroke-width="2"/>
-              <path d="m253 410-9 92h-50l14-90zm31 0 45 92h-52l-27-92z" fill="#202b40" stroke="#76849b" stroke-width="2"/>
-              <path d="M185 491h63v21h-79q-3-14 16-21m73 0h60q20 7 17 21h-79z" fill="#0c1221" stroke="#667087" stroke-width="2"/>
-              <path d="M183 344c-31-25-45-58-42-98l21-44c20-27 52-44 96-44s76 17 96 44l21 44c3 40-11 73-42 98l-33-29c16-21 20-43 12-65-11-28-28-43-54-43s-43 15-54 43c-8 22-4 44 12 65z" fill="#263247" stroke="#7d8998" stroke-width="3"/>
-              <path d="M171 242c12-74 41-111 87-111s75 37 87 111l-27-10c-15-25-35-38-60-38s-45 13-60 38z" fill="#d2bc8f"/>
-              <path d="M190 218c14-48 38-73 72-73 30 0 53 18 69 55-31-16-62-20-95-11-16 5-31 14-46 29z" fill="#b59e73"/>
-              <path d="M198 241c13-34 34-51 62-51s49 17 62 51c-8 47-29 72-62 72s-54-25-62-72z" fill="#ddb49f" stroke="#f0d0bc" stroke-width="3"/>
-              <path d="M220 253h12m55 0h12" stroke="#263246" stroke-linecap="round" stroke-width="4"/>
-              <rect x="207" y="239" width="47" height="31" rx="9" fill="#142033" fill-opacity=".32" stroke="#e5c47e" stroke-width="4"/>
-              <rect x="266" y="239" width="47" height="31" rx="9" fill="#142033" fill-opacity=".32" stroke="#e5c47e" stroke-width="4"/>
-              <path d="M254 249h12" stroke="#e5c47e" stroke-width="4"/>
-              <path d="M246 282q14 11 28 0" fill="none" stroke="#8e3d52" stroke-linecap="round" stroke-width="3"/>
-              <path d="M138 212q23 8 43 0m158 0q20 8 43 0" fill="none" stroke="#a52c42" stroke-width="8"/>
-              <circle cx="188" cy="348" r="8" fill="#f4d486" stroke="#fff0bd" stroke-width="2"/>
-              <path d="m138 212-20 30 24 4m240-34 20 30-24 4" fill="#27364d" stroke="#d6b26d" stroke-width="3"/>
-              <path d="m260 75 11 29 30 1-24 18 8 29-25-17-25 17 8-29-24-18 30-1z" fill="#ffe4a7" filter="url(#softGlow)"/>
-              <circle cx="122" cy="157" r="4" fill="#b4f5e9"/>
-              <circle cx="396" cy="151" r="5" fill="#ffe4a7"/>
-              <path d="M97 288h14m298 0h14M260 45v13m0 461v13" stroke="#b4f5e9" stroke-opacity=".66" stroke-width="2"/>
-            </svg>
-          </div>
-          <div class="agent-card-bottom">
-            <div><span class="micro-label">COMPAÑERO DE DÚO</span><strong>Mini Chamber</strong></div>
-            <span class="agent-heart" aria-hidden="true">♡</span>
-          </div>
-        </div>
-        <div class="orbit-label orbit-label--top"><span class="orbit-dot"></span> VÍNCULO DE DÚO: ESTABLE</div>
-        <div class="orbit-label orbit-label--bottom">MODO INVIERNO <span aria-hidden="true">✦</span></div>
+    <main id="sceneRoot" class="scene-root" aria-live="polite"></main>
+
+    <section class="dialogue-dock" id="dialogueDock" aria-label="Conversación de los agentes" hidden>
+      <div class="portrait-stage" aria-hidden="true">
+        <div class="agent-portrait agent-portrait--fade" data-agent="fade"><span>F</span></div>
+        <div class="agent-portrait agent-portrait--chamber" data-agent="chamber"><span>C</span></div>
       </div>
+      <div class="dialogue-content">
+        <div class="dialogue-meta"><span class="speaker-name" id="speakerName">FADE</span><span class="speaker-tag" id="speakerTag">COMUNICACIÓN DE DÚO</span><span class="transmission-dot"></span></div>
+        <p class="dialogue-line" id="dialogueLine" aria-live="polite"></p>
+      </div>
+      <button class="dialogue-next" id="dialogueNext" type="button" aria-label="Siguiente diálogo"><span id="dialogueNextLabel">SIGUIENTE</span><b aria-hidden="true">↗</b></button>
+      <div class="art-credit">PIXEL ART · 9NATTAN</div>
     </section>
 
-    <section class="mission-section page-shell" id="missionBoard" aria-labelledby="missionTitle">
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow"><span class="eyebrow-dot"></span> MAPA DE MISIÓN <span class="eyebrow-rule"></span> 01—05</p>
-          <h2 id="missionTitle">Tu mundo, <span>en cinco momentos.</span></h2>
-          <p class="section-lede">Explora cada archivo. En algún lugar de cada uno hay una estrella esperando por ti.</p>
-        </div>
-        <div class="progress-card" aria-live="polite">
-          <div class="progress-top"><span>PROGRESO DE MISIÓN</span><strong><span id="progressCount">0</span><span class="progress-total"> / 5</span></strong></div>
-          <div class="progress-track" role="progressbar" aria-label="Progreso de misión" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" id="progressBar"><span id="progressFill"></span></div>
-          <div class="progress-caption" id="progressCaption">Cinco estrellas. Una sorpresa.</div>
-        </div>
-      </div>
-
-      <div class="mission-grid">
-        <article class="mission-card mission-card--wide" data-card="universe">
-          <div class="mission-card-art mission-card-art--universe" aria-hidden="true">
-            <span class="orbit orbit-a"></span><span class="orbit orbit-b"></span><span class="planet">✦</span><span class="sparkle sparkle-a">✧</span><span class="sparkle sparkle-b">✦</span>
-          </div>
-          <div class="mission-card-content">
-            <div class="card-topline"><span>ARCHIVO 01</span><span class="card-star" data-star-indicator="universe" aria-label="Estrella pendiente">✧</span></div>
-            <h3>Tu universo</h3>
-            <p>Esas pequeñas cosas que hacen que tu mundo sea tan tuyo.</p>
-            <button class="text-link" type="button" data-open-quest="universe"><span>Explorar archivo</span><span aria-hidden="true">↗</span></button>
-          </div>
-        </article>
-        <article class="mission-card" data-card="moments">
-          <div class="mission-card-art mission-card-art--moments" aria-hidden="true">
-            <span class="crosshair"><i></i><b></b><em></em></span><span class="play-glyph">▶</span><span class="match-label">ROUND<br>CLUTCH</span>
-          </div>
-          <div class="mission-card-content">
-            <div class="card-topline"><span>ARCHIVO 02</span><span class="card-star" data-star-indicator="moments" aria-label="Estrella pendiente">✧</span></div>
-            <h3>Momentos de partida</h3>
-            <p>Rondas, risas y jugadas que merecen repetición.</p>
-            <button class="text-link" type="button" data-open-quest="moments"><span>Ver recuerdos</span><span aria-hidden="true">↗</span></button>
-          </div>
-        </article>
-        <article class="mission-card" data-card="art">
-          <div class="mission-card-art mission-card-art--art" aria-hidden="true">
-            <span class="art-sun"></span><span class="art-mountain art-mountain--one"></span><span class="art-mountain art-mountain--two"></span><span class="art-leaf">✿</span>
-          </div>
-          <div class="mission-card-content">
-            <div class="card-topline"><span>ARCHIVO 03</span><span class="card-star" data-star-indicator="art" aria-label="Estrella pendiente">✧</span></div>
-            <h3>Tu taller de arte</h3>
-            <p>Un espacio para todo lo que imaginas y haces realidad.</p>
-            <button class="text-link" type="button" data-open-quest="art"><span>Abrir galería</span><span aria-hidden="true">↗</span></button>
-          </div>
-        </article>
-        <article class="mission-card" data-card="duo">
-          <div class="mission-card-art mission-card-art--duo" aria-hidden="true">
-            <span class="duo-orbit"></span><span class="duo-silhouette">♟</span><span class="duo-heart">♡</span><span class="duo-star">✦</span>
-          </div>
-          <div class="mission-card-content">
-            <div class="card-topline"><span>ARCHIVO 04</span><span class="card-star" data-star-indicator="duo" aria-label="Estrella pendiente">✧</span></div>
-            <h3>Tu compañero de dúo</h3>
-            <p>Un mini agente con algo bonito que decirte.</p>
-            <button class="text-link" type="button" data-open-quest="duo"><span>Conocer al agente</span><span aria-hidden="true">↗</span></button>
-          </div>
-        </article>
-        <article class="mission-card mission-card--wish" data-card="wishes">
-          <div class="mission-card-art mission-card-art--wishes" aria-hidden="true">
-            <span class="tree tree-one">✦</span><span class="tree tree-two">✧</span><span class="tree tree-three">✦</span><span class="tree-trunk"></span><span class="tree-star">★</span><span class="tree-glow"></span>
-          </div>
-          <div class="mission-card-content">
-            <div class="card-topline"><span>ARCHIVO 05</span><span class="card-star" data-star-indicator="wishes" aria-label="Estrella pendiente">✧</span></div>
-            <h3>Árbol de buenos deseos</h3>
-            <p>Un deseo para esta Navidad y muchos para tu nuevo año.</p>
-            <button class="text-link" type="button" data-open-quest="wishes"><span>Pedir un deseo</span><span aria-hidden="true">↗</span></button>
-          </div>
-        </article>
-      </div>
-
-      <div class="mission-footnote"><span class="footnote-mark" aria-hidden="true">✦</span><span>No hay prisa ni forma incorrecta de explorar. Este pequeño universo es tuyo.</span><span class="footnote-line" aria-hidden="true"></span></div>
-    </section>
-
-    <section class="gift-section page-shell" id="finalGift" aria-labelledby="giftTitle">
-      <div class="gift-panel">
-        <div class="gift-copy">
-          <p class="eyebrow"><span class="eyebrow-dot"></span> ÚLTIMA TRANSMISIÓN <span class="eyebrow-rule"></span> CLASIFICADA</p>
-          <h2 id="giftTitle">Hay algo más<br><span>esperándote.</span></h2>
-          <p id="giftDescription">Cuando reúnas las cinco estrellas, se abrirá un mensaje escrito solo para ti.</p>
-          <button class="button button-primary button-envelope" id="openLetter" type="button" disabled>
-            <span class="envelope-icon" aria-hidden="true">✉</span><span id="letterButtonText">La carta está cerrada</span><span class="button-arrow" aria-hidden="true">↗</span>
-          </button>
-          <p class="gift-smallprint" id="giftSmallprint"><span class="lock-icon" aria-hidden="true">⌑</span> 0 DE 5 ESTRELLAS REUNIDAS</p>
-        </div>
-        <div class="gift-art" aria-hidden="true">
-          <div class="gift-halo"></div>
-          <div class="gift-snowflake gift-snowflake--one">✧</div><div class="gift-snowflake gift-snowflake--two">✦</div>
-          <div class="gift-box">
-            <div class="gift-box-top"></div><div class="gift-box-ribbon"></div><div class="gift-box-bow"></div>
-          </div>
-          <div class="gift-shadow"></div>
-          <span class="gift-tag">PARA TI</span>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer page-shell">
-    <a class="brand brand--footer" href="#inicio"><span class="brand-mark" aria-hidden="true">✦</span><span class="brand-copy"><strong>PROTOCOLO</strong><small>ESTRELLA POLAR</small></span></a>
-    <p>Hecho con cariño, una estrella a la vez.</p>
-    <button class="reset-button" id="resetProgress" type="button">Reiniciar misión</button>
-  </footer>
-
-  <dialog class="quest-dialog dialog-shell" id="questDialog" aria-labelledby="dialogTitle">
-    <div class="dialog-top">
-      <div><p class="eyebrow dialog-eyebrow" id="dialogKicker">ARCHIVO</p><h2 id="dialogTitle">Un recuerdo</h2></div>
-      <button class="close-button" type="button" data-close-dialog aria-label="Cerrar ventana">×</button>
+    <div class="transition-screen" id="transitionScreen" aria-hidden="true">
+      <div class="transition-mark"><span>✦</span><i></i><b></b></div>
+      <p class="transition-label" id="transitionLabel">CARGANDO RECUERDOS</p>
+      <div class="transition-track"><span id="transitionFill"></span></div>
+      <small id="transitionPercent">00%</small>
     </div>
-    <div class="dialog-content" id="dialogContent"></div>
-    <div class="dialog-footer">
-      <p class="dialog-progress" id="dialogProgress">La estrella de este archivo aún espera.</p>
-      <button class="button button-primary" type="button" id="collectStar"><span>Reunir esta estrella</span><span class="button-arrow" aria-hidden="true">✦</span></button>
-    </div>
-  </dialog>
-
-  <dialog class="letter-dialog dialog-shell" id="letterDialog" aria-labelledby="letterTitle">
-    <div class="letter-topline"><span>MENSAJE DESCIFRADO</span><button class="close-button" type="button" data-close-dialog aria-label="Cerrar carta">×</button></div>
-    <div class="letter-decoration" aria-hidden="true"><span>✦</span><i></i><span>♡</span></div>
-    <p class="eyebrow letter-eyebrow">UNA NOTA PARA TI</p>
-    <h2 id="letterTitle">Feliz Navidad,<br><span id="letterRecipient">agente especial.</span></h2>
-    <div class="letter-body" id="letterBody"></div>
-    <p class="letter-signature"><span>Con mucho cariño,</span><strong id="letterSender">tu compañero de dúo</strong></p>
-    <div class="letter-bottom"><span>PROTOCOLO COMPLETADO</span><span>✦ 2026 ✦</span></div>
-  </dialog>
-
-  <dialog class="lightbox-dialog" id="lightboxDialog" aria-label="Vista ampliada">
-    <button class="close-button lightbox-close" type="button" data-close-dialog aria-label="Cerrar imagen">×</button>
-    <figure><img id="lightboxImage" alt=""><figcaption id="lightboxCaption"></figcaption></figure>
-  </dialog>
-
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </div>
 </body>
 </html>
