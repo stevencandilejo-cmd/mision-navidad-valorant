@@ -8,7 +8,7 @@
   <title>Protocolo Estrella Polar · Misión en dúo</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Oxanium:wght@400;500;600;700;800&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="cinema.css">
   <script src="content.js" defer></script>
   <script src="game.js" defer></script>
@@ -17,8 +17,10 @@
   <div class="game-shell" id="gameShell">
     <div class="world world--stars" id="starfield" aria-hidden="true"></div>
     <div class="world world--aurora" aria-hidden="true"></div>
+    <div class="world world--tactical" aria-hidden="true"></div>
     <div class="world world--snow" id="snowfield" aria-hidden="true"></div>
     <div class="world world--vignette" aria-hidden="true"></div>
+    <div class="cinematic-flash" id="cinematicFlash" aria-hidden="true"></div>
 
     <header class="hud-top">
       <a class="game-brand" href="#inicio" id="brandLink" aria-label="Volver al inicio de la misión">
@@ -49,10 +51,15 @@
     </section>
 
     <div class="transition-screen" id="transitionScreen" aria-hidden="true">
-      <div class="transition-mark"><span>✦</span><i></i><b></b></div>
-      <p class="transition-label" id="transitionLabel">CARGANDO RECUERDOS</p>
-      <div class="transition-track"><span id="transitionFill"></span></div>
-      <small id="transitionPercent">00%</small>
+      <div class="transition-scan" aria-hidden="true"></div>
+      <div class="transition-content">
+        <div class="transition-mark"><span>✦</span><i></i><b></b></div>
+        <p class="transition-label" id="transitionLabel">CARGANDO RECUERDOS</p>
+        <h2>PREPARANDO LA PARTIDA</h2>
+        <div class="transition-track"><span id="transitionFill"></span></div>
+        <div class="transition-data"><small id="transitionPercent">00%</small><small>CANAL DE DÚO · EN LÍNEA</small></div>
+        <p class="transition-whisper">Tranqui, ya casi… ✦</p>
+      </div>
     </div>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
   </div>

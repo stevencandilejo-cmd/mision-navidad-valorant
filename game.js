@@ -6,11 +6,11 @@
   const storageKey = "estrella-polar-progress-v1";
   const settings = { snow: "estrella-polar-snow-v1" };
   const chapters = [
-    { id: "universe", number: "01", title: "Ecos de un", highlight: "pequeño universo.", desc: "Hay recuerdos que se reconocen sin decir una sola palabra. Encuentra las tres parejas ocultas bajo la nieve.", goal: "3 PAREJAS · SIN PRISA", type: "memory", color: "rgba(147,220,207,.18)", label: "ARCHIVO DE RECUERDOS", memory: ["☾", "♡", "✿", "☾", "♡", "✿"], lines: [["fade", "Tengo una señal entre la niebla. Creo que guarda algo que te gusta."], ["chamber", "Entonces vamos a encontrarlo juntos. Cada detalle suyo merece su propio lugar."], ["fade", "Toca dos símbolos iguales para descubrir la primera estrella."]] },
-    { id: "moments", number: "02", title: "Una ronda", highlight: "para recordar.", desc: "A veces la jugada más bonita es la que compartimos. Sigue tres señales de luz y trae el recuerdo de vuelta.", goal: "3 SEÑALES · PUNTERÍA DE DÚO", type: "aim", color: "rgba(242,205,135,.16)", label: "CAMPO DE PRÁCTICA · NIEVE CERO", lines: [["chamber", "Deja que me encargue de la mira. Tú solo sigue los destellos."], ["fade", "No hay cronómetro. Esta ronda es para disfrutarla."], ["chamber", "Tres señales claras y el recuerdo será nuestro."]] },
-    { id: "art", number: "03", title: "El color de", highlight: "todo lo que imaginas.", desc: "Tu imaginación ya sabe el camino. Elige tres colores para despertar una pequeña constelación de ideas.", goal: "ELIGE 3 COLORES · CREA A TU MANERA", type: "art", color: "rgba(195,157,248,.19)", label: "TALLER CREATIVO · LIENZO ABIERTO", lines: [["fade", "Este cielo está esperando los colores que solo tú elegirías."], ["chamber", "No existe combinación equivocada si salió de tu imaginación."], ["fade", "Toca tres tonos y mira cómo florece la constelación."]] },
-    { id: "duo", number: "04", title: "La señal", highlight: "de nuestro dúo.", desc: "Chamber dejó una clave de cuatro destellos. Obsérvala y repite su orden para sincronizar el portal.", goal: "OBSERVA · RECUERDA · REPITE", type: "duo", color: "rgba(115,215,213,.17)", label: "VÍNCULO ESTABLE · CANAL PRIVADO", lines: [["chamber", "Preparé una clave sencilla. Bueno… sencilla para alguien con tu talento."], ["fade", "Primero observa los destellos. Después repite el orden en los botones."], ["chamber", "Si te confundes, te la muestro otra vez. Nuestro dúo no abandona a nadie."]] },
-    { id: "wishes", number: "05", title: "Tres deseos", highlight: "para tu nuevo año.", desc: "El árbol guardó estrellas para ti. Elige tres deseos y deja que esta Navidad los envíe hacia el año nuevo.", goal: "ELIGE 3 ESTRELLAS · GUARDA LO BONITO", type: "wishes", color: "rgba(255,194,174,.17)", label: "ÁRBOL DE LOS DESEOS · FRECUENCIA ABIERTA", lines: [["fade", "La última estrella no es para ganar una ronda."], ["chamber", "Es para pedir todo lo bueno que mereces en el año que viene."], ["fade", "Elige tres luces. La primera ya estaba aquí para ti."]] }
+    { id: "universe", number: "01", title: "A ver, agente…", highlight: "¿encuentras las parejas?", desc: "Le escondí unas cositas a la nieve. Voltea las cartas y busca las tres parejas; si te confundes, yo me hago el que no vio jaja.", goal: "ENCUENTRA 3 PAREJAS", type: "memory", color: "rgba(147,220,207,.18)", label: "RECUERDOS ENCONTRADOS", memory: ["☾", "♡", "✿", "☾", "♡", "✿"], lines: [["fade", "Mira bien las cartas. Si no sale a la primera, aquí seguimos."], ["chamber", "Yo confío en ti. Y si nos equivocamos, le damos otra vez, ¿va?"], ["fade", "Toca dos y busca las que van juntas."]] },
+    { id: "moments", number: "02", title: "Ahora sí…", highlight: "a por la ronda.", desc: "Te toca la práctica de tiro. Dale a las lucecitas cuando aparezcan y yo me encargo de presumir tu puntería después.", goal: "DALE A 3 DESTELLOS", type: "aim", color: "rgba(242,205,135,.16)", label: "CAMPO DE PRÁCTICA", lines: [["chamber", "A ver, quiero presumir tu puntería. Ve por las lucecitas."], ["fade", "No hay reloj ni presión. Si se escapa una, le damos revancha."], ["chamber", "Tres y ya está. Fácil… creo. Jaja."]] },
+    { id: "art", number: "03", title: "Tu cielo,", highlight: "tus colores.", desc: "Esta parte es tuya. Elige los colores que más te gusten y pinta la constelación como se te antoje.", goal: "ELIGE 3 COLORES", type: "art", color: "rgba(195,157,248,.19)", label: "TU TALLER · SIN REGLAS", lines: [["fade", "Aquí no hay colores incorrectos. Haz la combinación que te guste."], ["chamber", "Con lo bien que pintas, este cielo ya está en buenas manos."], ["fade", "Toca tres tonos para ver cómo queda. Confío en tu ojo de artista."]] },
+    { id: "duo", number: "04", title: "¿Te acuerdas?", highlight: "Vamos en equipo.", desc: "Mira los destellos y repite el mismo orden. Si te haces bolas, toca “muéstrame otra vez”; no te voy a cobrar la pista jaja.", goal: "MIRA · RECUERDA · REPITE", type: "duo", color: "rgba(115,215,213,.17)", label: "RETO DE MEMORIA · MODO DÚO", lines: [["chamber", "Va un reto de memoria. Si te enredas no te juzgo; a mí también se me va la onda jaja."], ["fade", "Mira primero los destellos. Luego repite el orden en los botones."], ["chamber", "Y si hace falta, te lo vuelvo a mostrar. Para eso está el dúo."]] },
+    { id: "wishes", number: "05", title: "Pide algo bonito", highlight: "para ti.", desc: "Aquí no hay respuestas correctas; solo deseos. Elige tres estrellitas y yo me encargo de cruzar los dedos por ti.", goal: "ELIGE 3 DESEOS", type: "wishes", color: "rgba(255,194,174,.17)", label: "ÁRBOL DE NAVIDAD · TUS DESEOS", lines: [["fade", "Esta última parte no se gana ni se pierde."], ["chamber", "Solo quiero que el año que viene te traiga cosas muy bonitas."], ["fade", "Elige tres estrellitas. Yo también voy a pedir que estés muy feliz."]] }
   ];
   const sceneRoot = document.getElementById("sceneRoot");
   const dialogueDock = document.getElementById("dialogueDock");
@@ -139,7 +139,7 @@
 
   function createWorld() {
     const stars = document.getElementById("starfield");
-    for (let i = 0; i < 68; i += 1) {
+    for (let i = 0; i < 104; i += 1) {
       const star = document.createElement("i");
       star.className = "world-star";
       star.style.setProperty("--x", (Math.random() * 100) + "%");
@@ -151,7 +151,7 @@
       stars.appendChild(star);
     }
     const snow = document.getElementById("snowfield");
-    const count = window.matchMedia("(max-width: 600px)").matches ? 24 : 44;
+    const count = window.matchMedia("(max-width: 600px)").matches ? 30 : 58;
     for (let i = 0; i < count; i += 1) {
       const dot = document.createElement("i");
       dot.className = "snow-dot";
@@ -178,18 +178,21 @@
     sceneRoot.innerHTML = `
       <section class="scene scene--intro" id="inicio" aria-label="Inicio de la aventura">
         <div class="intro-copy">
-          <p class="eyebrow"><i></i> REGALO DE NAVIDAD <em>·</em> 2026</p>
-          <h1 class="intro-title">UNA MISIÓN<br><span>HECHA PARA TI</span></h1>
-          <p class="intro-deck">Una pequeña aventura en dúo para celebrar las cosas que te hacen única: tus ideas, tus partidas y todo lo bonito que viene.</p>
-          <div class="intro-meta"><span><b>✦</b> CINCO MINI MISIONES</span><span><b>♡</b> UN MENSAJE AL FINAL</span></div>
-          <div class="intro-actions"><button class="launch-button" id="startMission" type="button"><span>${percent ? "CONTINUAR MISIÓN" : "INICIAR AVENTURA"}</span><b aria-hidden="true">↗</b></button><button class="archive-open-button" type="button" data-open-gallery="photos">ABRIR ARCHIVO DE RECUERDOS <span aria-hidden="true">＋</span></button></div>
-          <p class="intro-foot">SIN DESCARGAS · JUEGA AQUÍ · ENTRA A TU RITMO</p>
+          <p class="eyebrow"><i></i> REGALO DE NAVIDAD <em>·</em> 2026 <b class="eyebrow-live">● EN LÍNEA</b></p>
+          <h1 class="intro-title">EY,<br><span>ESTEFANI.</span></h1>
+          <div class="intro-briefing"><div class="briefing-head"><span>MENSAJE DE TU DÚO</span><b>♥ RECIBIDO</b></div><p class="intro-deck">${escapeHtml(content.introLine || "Te preparé esta misión con cariño. Ponte cómoda y disfruta, agente.")}</p></div>
+          <div class="intro-meta"><span><b>01</b> 5 RETOS CORTITOS</span><span><b>02</b> RECUERDOS Y ARTE</span><span><b>03</b> UNA CARTA AL FINAL</span></div>
+          <div class="intro-actions"><button class="launch-button" id="startMission" type="button"><span>${percent ? "SEGUIR DONDE TE QUEDASTE" : "ENTRAR A LA MISIÓN"}</span><b aria-hidden="true">↗</b></button><button class="archive-open-button" type="button" data-open-gallery="photos"><span class="archive-open-icon" aria-hidden="true">▣</span> VER FOTOS Y VIDEOS</button></div>
+          <p class="intro-foot"><span>CREADO POR TU DÚO · ORO 2</span><span>UN REGALITO PARA TI, CON CARIÑO ♡</span></p>
         </div>
         <div class="intro-constellation" aria-hidden="true">
-          <div class="constellation-core"></div><i class="orbit-gem orbit-gem--a"></i><i class="orbit-gem orbit-gem--b"></i><i class="orbit-gem orbit-gem--c"></i>
+          <div class="constellation-core"></div><div class="portal-sweep"></div><i class="orbit-gem orbit-gem--a"></i><i class="orbit-gem orbit-gem--b"></i><i class="orbit-gem orbit-gem--c"></i>
           <img class="portrait-hero portrait-hero--fade" src="assets/agents/fade.png" alt="">
           <img class="portrait-hero portrait-hero--chamber" src="assets/agents/chamber.png" alt="">
-          <span class="intro-orbit-label">VÍNCULO DE DÚO · ESTABLE</span><span class="portrait-label"><b>✧</b> FADE + CHAMBER <b>✦</b></span>
+          <span class="intro-orbit-label">PARTIDA PERSONALIZADA · ESTEFANI</span>
+          <span class="agent-callout agent-callout--fade"><b>FADE</b><small>TE CUBRE</small></span><span class="agent-callout agent-callout--chamber"><b>CHAMBER</b><small>TE ECHA PORRAS</small></span>
+          <span class="portrait-label"><b>✧</b> TU SQUAD YA ESTÁ LISTO <b>✦</b></span>
+          <span class="intro-coordinate intro-coordinate--a">38° 15' · DÚO</span><span class="intro-coordinate intro-coordinate--b">SEÑAL 01 / 05</span>
         </div>
       </section>`;
     document.getElementById("startMission").addEventListener("click", startMission);
@@ -199,6 +202,8 @@
   function showIntro() { renderIntro(); }
 
   function runTransition(label, callback, duration) {
+    const shell = document.getElementById("gameShell");
+    shell.classList.add("is-transitioning");
     transitionLabel.textContent = label;
     transition.classList.add("is-active");
     transition.setAttribute("aria-hidden", "false");
@@ -216,6 +221,7 @@
         callback();
         transition.classList.remove("is-active");
         transition.setAttribute("aria-hidden", "true");
+        shell.classList.remove("is-transitioning");
       }, 180);
     }
     requestAnimationFrame(tick);
@@ -244,7 +250,7 @@
 
   function boardShell(chapter, body, footer) {
     const archiveTab = chapter.type === "art" ? "art" : chapter.id === "moments" ? "clips" : chapter.id === "universe" ? "photos" : "favorites";
-    return `<div class="board-orbit" aria-hidden="true"></div><div class="board-aura" aria-hidden="true"></div><section class="game-board" aria-label="Mini juego: ${escapeHtml(chapter.label)}"><div class="board-topline"><span>${escapeHtml(chapter.label)}</span><button class="archive-button" type="button" data-open-gallery="${archiveTab}">ARCHIVO <span aria-hidden="true">↗</span></button><b id="boardStep">ENLACE ACTIVO</b></div><div class="board-body">${body}</div><div class="board-footer">${footer}</div></section>`;
+    return `<div class="board-orbit" aria-hidden="true"></div><div class="board-aura" aria-hidden="true"></div><section class="game-board" aria-label="Mini juego: ${escapeHtml(chapter.label)}"><div class="board-topline"><span class="board-channel"><i></i>${escapeHtml(chapter.label)}</span><button class="archive-button" type="button" data-open-gallery="${archiveTab}"><span aria-hidden="true">▧</span> RECUERDOS</button><b id="boardStep">RONDA ACTIVA</b></div><div class="board-body">${body}</div><div class="board-footer"><span>${footer}</span><span class="board-footer-seal">ESTEFANI <i>×</i> ORO 2</span></div></section>`;
   }
   function renderChapter(index) {
     currentChapter = index;
@@ -254,8 +260,8 @@
     showDialogue();
     document.getElementById("hudStatus").textContent = "CANAL PRIVADO · ABIERTO";
     document.getElementById("hudChapter").textContent = "MISIÓN " + chapter.number + " · 05";
-    const body = `<div class="scene-number"><b>${chapter.number}</b><i></i> RECUERDO ENCONTRADO</div><h1 class="scene-title">${chapter.title}<br><span>${chapter.highlight}</span></h1><p class="scene-description">${chapter.desc}</p><div class="objective-line"><b>✦</b>${chapter.goal}</div>`;
-    sceneRoot.innerHTML = `<section class="scene scene--mission" style="--scene-glow:${chapter.color}" aria-label="Misión ${chapter.number}"><div class="scene-copy">${body}</div><div class="board-wrap"><div id="boardMount"></div></div></section>`;
+    const body = `<div class="scene-number"><b>${chapter.number}</b><i></i> MISIÓN ${chapter.number} <em>/</em> 05</div><h1 class="scene-title">${chapter.title}<br><span>${chapter.highlight}</span></h1><p class="scene-description">${chapter.desc}</p><div class="objective-line"><b>✦</b><span>OBJETIVO</span><strong>${chapter.goal}</strong></div><div class="mission-loadout"><span><i>♧</i> ESTEFANI <b>PLATA 3</b></span><span><i>◈</i> TU DÚO <b>ORO 2</b></span></div><div class="mission-route"><span>RUTA DE LA MISIÓN</span><div>${chapters.map((item, routeIndex) => `<i class="${routeIndex < index ? "is-cleared" : routeIndex === index ? "is-current" : ""}" title="Misión ${routeIndex + 1}"></i>`).join("")}</div></div>`;
+    sceneRoot.innerHTML = `<section class="scene scene--mission" data-mission="${chapter.type}" style="--scene-glow:${chapter.color}" aria-label="Misión ${chapter.number}"><div class="mission-copy-panel"><div class="scene-copy">${body}</div></div><div class="board-wrap"><div class="board-coordinate board-coordinate--one">ROUND ${chapter.number} <i>·</i> CO-OP</div><div class="board-coordinate board-coordinate--two">POLAR SITE <i>●</i> ONLINE</div><div id="boardMount"></div></div><div class="mission-crosshair" aria-hidden="true"><i></i><b></b><em></em></div></section>`;
     renderMiniGame(chapter);
     if (chapterReady) {
       finishChapter(true);
@@ -302,6 +308,11 @@
   function showOutcome(result) {
     document.getElementById("outcomeScreen")?.remove();
     const victory = result === "victory";
+    const shell = document.getElementById("gameShell");
+    shell.dataset.round = result;
+    const flash = document.getElementById("cinematicFlash");
+    flash.className = "cinematic-flash is-active " + (victory ? "is-victory" : "is-defeat");
+    window.setTimeout(() => flash.classList.remove("is-active", "is-victory", "is-defeat"), 620);
     const quotes = victory ? (content.wins || []) : (content.losses || []);
     const quote = quotes.length ? quotes[Math.floor(Math.random() * quotes.length)] : (victory ? "Estrella reunida. Qué gran equipo." : "No pasa nada. Respiramos y probamos otra vez.");
     const screen = document.createElement("section");
@@ -310,17 +321,28 @@
     screen.setAttribute("role", "dialog");
     screen.setAttribute("aria-modal", "true");
     screen.setAttribute("aria-labelledby", "outcomeTitle");
-    screen.innerHTML = `<div class="outcome-scanlines" aria-hidden="true"></div><div class="outcome-content"><div class="outcome-agent"><img src="assets/agents/chamber.png" alt=""><span>CHAMBER · ORO 2</span></div><p class="outcome-kicker">${victory ? "PROTOCOLO COMPLETADO" : "LA MISIÓN SIGUE EN PIE"}</p><h2 id="outcomeTitle">${victory ? "VICTORIA" : "DERROTA"}<i>${victory ? "✦" : "↻"}</i></h2><p class="outcome-quote">${escapeHtml(quote)}</p><p class="outcome-subline">${victory ? "Plata 3 en la mira de Oro. Tu dúo Oro 2 ya está preparando los ánimos para la siguiente." : "Las estrellas que ya ganaste se quedan contigo. Sin tilt, agente: Chamber Oro 2 pide revancha y te acompaña."}</p><button class="outcome-action" id="outcomeAction" type="button">${victory ? "CONTINUAR MISIÓN" : "REINTENTAR CON CALMA"}<span aria-hidden="true">↗</span></button><small class="outcome-foot">${victory ? "UNA ESTRELLA MÁS EN TU CONSTELACIÓN" : "EL PROGRESO ANTERIOR SIGUE A SALVO"}</small></div>`;
-    document.getElementById("gameShell").appendChild(screen);
+    screen.innerHTML = `<div class="outcome-scanlines" aria-hidden="true"></div><div class="outcome-grid" aria-hidden="true"></div><div class="outcome-burst" aria-hidden="true"></div><div class="outcome-content"><div class="outcome-agent"><img src="assets/agents/chamber.png" alt=""><span>CHAMBER <i>·</i> TU DÚO ORO 2</span></div><p class="outcome-kicker">${victory ? "ESA RONDA ES TUYA" : "UY… ESA NO CONTABA"}</p><h2 id="outcomeTitle">${victory ? "¡VICTORIA!" : "DERROTA"}<i>${victory ? "✦" : "↻"}</i></h2><div class="outcome-message"><span>CHAMBER <i>·</i> VOZ DE DÚO</span><p class="outcome-quote">${escapeHtml(quote)}</p></div><p class="outcome-subline">${victory ? "Plata 3, Oro te está esperando. Yo te hago barra desde Oro 2 jaja." : "Las estrellas que ya juntaste no se pierden. Respira, me quedo contigo; le damos otra cuando quieras."}</p><button class="outcome-action" id="outcomeAction" type="button">${victory ? "¡VAMOS A LA SIGUIENTE!" : "VA, OTRA VEZ"}<span aria-hidden="true">↗</span></button><small class="outcome-foot">${victory ? "UNA MÁS PARA TU CONSTELACIÓN" : "NO SE BORRA NADA DE LO QUE YA GANASTE"}</small></div>`;
+    shell.appendChild(screen);
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      for (let i = 0; i < 28; i += 1) {
+        const particle = document.createElement("i");
+        particle.className = "outcome-particle";
+        particle.style.setProperty("--particle-x", Math.round(Math.random() * 100) + "%");
+        particle.style.setProperty("--particle-delay", Math.round(Math.random() * 420) + "ms");
+        particle.style.setProperty("--particle-spin", Math.round(Math.random() * 280 - 140) + "deg");
+        screen.appendChild(particle);
+      }
+    }
     const action = document.getElementById("outcomeAction");
     action.focus();
     action.addEventListener("click", () => {
       screen.remove();
+      delete shell.dataset.round;
       if (victory) {
         if (currentChapter === chapters.length - 1) showFinal();
         else goToNextChapter();
       } else {
-        runTransition("REINICIANDO LA RONDA", () => renderChapter(currentChapter), 900);
+        runTransition("VA DE NUEVO, SIN PRISA", () => renderChapter(currentChapter), 1050);
       }
     });
   }
@@ -342,7 +364,7 @@
   function renderMemoryGame(chapter) {
     const symbols = memoryDeal ? memoryDeal.slice() : chapter.memory.slice().sort(() => Math.random() - .5);
     memoryDeal = symbols.slice();
-    mountBoard(chapter, '<div class="memory-grid" id="memoryGrid">' + symbols.map((symbol, index) => '<button class="memory-card" type="button" data-symbol="' + symbol + '" data-index="' + index + '" aria-label="Carta oculta ' + (index + 1) + '"><span aria-hidden="true">✧</span></button>').join("") + '</div><div class="board-status" id="boardStatus"><span>Parejas encontradas</span><strong id="memoryCount">0 / 3</strong></div>', "TOCA DOS CARTAS PARA COMPARAR · SIN LÍMITE DE INTENTOS");
+    mountBoard(chapter, '<div class="memory-grid" id="memoryGrid">' + symbols.map((symbol, index) => '<button class="memory-card" type="button" data-symbol="' + symbol + '" data-index="' + index + '" aria-label="Carta oculta ' + (index + 1) + '"><span aria-hidden="true">✧</span></button>').join("") + '</div><div class="board-status" id="boardStatus"><span>Parejas encontradas</span><strong id="memoryCount">0 / 3</strong></div>', "SI TE CONFUNDES, CHAMBER TE DA REVANCHA");
     let first = null;
     let locked = false;
     let pairs = 0;

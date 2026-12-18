@@ -3,61 +3,62 @@ window.giftContent = {
   recipient: "Estefani",
   sender: "Tu compañero de dúo · Oro 2",
   agent: "Chamber",
+  introLine: "Ey, Estefani. Te armé esta misión con un montón de cariño. No hay que tryhardear ni rankear; solo ve todo a tu ritmo, juega un ratito y disfruta. La hice pensando en ti, jaja.",
   musicSrc: "",
   musicTitle: "Campanitas de invierno",
   favorites: [
-    { icon: "✎", label: "Tu universo creativo", value: "Tus cielos, gatitos, flores y mariposas: cada cuadro tiene un mundo propio." },
-    { icon: "♡", label: "La estrella invitada", value: "Ese gatito negro ya tiene más presencia que muchos duelistas." },
-    { icon: "✦", label: "Nuestro modo favorito", value: "Una partida en dúo, unas risas y Plata 3 apuntando a Oro. Yo llevo el Oro 2 y los ánimos." }
+    { icon: "✎", label: "Lo que haces", value: "Me encanta que agarres unos colores y termines armando un mundo entero. Tus cielos y gatitos ya son marca registrada." },
+    { icon: "♡", label: "El jefe del equipo", value: "Tu gatito negro ya tiene pinta de MVP. Creo que nos va a tocar pedirle permiso para entrar al squad." },
+    { icon: "✦", label: "Nuestra dupla", value: "Tú en Plata 3, yo en Oro 2 y los dos diciendo “una última” como si nos fuéramos a ir de verdad jaja." }
   ],
   photos: [
-    { src: "assets/photos/recuerdo-01.jpg", alt: "Un selfie espontáneo de ella con un bocado en la mano", caption: "Una pose con tanta actitud que hasta la cena tuvo que esperar." },
-    { src: "assets/photos/recuerdo-03.jpg", alt: "Un collage de sus ojos", caption: "Precisión impecable. Chamber revisó la mira y sigue sin encontrar cómo competir." },
-    { src: "assets/photos/su-gatito.jpg", alt: "Su gatito negro sentado bajo un dibujo de nubes y corazones", caption: "El agente más misterioso del equipo. Fade ya intentó reclutarlo." }
+    { src: "assets/photos/recuerdo-01.jpg", alt: "Un selfie espontáneo de ella con un bocado en la mano", caption: "¿La comida o tú? No sé qué se robó más la foto… perdón jaja." },
+    { src: "assets/photos/recuerdo-03.jpg", alt: "Un collage de sus ojos", caption: "Ok, con esa mirada se me olvidó qué iba a decir. Sigo en la misión, lo prometo." },
+    { src: "assets/photos/su-gatito.jpg", alt: "Su gatito negro sentado bajo un dibujo de nubes y corazones", caption: "El jefe del squad. Fade ya quiso reclutarlo y ni siquiera le pidió permiso." }
   ],
   clips: [
-    { src: "assets/clips/recuerdo-01.mp4", title: "Recuerdo en movimiento · 01", caption: "Dale reproducir y disfruta este pequeño momento." },
-    { src: "assets/clips/recuerdo-02.mp4", title: "Recuerdo en movimiento · 02", caption: "Seis segundos o seis minutos: los recuerdos lindos merecen repetición." },
-    { src: "assets/clips/recuerdo-03.mp4", title: "Recuerdo en movimiento · 03", caption: "Un clip guardado con cariño para volver cuando quieras." },
-    { src: "assets/clips/recuerdo-04.mp4", title: "Recuerdo en movimiento · 04", caption: "La colección privada de momentos que sacan una sonrisa." },
-    { src: "assets/clips/recuerdo-05.mp4", title: "Recuerdo en movimiento · 05", caption: "Pequeño, bonito y listo para volver a verse." },
-    { src: "assets/clips/recuerdo-06.mp4", title: "Recuerdo en movimiento · 06", caption: "Otro recuerdo al archivo. Pulsa reproducir para descubrirlo." }
+    { src: "assets/clips/recuerdo-01.mp4", title: "Momento 01", caption: "Le di guardar porque me gusta volver a ver este. Así de simple jaja." },
+    { src: "assets/clips/recuerdo-02.mp4", title: "Momento 02", caption: "Este también se queda. Ya sabes que luego digo “una vez más” y lo pongo otra vez." },
+    { src: "assets/clips/recuerdo-03.mp4", title: "Momento 03", caption: "Un pedacito de tu mundo que quería dejar aquí para ti." },
+    { src: "assets/clips/recuerdo-04.mp4", title: "Momento 04", caption: "Si te saca una sonrisa, misión cumplida." },
+    { src: "assets/clips/recuerdo-05.mp4", title: "Momento 05", caption: "No hace falta que sea una jugada épica. A mí ya me gusta porque eres tú." },
+    { src: "assets/clips/recuerdo-06.mp4", title: "Momento 06", caption: "Este va directo a favoritos. Chamber no acepta apelaciones jaja." }
   ],
   artworks: [
-    { src: "assets/art/pinturas-gatos.jpg", alt: "Pinturas de gatos mirando atardeceres y una luna", title: "Dos cielos, dos pequeños universos", note: "Los colores del atardecer, la luna y esos gatitos mirando lejos… tienes un talento precioso para convertir una idea tranquila en algo que dan ganas de contemplar." },
-    { src: "assets/art/cielo-de-gato.jpg", alt: "Un gato entre flores bajo un cielo nocturno pintado", title: "Flores bajo un cielo de estrellas", note: "Pintar cada flor, cada estrella y esa silueta debió llevar paciencia. El resultado tiene una calma muy tuya; ojalá sigas creando todo lo que te imaginas." }
+    { src: "assets/art/pinturas-gatos.jpg", alt: "Pinturas de gatos mirando atardeceres y una luna", title: "Dos cielos, dos pequeños universos", note: "Oye, me gustan muchísimo estos gatitos viendo el atardecer y la luna. Los colores quedaron hermosos. Se nota todo el cariño que les pusiste." },
+    { src: "assets/art/cielo-de-gato.jpg", alt: "Un gato entre flores bajo un cielo nocturno pintado", title: "Flores bajo un cielo de estrellas", note: "Este gato entre las flores está precioso. Me encanta el cielo que pintaste; tiene algo que hace que uno se quede mirándolo un buen rato. Sigue pintando, en serio se te da muy bien." }
   ],
   reactions: {
     photos: [
-      "Esa pose merece marco dorado. Y sí, estoy diciendo esto con toda la elegancia de un agente que acaba de perder la compostura.",
-      "Yo entreno la precisión, pero esa mirada acaba de ganar la ronda sin disparar.",
-      "Qué linda foto. Voy a fingir que reviso el mapa, porque si sigo mirándola me distraigo de la misión."
+      "Te ves demasiado linda en esta. La comida casi consigue robarse la foto, pero casi jaja.",
+      "Ok, con esos ojos se me olvidó lo que iba a decir. Dame un segundo, reinicio la mira.",
+      "Qué bonita te ves. Yo iba a decir algo muy elegante, pero mejor solo digo la verdad jaja."
     ],
     clips: [
-      "Este recuerdo queda oficialmente en mi colección de momentos que quiero volver a ver. Muy selecta, por cierto.",
-      "No necesito conocer el mapa para saber que esto merece repetición. Jajaja, reproducir otra vez.",
-      "Un recuerdo más para guardar. Fade dice que no me encariñe con el archivo; llegué tarde."
+      "Este lo vuelvo a ver y ya. No me juzgues, me gusta el recuerdo jaja.",
+      "Se queda en favoritos. ¿Qué? El botón existe por algo.",
+      "Un clip más para guardar. Fade dice que no me encariñe; ya voy tarde."
     ],
     art: [
-      "Esos colores están colocados con una seguridad que ya quisiera cualquier jugador de ranked. Qué bonito te quedó.",
-      "Mira todo lo que puedes crear con paciencia e imaginación. No dejes ese talento en la banca, artista.",
-      "La composición, la luz, los gatitos… Fade dice que sintió algo. Yo digo que es una obra preciosa."
+      "Mira nada más esos colores. Te quedó hermoso, en serio. Tienes un talento muy bonito.",
+      "Me encanta cómo pintas los cielos. Se nota que le pusiste tiempo y un montón de ganas; no dejes de hacerlo, ¿sí?",
+      "Los gatitos, las flores, todo… Fade está callada porque también le encantó. Y a mí más jaja."
     ],
     favorites: [
-      "Con gatos, pinceles y partidas contigo ya tenemos un escuadrón bastante completo.",
-      "Plata 3 con la mira en Oro; Oro 2 listo para animarte. El dúo está bien equilibrado, ¿no crees?",
-      "Tu mundo tiene arte, risas y un gato con vibra de jefe final. Excelente selección, agente."
+      "Entre tus dibujos, tu gato y nuestras partidas ya tenemos plan para todo el año jaja.",
+      "Plata 3 va por Oro. Yo desde Oro 2 te hago barra, aunque a veces me toque cargar… digo, acompañar jaja.",
+      "Arte bonito, gatito con cara de jefe final y tú en el squad. Está difícil mejorar ese equipo."
     ]
   },
   wins: [
-    "¡VICTORIA! Esa estrella quedó en buenas manos. El talento y la paciencia también cuentan como puntería.",
-    "Ronda perfecta. Plata 3 va con todo hacia Oro; tu Chamber Oro 2 está orgulloso del dúo.",
-    "¡Hecho! A ese nivel, el ascenso es cuestión de tiempo. Y yo aquí, preparado para aplaudir cada paso."
+    "¡Esooo! ¿Viste que sí podías? Plata 3, Oro te espera. Tu dúo Oro 2 ya está presumiendo que jugó contigo jaja.",
+    "¡Te salió! Una estrellita más para ti. ¿Seguimos? Ahora sí ya me piqué jaja.",
+    "¡Buena esa! Yo sabía que lo sacabas. Qué orgullo ser tu dúo, aunque luego me ganes todas las rondas."
   ],
   losses: [
-    "Ay, una ronda se nos escapó. No pasa nada: las estrellas anteriores siguen contigo y yo sigo aquí. ¿Revancha?",
-    "Derrota técnica, cero drama. Hasta los mejores se equivocan; Plata 3 no se rinde y Chamber Oro 2 tampoco.",
-    "Bueno, esa no salió como el plan elegante que había preparado. Jajaja. Respira, agente: tú puedes, vamos otra vez."
+    "Uy, se nos fue esa jaja. Las otras estrellas siguen ahí, tranqui. ¿Le damos otra? Yo te sigo.",
+    "Bueno, esa salió medio chueca… pero igual contigo me aviento otra. Vamos de nuevo, tú puedes.",
+    "Jajaja nadie vio eso, ¿sí? Revancha. Plata 3 no se deja ganar por un botón."
   ],
   wishes: [
     "Que esta Navidad te regale calma, risas sinceras y momentos que quieras guardar.",
@@ -71,10 +72,10 @@ window.giftContent = {
   ],
   letterTitle: "Feliz Navidad",
   letterParagraphs: [
-    "Hola, agente especial. Preparé esta pequeña misión pensando en ti y en todas esas cosas que hacen que compartir tiempo contigo se sienta tan bonito: las partidas, las bromas, las conversaciones y esos momentos sencillos que terminan alegrándome el día.",
-    "Quiero que sepas algo con mucho cariño y sin apuro: me gustas mucho. Me encanta verte crear, imaginar cielos llenos de color y darles vida a tus ideas. Tienes un talento precioso, y ojalá sigas dibujando y pintando todo lo que te nazca; el mundo merece ver más de lo que haces.",
-    "También deseo que esta Navidad te encuentre rodeada de calma, cariño y risas de esas que salen solas. Que el año nuevo te traiga inspiración, proyectos que te ilusionen, días amables y personas que te recuerden lo mucho que vales, incluso cuando tú lo olvides un poquito.",
-    "Y para nuestras próximas partidas: que lleguen muchas más colas en dúo, buenas jugadas y risas cuando algo salga al revés. Plata 3 tiene Oro en la mira, y desde mi Oro 2 voy a estar animándote con todo… aunque admito que jugar contigo ya se siente como ganar.",
-    "No tienes que responder a este mensaje ni sentir presión. Solo quería regalarte algo hecho con cariño y dejarte un deseo: que la vida te trate bonito y que nunca te falten motivos para crear, soñar y sonreír. Gracias por ser tú. Feliz Navidad y un año nuevo lleno de cosas buenas."
+    "Ey, Estefani. Sí, me aventé toda esta misión para ti jaja. Quería regalarte algo diferente, algo que pudieras ir descubriendo poquito a poco. Y también quería que supieras que lo hice pensando en ti.",
+    "Me gustas mucho. Me encanta jugar contigo, hablar contigo y reírnos aunque la partida salga al revés. Y me encanta verte pintar: esos cielos y gatitos te quedan hermosos. Se nota que tienes un talento enorme; ojalá sigas haciendo todo lo que te gusta.",
+    "Para esta Navidad y el año que viene te deseo un montón de cosas bonitas: que estés tranquila, que te rías mucho, que te salgan bien tus planes y que tengas tiempo para dibujar todo lo que se te ocurra. Que nunca te falte alguien que te eche porras cuando lo necesites.",
+    "Y obvio, también deseo muchas partidas más contigo. Que salgan buenas jugadas, que llegues a Oro desde Plata 3 y que yo pueda decir que estuve ahí desde mi Oro 2 jaja. Aunque si perdemos, igual me la paso bien porque estoy jugando contigo.",
+    "Cuídate mucho, ¿sí? Me importa que estés bien. No tienes que responder nada a esto, solo quería decirte lo que siento y dejarte un regalo hecho con cariño. Ojalá te saque una sonrisa. Feliz Navidad, y que el año nuevo venga lleno de cosas lindas para ti."
   ]
 };
