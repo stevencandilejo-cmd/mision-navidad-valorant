@@ -98,6 +98,102 @@
     }, 3200);
   }
 
+  function createStarBurst(target, amount) {
+    if (!target || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const bounds = target.getBoundingClientRect();
+    const burst = document.createElement("span");
+    burst.className = "star-burst";
+    burst.setAttribute("aria-hidden", "true");
+    burst.style.left = (bounds.left + bounds.width / 2) + "px";
+    burst.style.top = (bounds.top + bounds.height / 2) + "px";
+    const symbols = ["✦", "✧", "·", "♡"];
+    const count = amount || 9;
+    for (let i = 0; i < count; i += 1) {
+      const spark = document.createElement("i");
+      const angle = (Math.PI * 2 * i) / count + (Math.random() * 0.22);
+      const distance = 34 + Math.random() * 62;
+      spark.textContent = symbols[i % symbols.length];
+      spark.style.setProperty("--spark-x", (Math.cos(angle) * distance) + "px");
+      spark.style.setProperty("--spark-y", (Math.sin(angle) * distance) + "px");
+      spark.style.setProperty("--spark-delay", (Math.random() * 100) + "ms");
+      burst.appendChild(spark);
+    }
+    document.body.appendChild(burst);
+    window.setTimeout(function () { burst.remove(); }, 1150);
+  }
+
+  function buildStarfield() {
+    const layer = document.getElementById("starfield");
+    if (!layer) return;
+    const count = window.matchMedia("(max-width: 700px)").matches ? 20 : 34;
+    for (let i = 0; i < count; i += 1) {
+      const star = document.createElement("span");
+      star.className = "background-star";
+      star.setAttribute("aria-hidden", "true");
+      star.textContent = i % 5 === 0 ? "✦" : "·";
+      star.style.setProperty("--star-left", (Math.random() * 100) + "%");
+      star.style.setProperty("--star-top", (Math.random() * 100) + "%");
+      star.style.setProperty("--star-size", (4 + Math.random() * 10) + "px");
+      star.style.setProperty("--star-duration", (3 + Math.random() * 6) + "s");
+      star.style.setProperty("--star-delay", (-Math.random() * 8) + "s");
+      layer.appendChild(star);
+    }
+  }
+
+  function initRevealAnimations() {
+    const revealTargets = document.querySelectorAll(".hero-copy, .hero-visual, .section-heading, .mission-card, .mission-footnote, .gift-panel, .site-footer");
+    if (!("IntersectionObserver" in window)) return;
+    revealTargets.forEach(function (element, index) {
+      element.classList.add("reveal-item");
+      if (element.classList.contains("mission-card")) {
+        element.style.setProperty("--reveal-delay", ((index % 5) * 75) + "ms");
+      }
+    });
+    const observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("is-revealed");
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -35px 0px" });
+    revealTargets.forEach(function (element) { observer.observe(element); });
+  }
+
+  function initScrollProgress() {
+    const fill = document.getElementById("readingProgress");
+    if (!fill) return;
+    let queued = false;
+    function update() {
+      const range = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = range > 0 ? Math.min(1, Math.max(0, window.scrollY / range)) : 0;
+      fill.style.transform = "scaleX(" + progress + ")";
+      queued = false;
+    }
+    window.addEventListener("scroll", function () {
+      if (queued) return;
+      queued = true;
+      window.requestAnimationFrame(update);
+    }, { passive: true });
+    update();
+  }
+
+  function initChamberParallax() {
+    const visual = document.querySelector(".hero-visual");
+    const card = document.querySelector(".agent-card");
+    if (!visual || !card || !window.matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)").matches) return;
+    visual.addEventListener("pointermove", function (event) {
+      const bounds = visual.getBoundingClientRect();
+      const x = (event.clientX - bounds.left) / bounds.width - 0.5;
+      const y = (event.clientY - bounds.top) / bounds.height - 0.5;
+      card.style.setProperty("--tilt-x", (-y * 5).toFixed(2) + "deg");
+      card.style.setProperty("--tilt-y", (x * 7).toFixed(2) + "deg");
+    });
+    visual.addEventListener("pointerleave", function () {
+      card.style.setProperty("--tilt-x", "0deg");
+      card.style.setProperty("--tilt-y", "0deg");
+    });
+  }
+
   function updateProgress() {
     const count = collected.size;
     progressCount.textContent = String(count);
@@ -225,6 +321,7 @@
     dialogContent.innerHTML = renderQuest(id);
     updateCollectButton();
     questDialog.showModal();
+    createStarBurst(document.querySelector('[data-card="' + id + '"]'), 7);
     bindDialogContent();
   }
 
@@ -268,6 +365,16 @@
     if (wishes.length > 1 && index === previousWish) index = (index + 1) % wishes.length;
     previousWish = index;
     result.textContent = wishes[index];
+    result.classList.remove("wish-pop");
+    void result.offsetWidth;
+    result.classList.add("wish-pop");
+    const tree = document.querySelector(".wish-tree");
+    if (tree) {
+      tree.classList.remove("is-glowing");
+      void tree.offsetWidth;
+      tree.classList.add("is-glowing");
+      createStarBurst(tree, 12);
+    }
   }
 
   function revealAgentLine() {
@@ -282,6 +389,7 @@
   function collectCurrentStar() {
     if (!activeQuest || collected.has(activeQuest)) return;
     collected.add(activeQuest);
+    createStarBurst(collectButton, collected.size === questOrder.length ? 18 : 10);
     safeWrite(storageKeys.progress, JSON.stringify(Array.from(collected)));
     updateProgress();
     showToast("Estrella reunida. Este recuerdo ya es parte de tu mapa.");
@@ -382,6 +490,7 @@
   async function startMusic() {
     if (musicOn) return;
     musicOn = true;
+    document.body.classList.add("music-active");
     const button = document.getElementById("musicToggle");
     updateToggle(button, true, "Música");
     if (safeAssetPath(content.musicSrc)) {
@@ -394,6 +503,7 @@
         await playableAudio.play();
       } catch (error) {
         musicOn = false;
+        document.body.classList.remove("music-active");
         updateToggle(button, false, "Música");
         showToast("No se pudo reproducir la canción. Revisa la ruta indicada en content.js.");
       }
@@ -409,6 +519,7 @@
       showToast("Suena una melodía suave de campanitas. Añade tu canción en content.js cuando quieras.");
     } catch (error) {
       musicOn = false;
+      document.body.classList.remove("music-active");
       updateToggle(button, false, "Música");
       showToast("Este navegador no permite reproducir la melodía.");
     }
@@ -416,6 +527,7 @@
 
   function stopMusic() {
     musicOn = false;
+    document.body.classList.remove("music-active");
     window.clearTimeout(musicTimer);
     if (playableAudio) playableAudio.pause();
     const button = document.getElementById("musicToggle");
@@ -479,6 +591,10 @@
 
   function init() {
     buildSnow();
+    buildStarfield();
+    initRevealAnimations();
+    initScrollProgress();
+    initChamberParallax();
     initControls();
     initMission();
     initLetter();
