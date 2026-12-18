@@ -25,4 +25,6 @@ Los retratos pixel art de Fade y Chamber se incluyeron a partir de las imágenes
 - `game.js`: minijuegos, transiciones, diálogos y progreso guardado.
 - `content.js`: nombres, deseos y dedicatoria personalizable.
 
-Publica esta carpeta en la raíz de un repositorio de GitHub y activa GitHub Pages desde `Settings → Pages` para compartir el enlace.
+## Enlace
+
+La aventura está publicada en [GitHub Pages](https://stevencandilejo-cmd.github.io/mision-navidad-valorant/). El proyecto está en el repositorio [mision-navidad-valorant](https://github.com/stevencandilejo-cmd/mision-navidad-valorant).
