@@ -3,14 +3,15 @@
 
   const content = window.giftContent || {};
   const chapterIds = ["universe", "moments", "art", "duo", "wishes"];
-  const storageKey = "estrella-polar-progress-v1";
-  const settings = { snow: "estrella-polar-snow-v1" };
+  const storageKey = "estrella-polar-progress-v2";
+  const settings = { snow: "estrella-polar-snow-v1", effects: "estrella-polar-effects-v1" };
+  const agentNames = Object.assign({ chamber: "Misumi · Chamber", fade: "Radianita · Fade" }, content.playerNames || {});
   const chapters = [
-    { id: "universe", number: "01", title: "A ver, agente…", highlight: "¿encuentras las parejas?", desc: "Le escondí unas cositas a la nieve. Voltea las cartas y busca las tres parejas; si te confundes, yo me hago el que no vio jaja.", goal: "ENCUENTRA 3 PAREJAS", type: "memory", color: "rgba(147,220,207,.18)", label: "RECUERDOS ENCONTRADOS", memory: ["☾", "♡", "✿", "☾", "♡", "✿"], lines: [["fade", "Mira bien las cartas. Si no sale a la primera, aquí seguimos."], ["chamber", "Yo confío en ti. Y si nos equivocamos, le damos otra vez, ¿va?"], ["fade", "Toca dos y busca las que van juntas."]] },
-    { id: "moments", number: "02", title: "Ahora sí…", highlight: "a por la ronda.", desc: "Te toca la práctica de tiro. Dale a las lucecitas cuando aparezcan y yo me encargo de presumir tu puntería después.", goal: "DALE A 3 DESTELLOS", type: "aim", color: "rgba(242,205,135,.16)", label: "CAMPO DE PRÁCTICA", lines: [["chamber", "A ver, quiero presumir tu puntería. Ve por las lucecitas."], ["fade", "No hay reloj ni presión. Si se escapa una, le damos revancha."], ["chamber", "Tres y ya está. Fácil… creo. Jaja."]] },
-    { id: "art", number: "03", title: "Tu cielo,", highlight: "tus colores.", desc: "Esta parte es tuya. Elige los colores que más te gusten y pinta la constelación como se te antoje.", goal: "ELIGE 3 COLORES", type: "art", color: "rgba(195,157,248,.19)", label: "TU TALLER · SIN REGLAS", lines: [["fade", "Aquí no hay colores incorrectos. Haz la combinación que te guste."], ["chamber", "Con lo bien que pintas, este cielo ya está en buenas manos."], ["fade", "Toca tres tonos para ver cómo queda. Confío en tu ojo de artista."]] },
-    { id: "duo", number: "04", title: "¿Te acuerdas?", highlight: "Vamos en equipo.", desc: "Mira los destellos y repite el mismo orden. Si te haces bolas, toca “muéstrame otra vez”; no te voy a cobrar la pista jaja.", goal: "MIRA · RECUERDA · REPITE", type: "duo", color: "rgba(115,215,213,.17)", label: "RETO DE MEMORIA · MODO DÚO", lines: [["chamber", "Va un reto de memoria. Si te enredas no te juzgo; a mí también se me va la onda jaja."], ["fade", "Mira primero los destellos. Luego repite el orden en los botones."], ["chamber", "Y si hace falta, te lo vuelvo a mostrar. Para eso está el dúo."]] },
-    { id: "wishes", number: "05", title: "Pide algo bonito", highlight: "para ti.", desc: "Aquí no hay respuestas correctas; solo deseos. Elige tres estrellitas y yo me encargo de cruzar los dedos por ti.", goal: "ELIGE 3 DESEOS", type: "wishes", color: "rgba(255,194,174,.17)", label: "ÁRBOL DE NAVIDAD · TUS DESEOS", lines: [["fade", "Esta última parte no se gana ni se pierde."], ["chamber", "Solo quiero que el año que viene te traiga cosas muy bonitas."], ["fade", "Elige tres estrellitas. Yo también voy a pedir que estés muy feliz."]] }
+    { id: "universe", number: "01", title: "Hay recuerdos", highlight: "escondidos por aquí.", desc: "Me traje cuatro fotos nuestras para jugar a encontrar sus parejas. Voltea las cartas y mira lo que aparece; si te confundes, no pasa nada, ¿sí?", goal: "ENCUENTRA LAS 4 PAREJAS", type: "memory", color: "rgba(147,220,207,.18)", label: "RASTRO DE RECUERDOS", memory: [0, 1, 2, 3, 0, 1, 2, 3], lines: [["fade", "Hay una señal escondida en cada carta. Ojo: algunas son recuerdos que quizá te hagan sonreír."], ["chamber", "Yo las revolví, así que si te equivocas, la culpa es mía jaja. A ver, encuentra las parejas."], ["fade", "Voltea dos cartas. Cuando coincidan, el recuerdo se queda contigo."]] },
+    { id: "moments", number: "02", title: "La señal viene", highlight: "en movimiento.", desc: "Hay seis recuerdos perdidos en el sitio. Encuentra las tres señales; cada una trae dos videos que puedes reproducir aquí mismo.", goal: "RECUPERA 3 PAQUETES", type: "hunt", color: "rgba(242,205,135,.16)", label: "RASTREO DE SEÑALES", lines: [["chamber", "Mira el mapa, Radianita. Esos puntitos tienen recuerdos guardados; toca uno y vemos qué aparece."], ["fade", "Veo tres señales. No corras, Misumi; quiero verlos bien cuando los encontremos."], ["chamber", "Jaja, sí. Los abrimos acá mismo y seguimos rastreando juntos."]] },
+    { id: "art", number: "03", title: "Tu arte dejó", highlight: "estrellas por el mapa.", desc: "Me quedé mirando tus pinturas y encontré tres destellitos escondidos entre esos cielos. Encuéntralos; yo sí me puedo quedar aquí viéndolas todo el día.", goal: "ENCUENTRA 3 DETALLES", type: "art", color: "rgba(195,157,248,.19)", label: "EL MAPA DE TUS PINTURAS", lines: [["fade", "Tus cuadros tienen un montón de detalles. Vamos a buscar los que se escondieron por aquí."], ["chamber", "No es por distraerme, pero ese gato quedó precioso. Bueno… sí me distraje un poquito jaja."], ["fade", "Toca los brillos sobre la pintura. No hay forma de equivocarse."]] },
+    { id: "duo", number: "04", title: "Operación", highlight: "Michito MVP.", desc: "Radianita nos dejó una foto de su jefe en el mapa. Encuentra tres cositas escondidas y dile que estamos listos para entrar al squad.", goal: "BUSCA AL JEFE DEL SQUAD", type: "duo", color: "rgba(115,215,213,.17)", label: "RECLUTAMIENTO FELINO", lines: [["fade", "Le dibujé corazones arriba para que supiera cuánto lo queremos."], ["chamber", "Ese michi tiene mirada de quien ya decidió que esta es su casa. Me cae bien."], ["fade", "Busca tres señales en la foto. La última creo que la puso él, para negociar premios."]] },
+    { id: "wishes", number: "05", title: "Antes de irnos…", highlight: "tres cosas bonitas.", desc: "Ya casi acaba la misión. Elige tres estrellas para guardar deseos para ti; este árbol se queda brillando por si vuelves.", goal: "ELIGE 3 ESTRELLAS", type: "wishes", color: "rgba(255,194,174,.17)", label: "ÁRBOL DE NAVIDAD · SOLO PARA TI", lines: [["fade", "Esta parte es suavecito. Nada de ganar o perder; solo piensa en lo que te gustaría para ti."], ["chamber", "Yo voy a pedir que tengas días tranquilos, ideas bonitas y gente que te cuide bien."], ["fade", "Elige tres lucecitas. La misión puede esperar un ratito."]] }
   ];
   const sceneRoot = document.getElementById("sceneRoot");
   const dialogueDock = document.getElementById("dialogueDock");
@@ -36,8 +37,8 @@
   let musicTimer = 0;
   let noteCursor = 0;
   let currentSceneMode = "intro";
-  let duoKeyHandler = null;
   let memoryDeal = null;
+  let effectsActive = true;
 
   function escapeHtml(value) {
     return String(value == null ? "" : value).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
@@ -62,8 +63,8 @@
     progressPips.innerHTML = chapters.map((chapter) => '<i class="progress-pip ' + (completed.has(chapter.id) ? "is-lit" : "") + '"></i>').join("");
   }
   function speakerLabel(speaker) {
-    if (speaker === "fade") return "FADE";
-    if (speaker === "chamber") return "CHAMBER";
+    if (speaker === "fade") return agentNames.fade.toUpperCase();
+    if (speaker === "chamber") return agentNames.chamber.toUpperCase();
     return "PROTOCOLO";
   }
   function typeMessage(text) {
@@ -89,7 +90,7 @@
   function setMessage(speaker, text) {
     dialogueDock.dataset.speaker = speaker;
     speakerName.textContent = speakerLabel(speaker);
-    document.getElementById("speakerTag").textContent = speaker === "fade" ? "CANAL DE FADE · ESCUCHA" : "CANAL DE CHAMBER · EN LÍNEA";
+    document.getElementById("speakerTag").textContent = speaker === "fade" ? "RADIANITA EN EL CANAL · FADE" : "MISUMI EN EL CANAL · CHAMBER";
     typeMessage(text);
   }
   function setupConversation(lines) {
@@ -169,6 +170,11 @@
     const snowButton = document.getElementById("snowToggle");
     snowButton.setAttribute("aria-pressed", String(snowOn));
     snowButton.setAttribute("aria-label", snowOn ? "Apagar nieve" : "Encender nieve");
+    try { effectsActive = localStorage.getItem(settings.effects) !== "off"; } catch (error) { /* Los efectos quedan activos en esta visita. */ }
+    const effectsButton = document.getElementById("effectsToggle");
+    effectsButton.setAttribute("aria-pressed", String(effectsActive));
+    effectsButton.setAttribute("aria-label", effectsActive ? "Apagar efectos de sonido" : "Activar efectos de sonido");
+    effectsButton.classList.toggle("is-muted", !effectsActive);
   }
 
   function renderIntro() {
@@ -179,18 +185,18 @@
       <section class="scene scene--intro" id="inicio" aria-label="Inicio de la aventura">
         <div class="intro-copy">
           <p class="eyebrow"><i></i> REGALO DE NAVIDAD <em>·</em> 2026 <b class="eyebrow-live">● EN LÍNEA</b></p>
-          <h1 class="intro-title">EY,<br><span>ESTEFANI.</span></h1>
+          <h1 class="intro-title">EY,<br><span>RADIANITA.</span></h1>
           <div class="intro-briefing"><div class="briefing-head"><span>MENSAJE DE TU DÚO</span><b>♥ RECIBIDO</b></div><p class="intro-deck">${escapeHtml(content.introLine || "Te preparé esta misión con cariño. Ponte cómoda y disfruta, agente.")}</p></div>
           <div class="intro-meta"><span><b>01</b> 5 RETOS CORTITOS</span><span><b>02</b> RECUERDOS Y ARTE</span><span><b>03</b> UNA CARTA AL FINAL</span></div>
-          <div class="intro-actions"><button class="launch-button" id="startMission" type="button"><span>${percent ? "SEGUIR DONDE TE QUEDASTE" : "ENTRAR A LA MISIÓN"}</span><b aria-hidden="true">↗</b></button><button class="archive-open-button" type="button" data-open-gallery="photos"><span class="archive-open-icon" aria-hidden="true">▣</span> VER FOTOS Y VIDEOS</button></div>
-          <p class="intro-foot"><span>CREADO POR TU DÚO · ORO 2</span><span>UN REGALITO PARA TI, CON CARIÑO ♡</span></p>
+          <div class="intro-actions"><button class="launch-button" id="startMission" type="button"><span>${percent ? "SEGUIR LA MISIÓN" : "ENTRAR A LA MISIÓN"}</span><b aria-hidden="true">↗</b></button></div>
+          <p class="intro-foot"><span>MISUMI · CHAMBER · ORO 2</span><span>TODO LO QUE VAS A VER ESTÁ DENTRO DEL JUEGO ♡</span></p>
         </div>
         <div class="intro-constellation" aria-hidden="true">
           <div class="constellation-core"></div><div class="portal-sweep"></div><i class="orbit-gem orbit-gem--a"></i><i class="orbit-gem orbit-gem--b"></i><i class="orbit-gem orbit-gem--c"></i>
           <img class="portrait-hero portrait-hero--fade" src="assets/agents/fade.png" alt="">
           <img class="portrait-hero portrait-hero--chamber" src="assets/agents/chamber.png" alt="">
-          <span class="intro-orbit-label">PARTIDA PERSONALIZADA · ESTEFANI</span>
-          <span class="agent-callout agent-callout--fade"><b>FADE</b><small>TE CUBRE</small></span><span class="agent-callout agent-callout--chamber"><b>CHAMBER</b><small>TE ECHA PORRAS</small></span>
+          <span class="intro-orbit-label">PARTIDA PERSONALIZADA · RADIANITA</span>
+          <span class="agent-callout agent-callout--fade"><b>RADIANITA · FADE</b><small>VA CONTIGO</small></span><span class="agent-callout agent-callout--chamber"><b>MISUMI · CHAMBER</b><small>TE ECHA PORRAS</small></span>
           <span class="portrait-label"><b>✧</b> TU SQUAD YA ESTÁ LISTO <b>✦</b></span>
           <span class="intro-coordinate intro-coordinate--a">38° 15' · DÚO</span><span class="intro-coordinate intro-coordinate--b">SEÑAL 01 / 05</span>
         </div>
@@ -202,6 +208,7 @@
   function showIntro() { renderIntro(); }
 
   function runTransition(label, callback, duration) {
+    playSfx("warp");
     const shell = document.getElementById("gameShell");
     shell.classList.add("is-transitioning");
     transitionLabel.textContent = label;
@@ -234,6 +241,7 @@
     return -1;
   }
   function startMission() {
+    armAudio().then(() => playSfx("launch")).catch(() => {});
     const first = nextUnfinishedIndex(0);
     runTransition("CARGANDO RECUERDOS", () => {
       if (first === -1) showFinal();
@@ -249,8 +257,7 @@
   }
 
   function boardShell(chapter, body, footer) {
-    const archiveTab = chapter.type === "art" ? "art" : chapter.id === "moments" ? "clips" : chapter.id === "universe" ? "photos" : "favorites";
-    return `<div class="board-orbit" aria-hidden="true"></div><div class="board-aura" aria-hidden="true"></div><section class="game-board" aria-label="Mini juego: ${escapeHtml(chapter.label)}"><div class="board-topline"><span class="board-channel"><i></i>${escapeHtml(chapter.label)}</span><button class="archive-button" type="button" data-open-gallery="${archiveTab}"><span aria-hidden="true">▧</span> RECUERDOS</button><b id="boardStep">RONDA ACTIVA</b></div><div class="board-body">${body}</div><div class="board-footer"><span>${footer}</span><span class="board-footer-seal">ESTEFANI <i>×</i> ORO 2</span></div></section>`;
+    return `<div class="board-orbit" aria-hidden="true"></div><div class="board-aura" aria-hidden="true"></div><section class="game-board" aria-label="Mini juego: ${escapeHtml(chapter.label)}"><div class="board-topline"><span class="board-channel"><i></i>${escapeHtml(chapter.label)}</span><b class="round-status" id="boardStep">RONDA ACTIVA</b></div><div class="board-body">${body}</div><div class="board-footer"><span>${footer}</span><span class="board-footer-seal">RADIANITA <i>×</i> MISUMI</span></div></section>`;
   }
   function renderChapter(index) {
     currentChapter = index;
@@ -260,7 +267,7 @@
     showDialogue();
     document.getElementById("hudStatus").textContent = "CANAL PRIVADO · ABIERTO";
     document.getElementById("hudChapter").textContent = "MISIÓN " + chapter.number + " · 05";
-    const body = `<div class="scene-number"><b>${chapter.number}</b><i></i> MISIÓN ${chapter.number} <em>/</em> 05</div><h1 class="scene-title">${chapter.title}<br><span>${chapter.highlight}</span></h1><p class="scene-description">${chapter.desc}</p><div class="objective-line"><b>✦</b><span>OBJETIVO</span><strong>${chapter.goal}</strong></div><div class="mission-loadout"><span><i>♧</i> ESTEFANI <b>PLATA 3</b></span><span><i>◈</i> TU DÚO <b>ORO 2</b></span></div><div class="mission-route"><span>RUTA DE LA MISIÓN</span><div>${chapters.map((item, routeIndex) => `<i class="${routeIndex < index ? "is-cleared" : routeIndex === index ? "is-current" : ""}" title="Misión ${routeIndex + 1}"></i>`).join("")}</div></div>`;
+    const body = `<div class="scene-number"><b>${chapter.number}</b><i></i> MISIÓN ${chapter.number} <em>/</em> 05</div><h1 class="scene-title">${chapter.title}<br><span>${chapter.highlight}</span></h1><p class="scene-description">${chapter.desc}</p><div class="objective-line"><b>✦</b><span>OBJETIVO</span><strong>${chapter.goal}</strong></div><div class="mission-loadout"><span><i>♧</i> RADIANITA <b>PLATA 3</b></span><span><i>◈</i> MISUMI <b>ORO 2</b></span></div><div class="mission-route"><span>RUTA DE LA MISIÓN</span><div>${chapters.map((item, routeIndex) => `<i class="${routeIndex < index ? "is-cleared" : routeIndex === index ? "is-current" : ""}" title="Misión ${routeIndex + 1}"></i>`).join("")}</div></div>`;
     sceneRoot.innerHTML = `<section class="scene scene--mission" data-mission="${chapter.type}" style="--scene-glow:${chapter.color}" aria-label="Misión ${chapter.number}"><div class="mission-copy-panel"><div class="scene-copy">${body}</div></div><div class="board-wrap"><div class="board-coordinate board-coordinate--one">ROUND ${chapter.number} <i>·</i> CO-OP</div><div class="board-coordinate board-coordinate--two">POLAR SITE <i>●</i> ONLINE</div><div id="boardMount"></div></div><div class="mission-crosshair" aria-hidden="true"><i></i><b></b><em></em></div></section>`;
     renderMiniGame(chapter);
     if (chapterReady) {
@@ -272,7 +279,7 @@
   }
   function renderMiniGame(chapter) {
     if (chapter.type === "memory") renderMemoryGame(chapter);
-    else if (chapter.type === "aim") renderAimGame(chapter);
+    else if (chapter.type === "hunt") renderSignalHunt(chapter);
     else if (chapter.type === "art") renderArtGame(chapter);
     else if (chapter.type === "duo") renderDuoGame(chapter);
     else renderWishesGame(chapter);
@@ -298,10 +305,11 @@
       dialogueQueue = [];
       toastMessage("Una estrella más se unió a tu constelación.");
       createSparkles();
+      playSfx("victory");
       showOutcome("victory");
     } else {
       dialogueQueue = [];
-      setMessage("chamber", "Ya conocías este recuerdo. Cuando quieras, seguimos con la siguiente señal.");
+      setMessage("chamber", "Esta ruta ya la jugamos, Radianita. Si quieres, la puedes recorrer otra vez desde el inicio.");
     }
     updateDialogueButton();
   }
@@ -321,7 +329,7 @@
     screen.setAttribute("role", "dialog");
     screen.setAttribute("aria-modal", "true");
     screen.setAttribute("aria-labelledby", "outcomeTitle");
-    screen.innerHTML = `<div class="outcome-scanlines" aria-hidden="true"></div><div class="outcome-grid" aria-hidden="true"></div><div class="outcome-burst" aria-hidden="true"></div><div class="outcome-content"><div class="outcome-agent"><img src="assets/agents/chamber.png" alt=""><span>CHAMBER <i>·</i> TU DÚO ORO 2</span></div><p class="outcome-kicker">${victory ? "ESA RONDA ES TUYA" : "UY… ESA NO CONTABA"}</p><h2 id="outcomeTitle">${victory ? "¡VICTORIA!" : "DERROTA"}<i>${victory ? "✦" : "↻"}</i></h2><div class="outcome-message"><span>CHAMBER <i>·</i> VOZ DE DÚO</span><p class="outcome-quote">${escapeHtml(quote)}</p></div><p class="outcome-subline">${victory ? "Plata 3, Oro te está esperando. Yo te hago barra desde Oro 2 jaja." : "Las estrellas que ya juntaste no se pierden. Respira, me quedo contigo; le damos otra cuando quieras."}</p><button class="outcome-action" id="outcomeAction" type="button">${victory ? "¡VAMOS A LA SIGUIENTE!" : "VA, OTRA VEZ"}<span aria-hidden="true">↗</span></button><small class="outcome-foot">${victory ? "UNA MÁS PARA TU CONSTELACIÓN" : "NO SE BORRA NADA DE LO QUE YA GANASTE"}</small></div>`;
+    screen.innerHTML = `<div class="outcome-scanlines" aria-hidden="true"></div><div class="outcome-grid" aria-hidden="true"></div><div class="outcome-burst" aria-hidden="true"></div><div class="outcome-content"><div class="outcome-agent"><img src="assets/agents/chamber.png" alt=""><span>${escapeHtml(agentNames.chamber.toUpperCase())} <i>·</i> ORO 2</span></div><p class="outcome-kicker">${victory ? "ESA RONDA ES TUYA" : "UY… ESA NO CONTABA"}</p><h2 id="outcomeTitle">${victory ? "¡VICTORIA!" : "DERROTA"}<i>${victory ? "✦" : "↻"}</i></h2><div class="outcome-message"><span>${escapeHtml(agentNames.chamber.toUpperCase())} <i>·</i> VOZ DE DÚO</span><p class="outcome-quote">${escapeHtml(quote)}</p></div><p class="outcome-subline">${victory ? "Plata 3, Oro te está esperando. Yo te hago barra desde Oro 2 jaja." : "Las estrellas que ya juntaste no se pierden. Respira, aquí sigo; le damos otra cuando quieras."}</p><button class="outcome-action" id="outcomeAction" type="button">${victory ? "¡VAMOS A LA SIGUIENTE!" : "VA, OTRA VEZ"}<span aria-hidden="true">↗</span></button><small class="outcome-foot">${victory ? "UNA MÁS PARA TU CONSTELACIÓN" : "NO SE BORRA NADA DE LO QUE YA GANASTE"}</small></div>`;
     shell.appendChild(screen);
     if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       for (let i = 0; i < 28; i += 1) {
@@ -364,130 +372,169 @@
   function renderMemoryGame(chapter) {
     const symbols = memoryDeal ? memoryDeal.slice() : chapter.memory.slice().sort(() => Math.random() - .5);
     memoryDeal = symbols.slice();
-    mountBoard(chapter, '<div class="memory-grid" id="memoryGrid">' + symbols.map((symbol, index) => '<button class="memory-card" type="button" data-symbol="' + symbol + '" data-index="' + index + '" aria-label="Carta oculta ' + (index + 1) + '"><span aria-hidden="true">✧</span></button>').join("") + '</div><div class="board-status" id="boardStatus"><span>Parejas encontradas</span><strong id="memoryCount">0 / 3</strong></div>', "SI TE CONFUNDES, CHAMBER TE DA REVANCHA");
+    const photos = Array.isArray(content.photos) ? content.photos : [];
+    mountBoard(chapter, '<div class="memory-grid" id="memoryGrid">' + symbols.map((photoIndex, index) => {
+      const photo = photos[photoIndex] || {};
+      return '<button class="memory-card" type="button" data-symbol="' + photoIndex + '" data-index="' + index + '" aria-label="Recuerdo oculto ' + (index + 1) + '"><span aria-hidden="true">✦</span><img src="' + escapeHtml(photo.src || "") + '" alt="" loading="lazy"></button>';
+    }).join("") + '</div><div class="board-status" id="boardStatus"><span>Recuerdos encontrados</span><strong id="memoryCount">0 / 4</strong></div><div class="memory-reveal" id="memoryReveal" aria-live="polite"><span>ARCHIVO PERSONAL · TOCA UNA CARTA</span><p>Hay recuerdos tuyos escondidos entre la nieve.</p></div>', "VOLTEA LAS CARTAS · CADA PAREJA GUARDA UNA HISTORIA");
     let first = null;
     let locked = false;
     let pairs = 0;
+    let misses = 0;
     document.querySelectorAll(".memory-card").forEach((button) => button.addEventListener("click", () => {
       if (locked || button.classList.contains("is-open") || button.classList.contains("is-match")) return;
       button.classList.add("is-open");
-      button.querySelector("span").textContent = button.dataset.symbol;
-      button.setAttribute("aria-label", "Carta " + button.dataset.symbol);
+      playSfx("flip");
+      button.setAttribute("aria-label", "Recuerdo " + (Number(button.dataset.symbol) + 1));
       if (!first) { first = button; return; }
       if (first.dataset.symbol === button.dataset.symbol) {
         first.classList.add("is-match"); button.classList.add("is-match");
-        first.setAttribute("aria-label", "Pareja encontrada: " + first.dataset.symbol);
-        button.setAttribute("aria-label", "Pareja encontrada: " + button.dataset.symbol);
+        const photoIndex = Number(button.dataset.symbol);
+        const photo = photos[photoIndex] || {};
+        const reaction = content.reactions && content.reactions.photos && content.reactions.photos[photoIndex] || photo.caption || "Este recuerdo se queda en la misión.";
+        first.setAttribute("aria-label", "Pareja encontrada: " + (photo.alt || "recuerdo"));
+        button.setAttribute("aria-label", "Pareja encontrada: " + (photo.alt || "recuerdo"));
         first.disabled = true; button.disabled = true; first = null; pairs += 1;
-        document.getElementById("memoryCount").textContent = pairs + " / 3";
-        setMessage("fade", ["¡Sí! Ese recuerdo encontró su pareja.", "Esa combinación se siente como encontrar un secreto entre las estrellas.", "Una pareja más y tendremos el mapa completo."][pairs - 1]);
-        if (pairs === 3) { memoryDeal = null; finishChapter(false); }
+        playSfx("match");
+        document.getElementById("memoryCount").textContent = pairs + " / 4";
+        document.getElementById("memoryReveal").innerHTML = '<img src="' + escapeHtml(photo.src || "") + '" alt="' + escapeHtml(photo.alt || "Recuerdo encontrado") + '"><div><span>RECUERDO RECUPERADO · 0' + pairs + '</span><p>' + escapeHtml(photo.caption || "Un recuerdo bonito que se queda aquí.") + '</p></div>';
+        setMessage("chamber", reaction);
+        if (pairs === 4) { memoryDeal = null; finishChapter(false); }
       } else {
         locked = true;
         first = null;
-        showOutcome("defeat");
+        misses += 1;
+        playSfx("miss");
+        const lines = ["Uy, esas no eran. Yo las mezclé, así que cero culpa tuya jaja.", "Casi, Radianita. Si yo estuviera al lado te pasaba una pista… bueno, sí te la paso: mira las fotos con calma.", "Jajaja, ahora sí me hice bolas yo. Respira y en la revancha buscamos juntas las que faltan."];
+        setMessage("chamber", lines[Math.min(misses - 1, lines.length - 1)]);
+        if (misses >= 3) {
+          window.setTimeout(() => showOutcome("defeat"), 620);
+          window.setTimeout(() => {
+            document.querySelectorAll('.memory-card:not(.is-match)').forEach((card) => card.classList.remove("is-open"));
+          }, 540);
+          return;
+        }
+        window.setTimeout(() => {
+          document.querySelectorAll('.memory-card:not(.is-match)').forEach((card) => {
+            if (card.classList.contains("is-open")) {
+              card.classList.remove("is-open");
+              card.setAttribute("aria-label", "Recuerdo oculto " + (Number(card.dataset.index) + 1));
+            }
+          });
+          locked = false;
+        }, 850);
       }
     }));
   }
-  function renderAimGame(chapter) {
-    mountBoard(chapter, '<div class="aim-range" id="aimRange"><i class="aim-axis"></i><i class="aim-axis aim-axis--vertical"></i><button class="target-button" id="aimTarget" type="button" aria-label="Tocar destello para acertar" style="--target-x:24%;--target-y:31%">✦</button></div><div class="board-status" id="boardStatus"><span>Destellos recuperados</span><strong id="aimCount">0 / 3</strong></div>', "SIN CRONÓMETRO · CADA DESTELLO ESPERA TU TOQUE");
-    const coords = [[24,31],[73,27],[56,70]];
-    let hits = 0;
-    const target = document.getElementById("aimTarget");
-    target.addEventListener("click", () => {
-      const ring = document.createElement("i");
-      ring.className = "aim-hit-ring";
-      ring.style.setProperty("--target-x", coords[hits][0] + "%");
-      ring.style.setProperty("--target-y", coords[hits][1] + "%");
-      document.getElementById("aimRange").appendChild(ring);
-      window.setTimeout(() => ring.remove(), 600);
-      hits += 1;
-      document.getElementById("aimCount").textContent = hits + " / 3";
-      setMessage(hits === 2 ? "chamber" : "fade", hits === 3 ? "Tres aciertos. Este recuerdo ya vuelve a casa contigo." : ["Un destello, directo al centro.", "Qué buena puntería. La siguiente señal se acerca."][hits - 1]);
-      if (hits === 3) { target.remove(); finishChapter(false); return; }
-      const next = coords[hits];
-      target.style.setProperty("--target-x", next[0] + "%");
-      target.style.setProperty("--target-y", next[1] + "%");
-      target.animate([{ transform: "translate(-50%,-50%) scale(.2)", opacity: 0 }, { transform: "translate(-50%,-50%) scale(1)", opacity: 1 }], { duration: 360, easing: "cubic-bezier(.2,.8,.2,1)" });
-    });
-    document.getElementById("aimRange").addEventListener("click", (event) => {
-      if (event.target !== target && !target.contains(event.target)) showOutcome("defeat");
-    });
+  function renderSignalHunt(chapter) {
+    const clips = Array.isArray(content.clips) ? content.clips : [];
+    const points = [[18,31],[70,20],[45,70]];
+    mountBoard(chapter, '<div class="signal-hunt"><div class="signal-map" id="signalMap"><div class="signal-map-readout"><span>MAPA DE SEÑAL</span><b id="signalReadout">3 PUNTOS ACTIVOS</b></div><i class="signal-map-route"></i>' + points.map((point, index) => '<button class="signal-beacon" type="button" data-signal="' + index + '" style="--signal-x:' + point[0] + '%;--signal-y:' + point[1] + '%" aria-label="Revisar señal ' + (index + 1) + '"><span>' + String(index + 1).padStart(2, "0") + '</span><i>✦</i></button>').join("") + '<div class="signal-map-coords">POLAR SITE · SECTOR ' + (Math.floor(Math.random() * 8) + 1) + '</div></div><div class="signal-packet" id="signalPacket" hidden></div></div><div class="board-status"><span>Paquetes recuperados</span><strong id="signalCount">0 / 3</strong></div>', "BUSCA LOS PULSOS · CADA UNO GUARDA DOS VIDEOS");
+    let packetIndex = 0;
+    let opening = false;
+    const foundSignals = new Set();
+    const map = document.getElementById("signalMap");
+    const packet = document.getElementById("signalPacket");
+    const count = document.getElementById("signalCount");
+    const beacons = Array.from(document.querySelectorAll(".signal-beacon"));
+    beacons.forEach((beacon) => beacon.addEventListener("click", () => {
+      const signalIndex = Number(beacon.dataset.signal);
+      if (opening || foundSignals.has(signalIndex)) return;
+      opening = true;
+      playSfx("ping");
+      foundSignals.add(signalIndex);
+      beacon.classList.add("is-found");
+      beacon.disabled = true;
+      map.hidden = true;
+      const firstClipIndex = signalIndex * 2;
+      const pair = clips.slice(firstClipIndex, firstClipIndex + 2);
+      let visibleClip = 0;
+      function drawPacket() {
+        const clip = pair[visibleClip] || {};
+        const clipIndex = firstClipIndex + visibleClip;
+        const title = clip.title || "Recuerdo recuperado";
+        packet.innerHTML = '<div class="packet-head"><span>ARCHIVO RECUPERADO · 0' + (packetIndex + 1) + '</span><b>SEÑAL LIMPIA ✦</b></div><div class="found-clip" id="foundClip"><div class="clip-hud"><span>MEMORIA <b>' + String(visibleClip + 1).padStart(2, "0") + '</b> / 02</span><span>ARCHIVO ' + String(clipIndex + 1).padStart(2, "0") + ' · PERSONAL</span></div><video src="' + escapeHtml(clip.src || "") + '" controls playsinline preload="metadata" aria-label="' + escapeHtml(title) + '" data-clip-index="' + clipIndex + '"></video><p><b>' + escapeHtml(title) + '</b><span>' + escapeHtml(clip.caption || "Un recuerdo que quería guardar contigo.") + '</span></p></div><div class="packet-actions">' + (pair.length > 1 ? '<button class="packet-watch-next" type="button" id="packetWatchNext">' + (visibleClip === 0 ? "VER EL OTRO RECUERDO" : "VOLVER AL PRIMERO") + '<i>↻</i></button>' : '') + '<button class="packet-next" type="button" id="packetNext">' + (packetIndex === 2 ? "YA ESTÁN A SALVO · TERMINAR" : "SEGUIR EL RASTRO · 0" + (packetIndex + 2)) + '<i>↗</i></button></div>';
+        const video = packet.querySelector("video");
+        video.addEventListener("play", () => {
+          setMessage("chamber", clip.caption || "Este también lo quería guardar contigo.");
+          playSfx("play");
+        });
+        document.getElementById("packetWatchNext")?.addEventListener("click", () => {
+          video.pause();
+          visibleClip = (visibleClip + 1) % pair.length;
+          playSfx("flip");
+          drawPacket();
+        });
+        document.getElementById("packetNext").addEventListener("click", () => {
+          packet.querySelectorAll("video").forEach((item) => item.pause());
+          packetIndex += 1;
+          if (packetIndex >= 3) { finishChapter(false); return; }
+          packet.hidden = true;
+          map.hidden = false;
+          opening = false;
+          document.getElementById("signalReadout").textContent = (3 - foundSignals.size) + " PUNTOS ACTIVOS";
+          setMessage("fade", ["Una señal menos. Queda otra guardada por ahí.", "El último pulso está en el mapa. Yo te sigo, Misumi."][packetIndex - 1]);
+          playSfx("ping");
+        });
+      }
+      drawPacket();
+      packet.hidden = false;
+      packet.classList.remove("is-revealing"); void packet.offsetWidth; packet.classList.add("is-revealing");
+      setMessage("chamber", ["Ya apareció el primero. ¿Ves? Todo este tiempo guardando videos como si fuera un agente secreto jaja.", "Otro paquete recuperado. Este también lo quería dejar aquí para ti.", "Última señal. Mira nomás todo lo que hemos ido guardando sin darnos cuenta."][packetIndex]);
+      playSfx("reveal");
+      count.textContent = foundSignals.size + " / 3";
+    }));
   }
   function renderArtGame(chapter) {
-    const colors = [{ name: "Aurora", color: "#9df1df" }, { name: "Navidad", color: "#f4d99a" }, { name: "Sueño", color: "#d2a8ff" }, { name: "Cariño", color: "#ff91a2" }];
-    mountBoard(chapter, '<div class="art-studio"><div class="canvas-dream" id="paintCanvas" aria-label="Lienzo de constelación"><span class="paint-star">✦</span><span class="paint-star">✧</span><span class="paint-star">✦</span><i class="paint-trail" id="paintTrail"></i></div><div class="palette-wrap"><span class="palette-label">ELIGE UN COLOR</span><div class="palette-options">' + colors.map((color, index) => '<button type="button" class="palette-choice" data-color="' + color.color + '" data-name="' + color.name + '" style="--swatch:' + color.color + '" aria-label="Elegir color ' + color.name + '" title="' + color.name + '"></button>').join("") + '</div><p class="palette-note" id="paletteNote">Tu paleta, tus reglas. Pinta tres estrellas.</p><div class="board-status" id="boardStatus"><span>Colores elegidos</span><strong id="paintCount">0 / 3</strong></div></div></div>', "MINI TALLER · CADA TONO ES UNA ELECCIÓN TUYA");
-    let paints = 0;
-    document.querySelectorAll(".palette-choice").forEach((button) => button.addEventListener("click", () => {
-      if (paints >= 3) return;
-      button.classList.add("is-picked");
-      const star = document.querySelectorAll(".paint-star")[paints];
-      star.style.setProperty("--paint-color", button.dataset.color);
-      star.classList.add("is-painted");
-      const trail = document.getElementById("paintTrail");
-      trail.classList.remove("is-visible"); void trail.offsetWidth; trail.classList.add("is-visible");
-      paints += 1;
-      document.getElementById("paintCount").textContent = paints + " / 3";
-      document.getElementById("paletteNote").textContent = ["Un tono suave para empezar.", "Esa combinación ya tiene algo especial.", "Mira lo que creaste. Este cielo ya es tuyo."][paints - 1];
-      setMessage("fade", ["Ese color le queda perfecto a esta noche.", "Va tomando forma, como las ideas que nacen de ti.", "Qué bonita constelación. Solo tú podías imaginarla así."][paints - 1]);
-      if (paints === 3) finishChapter(false);
+    const art = Array.isArray(content.artworks) ? content.artworks : [];
+    const primary = art[0] || {};
+    const secondary = art[1] || {};
+    const targets = [
+      { x: 36, y: 72, clue: "la mariposa que se coló en el atardecer", line: "Hasta la mariposa quiso salir en tu cuadro. Te quedó precioso, Radianita." },
+      { x: 26, y: 83, clue: "el gatito negro mirando el cielo", line: "Ese gatito viendo el cielo… no sé, tiene algo que dan ganas de quedarse un rato ahí." },
+      { x: 75, y: 83, clue: "el gatito blanco bajo la luna", line: "Los dos cielos y los dos gatitos. Se nota todo el cariño que le pusiste a estas pinturas." }
+    ];
+    mountBoard(chapter, '<div class="art-hunt"><div class="art-hunt-gallery"><figure class="art-piece art-piece--main"><img src="' + escapeHtml(primary.src || "") + '" alt="' + escapeHtml(primary.alt || "Pintura de gatitos al atardecer") + '"><figcaption><span>LIENZO 01</span> · TU UNIVERSO</figcaption>' + targets.map((target, index) => '<button class="art-spark" type="button" data-art-detail="' + index + '" style="--hot-x:' + target.x + '%;--hot-y:' + target.y + '%" aria-label="Encontrar detalle: ' + escapeHtml(target.clue) + '"><i>✦</i></button>').join("") + '</figure><figure class="art-piece art-piece--side"><img src="' + escapeHtml(secondary.src || "") + '" alt="' + escapeHtml(secondary.alt || "Pintura de un gato bajo las estrellas") + '"><figcaption><span>LIENZO 02</span> · OTRO MUNDO TUYO</figcaption></figure></div><div class="art-hunt-log"><div class="hunt-log-head"><span>DETALLES ENCONTRADOS</span><b id="artCount">00 / 03</b></div><p id="artHint">Busca los destellos escondidos dentro de tus pinturas.</p><div class="art-clues">' + targets.map((target, index) => '<span id="artClue' + index + '">◇ ' + (index + 1) + ' · ???</span>').join("") + '</div></div></div><div class="board-status"><span>Tu arte, en primera fila</span><strong id="boardStatusCount">✦ ✦ ✦</strong></div>', "EXPLORA TUS LIENZOS · TOCA LOS DESTELLOS");
+    let found = 0;
+    document.querySelectorAll(".art-spark").forEach((button) => button.addEventListener("click", () => {
+      const index = Number(button.dataset.artDetail);
+      if (button.disabled) return;
+      button.disabled = true; button.classList.add("is-found"); found += 1;
+      document.getElementById("artCount").textContent = String(found).padStart(2, "0") + " / 03";
+      document.getElementById("artClue" + index).textContent = "✦ " + (index + 1) + " · " + targets[index].clue;
+      document.getElementById("artClue" + index).classList.add("is-found");
+      document.getElementById("artHint").textContent = targets[index].line;
+      document.getElementById("boardStatusCount").textContent = found + " / 3";
+      setMessage(index === 2 ? "fade" : "chamber", targets[index].line);
+      playSfx("reveal");
+      if (found === 3) {
+        document.getElementById("artHint").textContent = (primary.note || "Qué bonito lo que haces. Sigue pintando.") + " Esta parte tenía que estar en tu misión.";
+        finishChapter(false);
+      }
     }));
   }
   function renderDuoGame(chapter) {
-    const icons = ["✦", "☾", "♡", "✿"];
-    const sequence = [2, 0, 3, 1];
-    mountBoard(chapter, '<div class="duo-game"><div class="sequence-display" id="sequenceDisplay" aria-label="Destellos de la clave">' + icons.map((icon, index) => '<span class="sequence-orb" data-orb="' + index + '">' + icon + '</span>').join("") + '</div><div class="sequence-pad">' + icons.map((icon, index) => '<button type="button" class="sequence-key" data-key="' + index + '" style="--key-color:' + ["#9df1df","#d2a8ff","#ff91a2","#f4d99a"][index] + '" aria-label="Símbolo ' + (index + 1) + '">' + icon + '</button>').join("") + '</div><div class="sequence-tools"><span class="sequence-help" id="sequenceHelp">Pulsa mostrar para ver la clave.</span><button class="small-pill" id="showSequence" type="button">MOSTRAR CLAVE</button></div><div class="board-status" id="boardStatus"><span>Sincronía</span><strong id="sequenceCount">0 / 4</strong></div></div>', "UNA PISTA SIEMPRE DISPONIBLE · NO HAY PRISA");
-    let inputIndex = 0;
-    let showing = false;
-    const keys = Array.from(document.querySelectorAll(".sequence-key"));
-    const orbs = Array.from(document.querySelectorAll(".sequence-orb"));
-    function setKeysDisabled(disabled) { keys.forEach((key) => { key.disabled = disabled; }); }
-    function showSequence() {
-      if (showing) return;
-      showing = true;
-      inputIndex = 0;
-      setKeysDisabled(true);
-      document.getElementById("sequenceCount").textContent = "0 / 4";
-      document.getElementById("sequenceHelp").textContent = "Observa con calma…";
-      let n = 0;
-      function lightNext() {
-        orbs.forEach((orb) => orb.classList.remove("is-lit"));
-        if (n >= sequence.length) {
-          showing = false; setKeysDisabled(false);
-          document.getElementById("sequenceHelp").textContent = "Ahora repite el orden con los cuatro símbolos.";
-          return;
-        }
-        const orb = orbs[sequence[n]];
-        orb.classList.add("is-lit");
-        window.setTimeout(() => { orb.classList.remove("is-lit"); n += 1; window.setTimeout(lightNext, 260); }, 510);
-      }
-      window.setTimeout(lightNext, 280);
-    }
-    function pressKey(keyIndex) {
-      if (showing || keys[keyIndex].disabled) return;
-      keys[keyIndex].classList.add("is-pressed");
-      window.setTimeout(() => keys[keyIndex].classList.remove("is-pressed"), 180);
-      if (sequence[inputIndex] !== keyIndex) {
-        document.getElementById("sequenceHelp").textContent = "La señal se desvió. Chamber te guarda la revancha.";
-        setKeysDisabled(true);
-        showOutcome("defeat");
-        return;
-      }
-      inputIndex += 1;
-      document.getElementById("sequenceCount").textContent = inputIndex + " / 4";
-      if (inputIndex === 4) {
-        document.getElementById("sequenceHelp").textContent = "Canal sincronizado. Somos un gran equipo.";
-        finishChapter(false);
-      }
-    }
-    document.getElementById("showSequence").addEventListener("click", showSequence);
-    keys.forEach((key) => key.addEventListener("click", () => pressKey(Number(key.dataset.key))));
-    if (duoKeyHandler) window.removeEventListener("keydown", duoKeyHandler);
-    duoKeyHandler = (event) => {
-      if (currentSceneMode !== "chapter" || chapters[currentChapter].type !== "duo") return;
-      if (/^[1-4]$/.test(event.key)) pressKey(Number(event.key) - 1);
-    };
-    window.addEventListener("keydown", duoKeyHandler);
+    const photo = (Array.isArray(content.photos) ? content.photos[3] : {}) || {};
+    const finds = [
+      { x: 50, y: 12, clue: "dos corazoncitos" , line: "Esos corazoncitos ya lo dicen todo. El michi sabe que aquí lo quieren un montón." },
+      { x: 48, y: 29, clue: "la mirada del jefe", line: "Esa mirada es de capitán. No sé si nos está aprobando o esperando que le sirvamos algo jaja." },
+      { x: 55, y: 93, clue: "su sello oficial", line: "Listo, queda reclutado. Aunque creo que él nos reclutó primero." }
+    ];
+    mountBoard(chapter, '<div class="cat-hunt"><div class="cat-photo-wrap"><img src="' + escapeHtml(photo.src || "") + '" alt="' + escapeHtml(photo.alt || "El gato negro del squad") + '">' + finds.map((find, index) => '<button class="cat-find" type="button" data-cat-find="' + index + '" style="--hot-x:' + find.x + '%;--hot-y:' + find.y + '%" aria-label="Buscar ' + escapeHtml(find.clue) + '"><i>✦</i></button>').join("") + '</div><div class="cat-mission-panel"><span>OBJETIVO DE DÚO · SQUAD FELINO</span><h3 id="catHint">¿Dónde dejó las pistas el capitán?</h3><div class="cat-find-list">' + finds.map((find, index) => '<b id="catClue' + index + '">◇ ' + (index + 1) + ' · POR ENCONTRAR</b>').join("") + '</div><p><strong id="catCount">00 / 03</strong> señales encontradas</p></div></div><div class="board-status"><span>Estado del reclutamiento</span><strong id="catStatus">PENDIENTE</strong></div>', "BUSCA LOS TRES SELLOS DEL GATO · SIN PRISA");
+    let found = 0;
+    document.querySelectorAll(".cat-find").forEach((button) => button.addEventListener("click", () => {
+      const index = Number(button.dataset.catFind);
+      if (button.disabled) return;
+      button.disabled = true; button.classList.add("is-found"); found += 1;
+      document.getElementById("catCount").textContent = String(found).padStart(2, "0") + " / 03";
+      document.getElementById("catClue" + index).textContent = "✦ " + (index + 1) + " · " + finds[index].clue.toUpperCase();
+      document.getElementById("catClue" + index).classList.add("is-found");
+      document.getElementById("catHint").textContent = finds[index].line;
+      document.getElementById("catStatus").textContent = found === 3 ? "RECLUTADO ✦" : "BUSCANDO…";
+      setMessage(index === 1 ? "fade" : "chamber", finds[index].line);
+      playSfx("match");
+      if (found === 3) finishChapter(false);
+    }));
   }
   function renderWishesGame(chapter) {
     const wishes = Array.isArray(content.wishes) && content.wishes.length ? content.wishes : ["Que el año nuevo traiga momentos bonitos."];
@@ -499,6 +546,7 @@
       if (selected.has(index)) return;
       selected.add(index);
       button.classList.add("is-lit"); button.disabled = true;
+      playSfx("wish");
       document.getElementById("wishText").textContent = wishes[indices[index] % wishes.length];
       document.getElementById("wishCount").textContent = "DESEOS ELEGIDOS · " + selected.size + " / 3";
       const tree = document.querySelector(".wish-tree-art");
@@ -506,139 +554,6 @@
       setMessage(index === 1 ? "chamber" : "fade", ["Un deseo luminoso para tu camino.", "Sí. Que este año te acerque a lo que te hace feliz.", "Y que nunca te falten motivos para creer en todas tus ideas."][selected.size - 1]);
       if (selected.size === 3) finishChapter(false);
     }));
-  }
-
-  function galleryItems(category) {
-    if (category === "photos") return Array.isArray(content.photos) ? content.photos : [];
-    if (category === "clips") return Array.isArray(content.clips) ? content.clips : [];
-    if (category === "art") return Array.isArray(content.artworks) ? content.artworks : [];
-    return Array.isArray(content.favorites) ? content.favorites : [];
-  }
-  function showGalleryReaction(category, index) {
-    const item = galleryItems(category)[index] || {};
-    const lines = content.reactions && Array.isArray(content.reactions[category]) ? content.reactions[category] : [];
-    const personalLine = category === "art" ? item.note : "";
-    const text = personalLine || (lines.length ? lines[index % lines.length] : "Este recuerdo merece un lugar en la misión.");
-    const speaker = category === "art" && index === 1 ? "fade" : "chamber";
-    const avatar = document.getElementById("galleryReactionAvatar");
-    const name = document.getElementById("galleryReactionName");
-    const line = document.getElementById("galleryReactionLine");
-    if (avatar) avatar.src = speaker === "fade" ? "assets/agents/fade.png" : "assets/agents/chamber.png";
-    if (avatar) avatar.alt = "";
-    if (name) name.textContent = speaker === "fade" ? "FADE" : "CHAMBER";
-    if (line) line.textContent = text;
-    const reaction = document.getElementById("galleryReaction");
-    if (reaction) {
-      reaction.classList.remove("is-speaking");
-      void reaction.offsetWidth;
-      reaction.classList.add("is-speaking");
-    }
-    setMessage(speaker, text);
-  }
-  function galleryMarkup(category) {
-    const items = galleryItems(category);
-    if (!items.length) return '<p class="gallery-empty">Este espacio espera un recuerdo nuevo.</p>';
-    if (category === "photos" || category === "art") {
-      return '<div class="gallery-grid gallery-grid--images">' + items.map((item, index) => `<button type="button" class="gallery-image-card" data-gallery-image="${index}" aria-label="Ampliar ${escapeHtml(item.alt || item.title || "recuerdo")}"><img src="${escapeHtml(item.src || "")}" alt="${escapeHtml(item.alt || item.title || "Recuerdo")}" loading="lazy"><span class="gallery-card-caption"><b>${escapeHtml(item.caption || item.title || "Un recuerdo bonito")}</b><small>${category === "art" ? "ARTE · TOCA PARA VER" : "FOTO · TOCA PARA AMPLIAR"}</small></span><i aria-hidden="true">↗</i></button>`).join("") + '</div>';
-    }
-    if (category === "clips") {
-      return '<div class="gallery-grid gallery-grid--videos">' + items.map((item, index) => `<article class="gallery-video-card"><video src="${escapeHtml(item.src || "")}" controls playsinline preload="metadata" aria-label="${escapeHtml(item.title || "Recuerdo en video")}" data-video-index="${index}"></video><div class="gallery-video-copy"><p class="gallery-video-label">RECUERDO · ${String(index + 1).padStart(2, "0")}</p><h3>${escapeHtml(item.title || "Un recuerdo en movimiento")}</h3><p>${escapeHtml(item.caption || "Un pequeño recuerdo para volver a ver.")}</p></div></article>`).join("") + '</div>';
-    }
-    return '<div class="gallery-grid gallery-grid--favorites">' + items.map((item, index) => `<button type="button" class="favorite-card" data-favorite-index="${index}"><span class="favorite-icon" aria-hidden="true">${escapeHtml(item.icon || "✦")}</span><span><small>${escapeHtml(item.label || "Algo especial")}</small><b>${escapeHtml(item.value || "Un detalle que hace bonito tu universo.")}</b></span><i aria-hidden="true">✦</i></button>`).join("") + '</div>';
-  }
-  function showGallery(initialCategory) {
-    document.getElementById("galleryOverlay")?.remove();
-    const opener = document.activeElement;
-    const categories = [
-      ["favorites", "GUSTOS"], ["photos", "FOTOS"], ["clips", "VIDEOS"], ["art", "ARTE"]
-    ];
-    const overlay = document.createElement("section");
-    overlay.className = "gallery-overlay";
-    overlay.id = "galleryOverlay";
-    overlay.setAttribute("role", "dialog");
-    overlay.setAttribute("aria-modal", "true");
-    overlay.setAttribute("aria-labelledby", "galleryTitle");
-    overlay.dataset.category = categories.some(([key]) => key === initialCategory) ? initialCategory : "photos";
-    overlay.innerHTML = `<div class="gallery-panel"><header class="gallery-header"><div><p class="gallery-eyebrow">ARCHIVO DE INVIERNO · ACCESO DE DÚO</p><h2 id="galleryTitle">Pequeñas cosas <span>que brillan.</span></h2></div><button type="button" class="gallery-close" id="closeGallery" aria-label="Cerrar archivo">×</button></header><nav class="gallery-tabs" aria-label="Categorías de recuerdos">${categories.map(([key, label]) => `<button type="button" class="gallery-tab" data-gallery-tab="${key}" aria-pressed="${key === overlay.dataset.category}">${label}</button>`).join("")}</nav><p class="gallery-description" id="galleryDescription"></p><div class="gallery-content" id="galleryContent"></div><aside class="gallery-reaction" id="galleryReaction" aria-live="polite"><img id="galleryReactionAvatar" src="assets/agents/chamber.png" alt=""><div><span id="galleryReactionName">CHAMBER</span><p id="galleryReactionLine"></p></div><i aria-hidden="true">✦</i></aside></div>`;
-    document.getElementById("gameShell").appendChild(overlay);
-    const descriptions = {
-      favorites: "Un mapa rápido de las cosas que hacen especial tu universo.",
-      photos: "Fotos y momentos guardados. Toca una imagen para verla de cerca.",
-      clips: "Seis recuerdos en video, cada uno en su propia pequeña cápsula.",
-      art: "Tus pinturas y tus ideas, con todo el espacio que merecen."
-    };
-    let lightbox = null;
-    function closeLightbox() { if (lightbox) { lightbox.remove(); lightbox = null; } }
-    function openLightbox(category, index) {
-      const items = galleryItems(category);
-      if (!items[index]) return;
-      closeLightbox();
-      let activeIndex = index;
-      lightbox = document.createElement("div");
-      lightbox.className = "gallery-lightbox";
-      lightbox.setAttribute("role", "dialog");
-      lightbox.setAttribute("aria-modal", "true");
-      lightbox.setAttribute("aria-label", "Imagen ampliada");
-      lightbox.innerHTML = '<button type="button" class="lightbox-close" aria-label="Cerrar imagen">×</button><button type="button" class="lightbox-arrow lightbox-arrow--prev" aria-label="Imagen anterior">‹</button><figure><img class="lightbox-image" alt=""><figcaption></figcaption></figure><button type="button" class="lightbox-arrow lightbox-arrow--next" aria-label="Imagen siguiente">›</button>';
-      overlay.appendChild(lightbox);
-      const img = lightbox.querySelector(".lightbox-image");
-      const caption = lightbox.querySelector("figcaption");
-      const draw = () => {
-        const item = items[activeIndex];
-        img.src = item.src;
-        img.alt = item.alt || item.title || "Recuerdo";
-        caption.textContent = item.caption || item.title || "Un recuerdo bonito";
-        lightbox.querySelector(".lightbox-arrow--prev").disabled = items.length < 2;
-        lightbox.querySelector(".lightbox-arrow--next").disabled = items.length < 2;
-        showGalleryReaction(category, activeIndex);
-      };
-      lightbox.querySelector(".lightbox-close").addEventListener("click", closeLightbox);
-      lightbox.querySelector(".lightbox-arrow--prev").addEventListener("click", () => { activeIndex = (activeIndex - 1 + items.length) % items.length; draw(); });
-      lightbox.querySelector(".lightbox-arrow--next").addEventListener("click", () => { activeIndex = (activeIndex + 1) % items.length; draw(); });
-      lightbox.addEventListener("click", (event) => { if (event.target === lightbox) closeLightbox(); });
-      draw();
-      lightbox.querySelector(".lightbox-close").focus();
-    }
-    function setCategory(category) {
-      overlay.dataset.category = category;
-      overlay.querySelectorAll("[data-gallery-tab]").forEach((tab) => tab.setAttribute("aria-pressed", String(tab.dataset.galleryTab === category)));
-      document.getElementById("galleryDescription").textContent = descriptions[category];
-      document.getElementById("galleryContent").innerHTML = galleryMarkup(category);
-      showGalleryReaction(category, 0);
-      overlay.querySelector(".gallery-content").scrollTop = 0;
-    }
-    function onKeyDown(event) {
-      if (event.key === "Escape") {
-        if (lightbox) closeLightbox();
-        else closeGallery();
-        event.stopPropagation();
-      } else if (lightbox && (event.key === "ArrowLeft" || event.key === "ArrowRight")) {
-        lightbox.querySelector(event.key === "ArrowLeft" ? ".lightbox-arrow--prev" : ".lightbox-arrow--next").click();
-        event.stopPropagation();
-      }
-    }
-    function closeGallery() {
-      closeLightbox();
-      overlay.remove();
-      document.removeEventListener("keydown", onKeyDown, true);
-      if (opener && typeof opener.focus === "function") opener.focus();
-    }
-    overlay.querySelector("#closeGallery").addEventListener("click", closeGallery);
-    overlay.addEventListener("click", (event) => { if (event.target === overlay) closeGallery(); });
-    overlay.addEventListener("click", (event) => {
-      const tab = event.target.closest("[data-gallery-tab]");
-      if (tab) { setCategory(tab.dataset.galleryTab); return; }
-      const image = event.target.closest("[data-gallery-image]");
-      if (image) { openLightbox(overlay.dataset.category, Number(image.dataset.galleryImage)); return; }
-      const favorite = event.target.closest("[data-favorite-index]");
-      if (favorite) showGalleryReaction("favorites", Number(favorite.dataset.favoriteIndex));
-    });
-    overlay.addEventListener("play", (event) => {
-      if (event.target.matches("video[data-video-index]")) showGalleryReaction("clips", Number(event.target.dataset.videoIndex));
-    }, true);
-    document.addEventListener("keydown", onKeyDown, true);
-    setCategory(overlay.dataset.category);
-    overlay.querySelector("#closeGallery").focus();
   }
 
   function showFinal() {
@@ -651,13 +566,14 @@
     const recipient = escapeHtml(content.recipient || "Agente especial");
     const title = escapeHtml(content.letterTitle || "Feliz Navidad");
     const sender = escapeHtml(content.sender || "Tu compañero de dúo");
-    sceneRoot.innerHTML = `<section class="scene scene--final" aria-label="Carta de Navidad"><div class="letter-scene"><div class="letter-snow-glow" aria-hidden="true">✧</div><p class="letter-overline">MENSAJE DESCIFRADO <i>·</i> SOLO PARA TI</p><article class="letter-card" id="letterCard" role="button" tabindex="0" aria-pressed="false" aria-label="Abrir la carta de Navidad"><div class="letter-card-inner"><div class="letter-face letter-front"><img src="assets/art/portada-carta.png" alt="Dibujo en blanco y negro de Fade y Chamber abrazándose, portada de la carta"><span class="letter-front-shade" aria-hidden="true"></span><span class="letter-front-label"><small>UNA CARTA · UN DESEO</small><b>Para ti, agente especial</b></span><span class="letter-front-seal" aria-hidden="true">♡</span></div><div class="letter-face letter-back"><div class="letter-back-scroll"><p class="eyebrow"><i></i> MENSAJE DESCIFRADO <em>·</em> SOLO PARA TI</p><h1 class="letter-title">${title},<br><span>${recipient}.</span></h1><div class="final-message">${paragraphs.map((paragraph) => '<p>' + escapeHtml(paragraph) + '</p>').join("")}</div><div class="final-signature"><span>Con mucho cariño,</span><strong>${sender}</strong></div><span class="letter-back-mark">✧</span></div></div></div></article><p class="letter-hint" id="letterHint">TOCA LA PORTADA PARA ABRIR LA CARTA</p><button class="final-replay" id="replayMission" type="button">↺ &nbsp; VOLVER A RECORRER LA MISIÓN</button></div></section>`;
+    sceneRoot.innerHTML = `<section class="scene scene--final" aria-label="Carta de Navidad"><div class="letter-scene"><div class="letter-snow-glow" aria-hidden="true">✧</div><p class="letter-overline">MENSAJE DESCIFRADO <i>·</i> SOLO PARA TI</p><article class="letter-card" id="letterCard" role="button" tabindex="0" aria-pressed="false" aria-label="Abrir la carta de Navidad"><div class="letter-card-inner"><div class="letter-face letter-front"><img src="assets/art/portada-carta.png" alt="Dibujo en blanco y negro de Fade y Chamber abrazándose, portada de la carta"><span class="letter-front-shade" aria-hidden="true"></span><span class="letter-front-label"><small>UNA CARTA · UN DESEO</small><b>Para ti, Radianita</b></span><span class="letter-front-seal" aria-hidden="true">♡</span></div><div class="letter-face letter-back"><div class="letter-back-scroll"><p class="eyebrow"><i></i> MENSAJE DESCIFRADO <em>·</em> SOLO PARA TI</p><h1 class="letter-title">${title},<br><span>${recipient}.</span></h1><div class="final-message">${paragraphs.map((paragraph) => '<p>' + escapeHtml(paragraph) + '</p>').join("")}</div><div class="final-signature"><span>Con mucho cariño,</span><strong>${sender}</strong></div><span class="letter-back-mark">✧</span></div></div></div></article><p class="letter-hint" id="letterHint">TOCA LA PORTADA PARA ABRIR LA CARTA</p><button class="final-replay" id="replayMission" type="button">↺ &nbsp; VOLVER A RECORRER LA MISIÓN</button></div></section>`;
     const letter = document.getElementById("letterCard");
     const flipLetter = () => {
       const opened = letter.classList.toggle("is-flipped");
       letter.setAttribute("aria-pressed", String(opened));
       letter.setAttribute("aria-label", opened ? "Cerrar la carta de Navidad" : "Abrir la carta de Navidad");
       document.getElementById("letterHint").textContent = opened ? "TOCA DE NUEVO PARA VOLVER A LA PORTADA" : "TOCA LA PORTADA PARA ABRIR LA CARTA";
+      playSfx("letter");
       setMessage("chamber", opened ? "Carta abierta. Léela a tu ritmo, agente; la escribí con mucho cariño." : "La portada es nuestra misión favorita. Tócala cuando estés lista para leer el mensaje.");
     };
     letter.addEventListener("click", flipLetter);
@@ -682,6 +598,51 @@
     try { localStorage.setItem(settings.snow, enabled ? "off" : "on"); } catch (error) { /* La vista sigue funcionando sin almacenamiento. */ }
   }
   const notes = [659.25, 783.99, 987.77, 783.99, 698.46, 587.33, 523.25, 587.33];
+  const soundCues = {
+    launch: [523.25, 659.25, 783.99], warp: [392, 523.25, 784], flip: [783.99], match: [659.25, 987.77],
+    miss: [392, 349.23], ping: [987.77, 1318.51], reveal: [523.25, 783.99, 1046.5],
+    play: [587.33], wish: [659.25, 880], victory: [523.25, 659.25, 783.99, 1046.5], letter: [523.25, 392, 659.25], toggle: [783.99]
+  };
+  async function armAudio() {
+    const AudioContextType = window.AudioContext || window.webkitAudioContext;
+    if (!AudioContextType) throw new Error("Audio no disponible");
+    if (!audioContext) audioContext = new AudioContextType();
+    if (audioContext.state !== "running") await audioContext.resume();
+    return audioContext;
+  }
+  function playSfx(kind) {
+    if (!effectsActive || !audioContext) return;
+    const emit = () => {
+      if (!effectsActive || !audioContext || audioContext.state !== "running") return;
+      const cue = soundCues[kind] || soundCues.ping;
+      const startAt = audioContext.currentTime + .015;
+      cue.forEach((frequency, index) => {
+        const when = startAt + index * .075;
+        const osc = audioContext.createOscillator();
+        const gain = audioContext.createGain();
+        const duration = kind === "victory" || kind === "launch" ? .23 : .14;
+        osc.type = kind === "miss" ? "triangle" : "sine";
+        osc.frequency.setValueAtTime(frequency, when);
+        gain.gain.setValueAtTime(.0001, when);
+        gain.gain.exponentialRampToValueAtTime(kind === "victory" ? .048 : .027, when + .018);
+        gain.gain.exponentialRampToValueAtTime(.0001, when + duration);
+        osc.connect(gain); gain.connect(audioContext.destination);
+        osc.start(when); osc.stop(when + duration + .02);
+      });
+    };
+    if (audioContext.state === "running") emit();
+    else audioContext.resume().then(emit).catch(() => {});
+  }
+  function toggleEffects() {
+    effectsActive = !effectsActive;
+    const button = document.getElementById("effectsToggle");
+    button.setAttribute("aria-pressed", String(effectsActive));
+    button.setAttribute("aria-label", effectsActive ? "Apagar efectos de sonido" : "Activar efectos de sonido");
+    button.classList.toggle("is-muted", !effectsActive);
+    try { localStorage.setItem(settings.effects, effectsActive ? "on" : "off"); } catch (error) { /* El control se mantiene durante esta visita. */ }
+    if (effectsActive) armAudio().then(() => playSfx("toggle")).catch(() => toastMessage("Este navegador no permite activar los efectos."));
+    else if (!musicActive && audioContext) audioContext.suspend();
+  }
   function playNote(frequency, time, duration) {
     if (!audioContext) return;
     const osc = audioContext.createOscillator();
@@ -706,26 +667,20 @@
     if (musicActive) {
       musicActive = false; window.clearTimeout(musicTimer); document.body.classList.remove("music-active");
       button.setAttribute("aria-pressed", "false"); button.setAttribute("aria-label", "Activar música");
-      if (audioContext) await audioContext.suspend();
+      if (!effectsActive && audioContext) await audioContext.suspend();
       return;
     }
     try {
-      const AudioContextType = window.AudioContext || window.webkitAudioContext;
-      if (!AudioContextType) throw new Error("Audio no disponible");
-      if (!audioContext) audioContext = new AudioContextType();
-      await audioContext.resume(); musicActive = true; noteCursor = 0; melodyLoop();
+      await armAudio(); musicActive = true; noteCursor = 0; melodyLoop();
       document.body.classList.add("music-active"); button.setAttribute("aria-pressed", "true"); button.setAttribute("aria-label", "Apagar música");
     } catch (error) { toastMessage("Este navegador no permite activar la melodía."); }
   }
 
   function initialize() {
     createWorld(); updateProgress(); renderIntro();
-    document.getElementById("gameShell").addEventListener("click", (event) => {
-      const opener = event.target.closest("[data-open-gallery]");
-      if (opener) showGallery(opener.dataset.openGallery);
-    });
     document.getElementById("snowToggle").addEventListener("click", toggleSnow);
     document.getElementById("musicToggle").addEventListener("click", toggleMusic);
+    document.getElementById("effectsToggle").addEventListener("click", toggleEffects);
     nextButton.addEventListener("click", advanceDialogue);
     document.getElementById("brandLink").addEventListener("click", (event) => { event.preventDefault(); showIntro(); });
   }

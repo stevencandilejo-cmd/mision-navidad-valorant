@@ -1,9 +1,10 @@
 /* Recuerdos de esta misión. Mantén aquí los textos fáciles de personalizar. */
 window.giftContent = {
   recipient: "Estefani",
-  sender: "Tu compañero de dúo · Oro 2",
+  sender: "Misumi · Chamber · Oro 2",
   agent: "Chamber",
-  introLine: "Ey, Estefani. Te armé esta misión con un montón de cariño. No hay que tryhardear ni rankear; solo ve todo a tu ritmo, juega un ratito y disfruta. La hice pensando en ti, jaja.",
+  playerNames: { chamber: "Misumi · Chamber", fade: "Radianita · Fade" },
+  introLine: "Ey, Radianita. Te hice una misión para que encuentres tus propios recuerdos por el mapa. No hay que tryhardear, ¿sí? Tú ve tranqui… yo te acompaño desde acá jaja.",
   musicSrc: "",
   musicTitle: "Campanitas de invierno",
   favorites: [
@@ -12,17 +13,18 @@ window.giftContent = {
     { icon: "✦", label: "Nuestra dupla", value: "Tú en Plata 3, yo en Oro 2 y los dos diciendo “una última” como si nos fuéramos a ir de verdad jaja." }
   ],
   photos: [
-    { src: "assets/photos/recuerdo-01.jpg", alt: "Un selfie espontáneo de ella con un bocado en la mano", caption: "¿La comida o tú? No sé qué se robó más la foto… perdón jaja." },
-    { src: "assets/photos/recuerdo-03.jpg", alt: "Un collage de sus ojos", caption: "Ok, con esa mirada se me olvidó qué iba a decir. Sigo en la misión, lo prometo." },
-    { src: "assets/photos/su-gatito.jpg", alt: "Su gatito negro sentado bajo un dibujo de nubes y corazones", caption: "El jefe del squad. Fade ya quiso reclutarlo y ni siquiera le pidió permiso." }
+    { src: "assets/photos/recuerdo-01.jpg", alt: "Un selfie espontáneo de ella con un bocado en la mano", caption: "¿La comida o tú? Perdón, pero la cámara claramente tenía favorita jaja." },
+    { src: "assets/photos/recuerdo-03.jpg", alt: "Un collage de sus ojos", caption: "Mira, así no se puede apuntar. Veo esos ojos y se me va el plan completito." },
+    { src: "assets/photos/recuerdo-02.jpeg", alt: "Una foto de ella junto a un niño en una habitación con luz violeta", caption: "Esta me gusta un montón. La luz violeta quedó buenísima y tú saliste preciosa jaja." },
+    { src: "assets/photos/su-gatito.jpg", alt: "Su gatito negro sentado bajo un dibujo de nubes y corazones", caption: "El jefe del squad. Radianita quiso reclutarlo; el michi todavía está revisando la oferta." }
   ],
   clips: [
-    { src: "assets/clips/recuerdo-01.mp4", title: "Momento 01", caption: "Le di guardar porque me gusta volver a ver este. Así de simple jaja." },
-    { src: "assets/clips/recuerdo-02.mp4", title: "Momento 02", caption: "Este también se queda. Ya sabes que luego digo “una vez más” y lo pongo otra vez." },
-    { src: "assets/clips/recuerdo-03.mp4", title: "Momento 03", caption: "Un pedacito de tu mundo que quería dejar aquí para ti." },
-    { src: "assets/clips/recuerdo-04.mp4", title: "Momento 04", caption: "Si te saca una sonrisa, misión cumplida." },
-    { src: "assets/clips/recuerdo-05.mp4", title: "Momento 05", caption: "No hace falta que sea una jugada épica. A mí ya me gusta porque eres tú." },
-    { src: "assets/clips/recuerdo-06.mp4", title: "Momento 06", caption: "Este va directo a favoritos. Chamber no acepta apelaciones jaja." }
+    { src: "assets/clips/recuerdo-01.mp4", title: "Señal guardada · 01", caption: "No sé cuántas veces lo he vuelto a ver. No preguntes, estaba en misión jaja." },
+    { src: "assets/clips/recuerdo-02.mp4", title: "Señal guardada · 02", caption: "Este también tenía que venir. Si lo guardé es porque me dejó sonriendo." },
+    { src: "assets/clips/recuerdo-03.mp4", title: "Señal guardada · 03", caption: "Un pedacito de esos ratos que hacen que el día se sienta más bonito." },
+    { src: "assets/clips/recuerdo-04.mp4", title: "Señal guardada · 04", caption: "No hace falta que sea una jugada épica; me gusta porque es un recuerdo contigo." },
+    { src: "assets/clips/recuerdo-05.mp4", title: "Señal guardada · 05", caption: "Este dura poquito, pero igual se ganó su lugar en la misión." },
+    { src: "assets/clips/recuerdo-06.mp4", title: "Señal guardada · 06", caption: "Último archivo recuperado. Chamber ya lo declaró favorito y no acepta reclamos jaja." }
   ],
   artworks: [
     { src: "assets/art/pinturas-gatos.jpg", alt: "Pinturas de gatos mirando atardeceres y una luna", title: "Dos cielos, dos pequeños universos", note: "Oye, me gustan muchísimo estos gatitos viendo el atardecer y la luna. Los colores quedaron hermosos. Se nota todo el cariño que les pusiste." },
@@ -30,35 +32,36 @@ window.giftContent = {
   ],
   reactions: {
     photos: [
-      "Te ves demasiado linda en esta. La comida casi consigue robarse la foto, pero casi jaja.",
-      "Ok, con esos ojos se me olvidó lo que iba a decir. Dame un segundo, reinicio la mira.",
-      "Qué bonita te ves. Yo iba a decir algo muy elegante, pero mejor solo digo la verdad jaja."
+      "No mires así, yo estaba tratando de decir algo… se me olvidó jaja.",
+      "Mira, yo intentando concentrarme y tú sales con esos ojazos. Así no se puede, Radianita.",
+      "Esta me gusta un montón. La luz violeta quedó buenísima y tú saliste preciosa jaja.",
+      "El michi ya tiene cara de jefe. Mejor le hablo con respeto, no vaya a sacarme del equipo."
     ],
     clips: [
-      "Este lo vuelvo a ver y ya. No me juzgues, me gusta el recuerdo jaja.",
-      "Se queda en favoritos. ¿Qué? El botón existe por algo.",
-      "Un clip más para guardar. Fade dice que no me encariñe; ya voy tarde."
+      "Lo voy a volver a poner, ni modo. Me gusta este recuerdo jaja.",
+      "Sí, sí lo guardé otra vez. Es que después se me olvida dónde quedó y luego lo quiero ver.",
+      "Radianita, tú sigue con lo tuyo. Yo me encargo de guardar estos clips para la misión."
     ],
     art: [
-      "Mira nada más esos colores. Te quedó hermoso, en serio. Tienes un talento muy bonito.",
-      "Me encanta cómo pintas los cielos. Se nota que le pusiste tiempo y un montón de ganas; no dejes de hacerlo, ¿sí?",
-      "Los gatitos, las flores, todo… Fade está callada porque también le encantó. Y a mí más jaja."
+      "Ese atardecer te quedó demasiado bonito. Hasta la mariposa encontró su lugarcito ahí.",
+      "Oye, tus cielos se ven increíbles. No lo digo por echarte porras nomás; sí tienes un talentazo.",
+      "Los gatitos y las flores, todo combina. Radianita, tienes que seguir pintando, ¿sí?"
     ],
     favorites: [
-      "Entre tus dibujos, tu gato y nuestras partidas ya tenemos plan para todo el año jaja.",
-      "Plata 3 va por Oro. Yo desde Oro 2 te hago barra, aunque a veces me toque cargar… digo, acompañar jaja.",
-      "Arte bonito, gatito con cara de jefe final y tú en el squad. Está difícil mejorar ese equipo."
+      "Entre tus dibujos, el michi y nuestras partidas, el mapa ya quedó bonito sin que yo mueva un dedo jaja.",
+      "Plata 3 va por Oro. Yo desde Oro 2 te echo porras… y si toca cargar, hacemos como que fue estrategia jaja.",
+      "Radianita en el squad, el gato de jefe final y yo fingiendo que tengo un plan. Buen equipo, la verdad."
     ]
   },
   wins: [
-    "¡Esooo! ¿Viste que sí podías? Plata 3, Oro te espera. Tu dúo Oro 2 ya está presumiendo que jugó contigo jaja.",
-    "¡Te salió! Una estrellita más para ti. ¿Seguimos? Ahora sí ya me piqué jaja.",
-    "¡Buena esa! Yo sabía que lo sacabas. Qué orgullo ser tu dúo, aunque luego me ganes todas las rondas."
+    "¡Esooo, Radianita! Yo sabía que te salía. Plata 3 va derechito a Oro, y yo desde Oro 2 vi todo jaja.",
+    "¡Viste! Una más y quedó. Ya me piqué, no te voy a mentir. ¿Le seguimos?",
+    "Buenísima. Mira que yo te hago barra siempre; hasta cuando me dejas sin kills en la partida jaja."
   ],
   losses: [
-    "Uy, se nos fue esa jaja. Las otras estrellas siguen ahí, tranqui. ¿Le damos otra? Yo te sigo.",
-    "Bueno, esa salió medio chueca… pero igual contigo me aviento otra. Vamos de nuevo, tú puedes.",
-    "Jajaja nadie vio eso, ¿sí? Revancha. Plata 3 no se deja ganar por un botón."
+    "Uy, se nos fue esa jaja. Pero las otras estrellas siguen ahí, tranqui. ¿Le damos otra?",
+    "No pasa nada, Radianita. Yo hago como que no vi ese click y empezamos de nuevo jaja.",
+    "Jajaja bueno, esa no cuenta. Revancha, que Plata 3 no se deja ganar por un botón."
   ],
   wishes: [
     "Que esta Navidad te regale calma, risas sinceras y momentos que quieras guardar.",
@@ -73,9 +76,9 @@ window.giftContent = {
   letterTitle: "Feliz Navidad",
   letterParagraphs: [
     "Ey, Estefani. Sí, me aventé toda esta misión para ti jaja. Quería regalarte algo diferente, algo que pudieras ir descubriendo poquito a poco. Y también quería que supieras que lo hice pensando en ti.",
-    "Me gustas mucho. Me encanta jugar contigo, hablar contigo y reírnos aunque la partida salga al revés. Y me encanta verte pintar: esos cielos y gatitos te quedan hermosos. Se nota que tienes un talento enorme; ojalá sigas haciendo todo lo que te gusta.",
+    "Me gustas mucho. Me encanta jugar contigo, hablar contigo y reírnos aunque la partida salga al revés. Y me encanta verte pintar: esos cielos y gatitos te quedan hermosos. Se nota un montón lo que te gusta crear; no dejes de hacerlo, ¿sí?",
     "Para esta Navidad y el año que viene te deseo un montón de cosas bonitas: que estés tranquila, que te rías mucho, que te salgan bien tus planes y que tengas tiempo para dibujar todo lo que se te ocurra. Que nunca te falte alguien que te eche porras cuando lo necesites.",
     "Y obvio, también deseo muchas partidas más contigo. Que salgan buenas jugadas, que llegues a Oro desde Plata 3 y que yo pueda decir que estuve ahí desde mi Oro 2 jaja. Aunque si perdemos, igual me la paso bien porque estoy jugando contigo.",
-    "Cuídate mucho, ¿sí? Me importa que estés bien. No tienes que responder nada a esto, solo quería decirte lo que siento y dejarte un regalo hecho con cariño. Ojalá te saque una sonrisa. Feliz Navidad, y que el año nuevo venga lleno de cosas lindas para ti."
+    "Cuídate mucho, ¿sí? Aunque no estemos en partida, igual me nace saber que estás bien. No tienes que responder nada a esto; solo quería decirte que me importas mucho y dejarte este regalo. Tkm, Estefani. Ojalá el año que viene te trate bonito y nunca te falten motivos para reírte, pintar y sentirte orgullosa de ti."
   ]
 };

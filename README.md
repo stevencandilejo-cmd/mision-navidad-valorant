@@ -6,9 +6,10 @@ Una aventura navideña jugable desde el navegador, sin instalar nada ni desplaza
 
 - **Música:** melodía suave de campanas, activada solo al tocar el botón.
 - **Nieve:** se puede encender y apagar.
-- **Diálogo inferior:** Chamber y Fade acompañan cada escena; avanza sus mensajes con la flecha.
-- **Archivo de recuerdos:** gustos, fotos ampliables, seis videos con controles y dibujos; Chamber reacciona al abrir cada recuerdo.
-- **Mini misiones:** parejas, puntería, paleta creativa, memoria de secuencia y árbol de deseos. Un error abre una derrota amable con revancha; las estrellas de misiones anteriores se conservan.
+- **Voces del dúo:** Misumi (Chamber) y Radianita (Fade) se hablan por el canal durante las misiones; sus mensajes cambian cuando se encuentra una pista o un recuerdo.
+- **Búsqueda de recuerdos dentro del juego:** encuentra parejas de fotos, rastrea pulsos que revelan seis videos reproducibles sin salir de la escena, busca detalles sobre las pinturas y descubre tres pistas en la foto del michi.
+- **Mini misiones:** búsqueda de señales, hallazgos de recuerdos y arte, y árbol de deseos. Los retos de búsqueda dan pistas y permiten revancha; las estrellas de misiones anteriores se conservan.
+- **Sonido:** melodía de campanitas y efectos de inicio, transiciones, hallazgos, recuerdos y victoria; ambos se controlan por separado.
 - **Resultados:** cada misión completada tiene una pantalla de Victoria. El mensaje anima a Estefani desde Plata 3 hacia Oro y menciona a su compañero de dúo en Oro 2; no consulta cuentas de Valorant.
 - **Carta:** la ilustración de Fade y Chamber es la portada. Tócala, haz clic o usa Enter/Espacio para abrir el reverso y leer la dedicatoria.
 
