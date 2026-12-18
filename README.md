@@ -7,13 +7,16 @@ Una aventura navideña jugable desde el navegador, sin instalar nada ni desplaza
 - **Música:** melodía suave de campanas, activada solo al tocar el botón.
 - **Nieve:** se puede encender y apagar.
 - **Diálogo inferior:** Chamber y Fade acompañan cada escena; avanza sus mensajes con la flecha.
-- **Mini misiones:** parejas, puntería sin cronómetro, paleta creativa, memoria de secuencia y árbol de deseos.
+- **Archivo de recuerdos:** gustos, fotos ampliables, seis videos con controles y dibujos; Chamber reacciona al abrir cada recuerdo.
+- **Mini misiones:** parejas, puntería, paleta creativa, memoria de secuencia y árbol de deseos. Un error abre una derrota amable con revancha; las estrellas de misiones anteriores se conservan.
+- **Resultados:** cada misión completada tiene una pantalla de Victoria. El mensaje anima a Estefani desde Plata 3 hacia Oro y menciona a su compañero de dúo en Oro 2; no consulta cuentas de Valorant.
+- **Carta:** la ilustración de Fade y Chamber es la portada. Tócala, haz clic o usa Enter/Espacio para abrir el reverso y leer la dedicatoria.
 
 ## Personalización
 
-Edita `content.js` para poner el nombre de ella, el tuyo, deseos y la carta final. Cuando tengas fotos, jugadas, dibujos o música, guarda los archivos en `assets/photos/`, `assets/clips/`, `assets/art/` y `assets/music/`. Las carpetas están preparadas para ampliar el juego con sus recuerdos reales.
+Edita `content.js` para personalizar nombres, deseos, reacciones y la carta. Las fotos están en `assets/photos/`, los videos independientes de las partidas en `assets/clips/`, los dibujos y la portada de la carta en `assets/art/`, y los recortes transparentes de los agentes en `assets/agents/`.
 
-Los retratos pixel art de Fade y Chamber se incluyeron a partir de las imágenes suministradas para esta página. El crédito a 9NATTAN aparece en la banda de conversación.
+Los retratos pixel art de Fade y Chamber se incluyeron a partir de las imágenes suministradas para esta página. El crédito a 9NATTAN aparece en la banda de conversación. La captura del chat se usó solo como referencia privada del tono y no forma parte del sitio.
 
 ## Archivos principales
 
