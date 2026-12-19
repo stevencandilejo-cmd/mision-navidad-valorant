@@ -56,74 +56,58 @@ window.giftContent = {
   outcomes: {
     universe: {
       victory: [
-        "¡Esa! Jaja, me encanta verte resolver las pistas. Ya sabía que las fotos no se te iban a escapar.",
-        "Clutch de memoria, Radianita. Yo te estaba echando porras y, de paso, volviendo a ver el selfie otra vez.",
-        "Misión limpia. Guardar estos recuerdos contigo fue buena idea; jugarlos contigo, todavía mejor.",
-        "Esooo, cuatro recuerdos y una ruta perfecta. Me divertí más de lo que voy a admitir en el lobby jaja.",
-        "Sabía que ibas a poder. Bueno, tenía fe… y un poquito de nervios porque esos ojitos distraen hasta las pistas.",
-        "¡Victoria! Ya quedó la primera estrella. Si todas las misiones son contigo, yo sí me quedo hasta overtime."
+        "¡Clutch de exploradora! Yo sabía que ibas a encontrar esas señales. Ahora sí, ven a ver lo que te guardé jaja.",
+        "Esa baliza no se te escondía ni con toda la nieve del mapa. Me encanta tenerte de compañera, Radianita.",
+        "Mira nomás cómo limpiaste el radar. Yo estaba aquí haciéndome el serio y echándote porras por dentro.",
+        "Primera misión lista. Ya me divertí contigo y todavía nos quedan un montón de recuerdos por descubrir."
       ],
       defeat: [
-        "Uy, nos ganó la memoria por poquito. Ven, Radianita, lo volvemos a intentar juntos; yo también me confundí jaja.",
-        "Esa ronda salió traviesa. No pasa nada, tus recuerdos siguen a salvo y yo sigo aquí contigo.",
-        "Me hice bolas con las fotos, no te voy a mentir jaja. En la revancha mezclo menos… o intento.",
-        "Derrota en el tablero, pero igual me la estoy pasando bien contigo. Vamos otra vez, sin apuro.",
-        "Casi la teníamos. Respira, agente; reiniciamos esta parte y yo me encargo de no distraerme tanto.",
-        "El mapa cambió de orden. Tus estrellas anteriores siguen ahí; esta la sacamos en equipo."
+        "Uy, nos ganó la nieve esta vez. Tus otras estrellas siguen a salvo; yo me quedo aquí para la revancha.",
+        "Ese radar nos hizo una finta jaja. Respira, Radianita; cambié las señales y volvemos a buscar juntas.",
+        "No pasa nada, agente. Hasta Chamber se pierde en el mapa… pero contigo sí encuentro la salida.",
+        "Una ronda complicada nomás. Me está gustando jugar contigo; cuando quieras, la intentamos otra vez."
       ]
     },
     moments: {
       victory: [
-        "¡Seis videos recuperados! Jaja, ahora sí tenemos excusa oficial para verlos juntos dentro de la misión.",
-        "Leíste el pulso completito. Buenísima, Radianita; este recuerdo me gusta más cuando lo comparto contigo.",
-        "Qué buen dúo hacemos. Tú encontraste la ruta y yo ya estaba listo para pedir replay de cada video.",
-        "Victoria limpia. Me encanta que estos momentos tengan su lugar en nuestro mapa, junto a ti.",
-        "¡Última señal! Ya sabía que mi compañera de Plata 3 tenía esa memoria de clutch guardada.",
-        "Lo hicimos. Yo puse los archivos y tú pusiste el talento; así sí da gusto jugar una misión."
+        "¡Salimos del laberinto! Bueno, tú nos sacaste; yo iba siguiendo tu brújula con mucha elegancia jaja.",
+        "Dos relés y una ruta limpia. Qué bonito equipo hacemos, hasta cuando el mapa intenta separarnos.",
+        "Misión superada, Radianita. Ya te toca tu recuerdo; me gusta volver a esos ratitos contigo.",
+        "Lo resolviste con calma y nos llevaste hasta la salida. Yo feliz de ser tu compañero de aventura."
       ],
       defeat: [
-        "Ay, ese patrón se nos cruzó. Nada se perdió, Radianita; cambié las señales y lo intentamos otra vez.",
-        "Nos tendió una trampa el mapa. Igual me quedo contigo; los videos esperan y la revancha también jaja.",
-        "Me fui tras el archivo equivocado. Esta vez mira cómo parpadea y yo te sigo el ritmo.",
-        "No salió, pero volver a abrir estos recuerdos contigo ya hizo buena la ronda. Va de nuevo.",
-        "Ese pulso estaba medio tramposo. Respira un segundo; ahora la ruta es otra y la sacamos juntos.",
-        "Derrota amistosa, sin drama. Yo reinicio el mapa, tú eliges el primer video y seguimos."
+        "Ese pasillo nos cerró la puerta jaja. No perdimos nada; el mapa cambió y yo sigo de tu lado.",
+        "Nos faltó activar un relé. Tranqui, Radianita; esta revancha la caminamos juntitos, sala por sala.",
+        "Me confié con la salida, culpa mía. Tú sigues con tus estrellas y yo te acompaño otra vez.",
+        "El laberinto ganó una ronda, no la partida. ¿Lista? Esta vez yo sí miro el mapa contigo."
       ]
     },
     art: {
       victory: [
-        "¡Eso! Encontraste todos los detalles de tus pinturas. Yo sabía que tu arte iba a terminar guiándonos.",
-        "Clutch artístico. Esos cielos, gatitos y colores hacen que uno quiera quedarse aquí un ratito más.",
-        "Se abrió el mapa del lienzo. Radianita, tienes un talento precioso; ojalá nunca dejes de pintar.",
-        "Victoria, y esta sí la ganó tu imaginación. Yo solo seguí las luces y me quedé admirando tus cuadros jaja.",
-        "Lo lograste. Me encanta reconocer tus detalles; cada pintura tiene algo que se siente muy tuyo.",
-        "Misión completa. Si este museo fuera real, ya estaría presumiendo que conozco a la artista."
+        "¡Qué buen ojo tienes! Encontraste los pares antes de que yo pudiera fingir que entendía el patrón jaja.",
+        "Se abrió el cofre. Y ahora sí: mira tu pintura. Me encanta cómo llenas de vida esos cielos y gatitos.",
+        "Eso fue puro talento para los detalles, Radianita. Yo estaba concentrado… hasta que apareció tu arte.",
+        "Todas las parejas listas. Qué suerte la mía: me toca jugar con una artista bien increíble."
       ],
       defeat: [
-        "Ese destello nos hizo una finta. Tus pinturas siguen preciosas; cambié la ruta y vamos por otra.",
-        "No le atinamos al orden, pero sí a la parte bonita: quedarnos mirando lo que hiciste jaja.",
-        "El cuadro nos puso difícil la ronda. Tú tranquila, Radianita; en la revancha vuelvo a seguir las estrellas.",
-        "Me distraje viendo los colores y piqué donde no era. Culpa mía, agente; probemos con otra secuencia.",
-        "Uy, perdimos esta, no tu talento. Eso sigue intacto; yo te echo porras mientras lo intentamos otra vez.",
-        "La pista cambió y nos ganó por ahora. Si hace falta, vemos el lienzo despacito; me encanta acompañarte."
+        "Esos sellos se parecen demasiado, te lo juro jaja. No es tu culpa; respira y buscamos los pares juntas.",
+        "Me adelanté y volteé cualquiera. Perdón, agente; yo también estoy aprendiendo a leer el tablero.",
+        "La memoria nos jugó una mala pasada. Tu estrella anterior sigue ahí y yo no pienso dejarte sola.",
+        "A la revancha le cambio el orden. Tú tranquila, que aquí seguimos hasta que ese cofre se abra."
       ]
     },
     duo: {
       victory: [
-        "¡El michi nos aceptó! Bueno… nos tolera. Tú encontraste las señales y yo llevo las croquetas jaja.",
-        "Victoria del squad felino. Radianita, esto cuenta como clutch aunque el MVP no haya movido una pata.",
-        "Misión cumplida. Ya somos equipo tú, yo y el capitán de mirada seria; no pienso discutirle el rango.",
-        "Lo sacamos. Me dio risa que hasta para reclutar al gato hacemos buen dúo contigo.",
-        "Ese sello quedó perfecto. El michi ya es parte de la misión y yo feliz de jugarla a tu lado.",
-        "¡Aceptados por el jefe! Plata 3 hizo el clutch y Oro 2 fue testigo, como debe ser jaja."
+        "¡El michi nos dio el visto bueno! Yo llevo las croquetas y tú claramente eres la MVP del reclutamiento.",
+        "Acertijo resuelto. El jefe felino ya nos dejó entrar al squad… creo que hasta me guiñó un ojo jaja.",
+        "Lo hicimos, Radianita. No cualquiera negocia con un capitán tan exigente; qué buen dúo hacemos.",
+        "El gato aprobó la misión. Yo no voy a discutir con alguien que tiene esa carita de jefe final."
       ],
       defeat: [
-        "El jefe felino nos rechazó por ahora jaja. Seguro quiere más croquetas; cambié la ruta para revancha.",
-        "Nos miró con cara de juez y nos marcó error. No te preocupes, yo vuelvo a negociar con el capitán.",
-        "Michi 1, dúo 0. Radianita, eso fue una ronda, no el resultado final; vamos de nuevo.",
-        "El sello no apareció donde creíamos. Tus estrellas siguen guardadas y yo sigo en el squad contigo.",
-        "Perdimos esta ronda por no leer al jefe. La próxima llevo ofrenda y tú haces el clutch jaja.",
-        "Nos falta una señal, nada más. Hasta el capitán felino se merece una revancha con nosotras."
+        "El jefe nos rechazó… por ahora. Yo digo que quería croquetas, pero no me atrevo a preguntarle jaja.",
+        "Nos miró con cara de juez y marcó error. Tú sigues siendo mi MVP, aunque él no lo sepa todavía.",
+        "Michi 1, dúo 0. Es una ronda nomás; cambié los acertijos y voy contigo a la revancha.",
+        "A ese capitán no se le gana con prisa. Lo pensamos un poquito y lo convencemos juntas."
       ]
     },
     wishes: {
@@ -139,20 +123,16 @@ window.giftContent = {
     },
     tactical: {
       victory: [
-        "¡Qué coordinación! Plata 3 viene con todo; desde mi Oro 2 ya estoy apartando sitio para presumir tu ascenso jaja.",
-        "Clutch de dúo, Radianita. Yo pongo la mira, tú pones esa memoria; así sí llegamos lejos juntos.",
-        "Tres rondas limpias. Jugar contigo siempre termina siendo mi parte favorita, ganemos o no.",
-        "¡Teamplay perfecto! Te vi resolverlo y casi grité como si estuviéramos en overtime jaja.",
-        "Eso fue puro talento y confianza. Oro está cada vez más cerca; yo te sigo echando porras desde aquí.",
-        "Victoria nuestra. Me divertí un montón; contigo hasta practicar patrones se siente como jugar de verdad."
+        "¡Qué buena llamada! Así da gusto hacer equipo. Yo desde mi Oro 2 ya te estoy apartando lugar en Oro jaja.",
+        "Eso fue jugar en dúo de verdad: pensaste la ronda, confiaste en mí y la sacamos juntitos.",
+        "Radianita, eres buenísima para leer la partida. Yo feliz de hacerte barra en cada paso hacia Oro.",
+        "Victoria limpia. Ganar está padre, pero la verdad me divierto un montón cada vez que juego contigo."
       ],
       defeat: [
-        "Uy, el patrón nos hizo una jugada rara. Cambié la secuencia; tú y yo todavía tenemos revancha.",
-        "Se nos cruzó una señal, no el dúo. Yo sigo confiando en ti, Plata 3; respira y vamos otra vez.",
-        "Ese último pulso me ganó también jaja. Cero presión, agente; me está gustando jugar esto contigo.",
-        "No salió la ronda, pero me quedo aquí contigo. La siguiente ruta viene distinta y la leemos juntos.",
-        "La secuencia se puso seria. Si yo estuviera en la partida diría ‘tradeo’; acá te acompaño y repetimos.",
-        "Derrota en el marcador, buen rato conmigo. El progreso sigue y mi porra para tu Oro también."
+        "Uy, esa llamada no nos salió. No pasa nada, Plata 3; yo sigo confiando en ti y en este dúo.",
+        "Nos ganaron una ronda, no las ganas de jugar. La pensamos mejor y volvemos a entrar juntitos.",
+        "Me fui de héroe y salió mal jaja. Perdón, Radianita; la revancha la coordinamos como equipo.",
+        "Perder un intento no cambia lo bien que me la paso contigo. Tú llegarás a Oro a tu ritmo; yo te hago barra."
       ]
     },
     constellation: {

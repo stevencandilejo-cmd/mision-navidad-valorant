@@ -9,15 +9,18 @@
   const outcomeStorageKey = "estrella-polar-outcome-history-v1";
   const settings = { snow: "estrella-polar-snow-v1", effects: "estrella-polar-effects-v1" };
   const agentNames = Object.assign({ chamber: "Misumi · Chamber", fade: "Radianita · Fade" }, content.playerNames || {});
+  function photoReward(index, title, voice) { const item = (content.photos || [])[index] || {}; return { kind: "image", src: item.src, alt: item.alt, title, voice }; }
+  function videoReward(index, title, voice) { const item = (content.clips || [])[index] || {}; return { kind: "video", src: item.src, alt: title, title, voice }; }
+  function artworkReward(index, title, voice) { const item = (content.artworks || [])[index] || {}; return { kind: "image", src: item.src, alt: item.alt, title, voice }; }
   const chapters = [
-    { id: "universe", number: "01", title: "Hay recuerdos", highlight: "escondidos por aquí.", desc: "Primero recupera cuatro fotos entre ocho cartas; después memoriza una ruta de seis señales hecha con esos mismos recuerdos. Sin cronómetro, pero la memoria sí juega.", goal: "RECUPERA 4 FOTOS Y SUPERA LA RUTA", type: "memory", color: "rgba(147,220,207,.18)", label: "RASTRO DE RECUERDOS", reward: { icon: "♡", title: "La primera constelación", text: "Tus fotos ya tienen un lugarcito seguro en nuestro mapa." }, memory: [0, 1, 2, 3, 0, 1, 2, 3], lines: [["fade", "Una memoria está partida en dos etapas. Primero arma las parejas y luego sigue el orden que te voy a enseñar."], ["chamber", "Yo mezclé las cartas, así que si te haces bolas me toca asumir la culpa jaja. Dale, tú puedes."], ["fade", "Cuando termine la primera ronda, mira bien las fotos. La segunda prueba es de memoria, pero sin cronómetro."]] },
-    { id: "moments", number: "02", title: "La señal viene", highlight: "en movimiento.", desc: "Seis videos forman una secuencia escondida en el mapa. Recupéralos en orden y cada acierto abrirá el archivo ahí mismo, como parte de la misión.", goal: "MEMORIZA Y RECUPERA LOS 6 VIDEOS", type: "hunt", color: "rgba(242,205,135,.16)", label: "RASTREO DE SEÑALES", reward: { icon: "▶", title: "Seis recuerdos en movimiento", text: "Cada clip se descubre al resolver la ruta; todos viven dentro de esta misión." }, lines: [["chamber", "Mira bien cómo parpadea el mapa, Radianita. Luego sí quiero verte presumir esa memoria jaja."], ["fade", "Cada señal abre un video aquí mismo. Repite el pulso y recuperamos los seis archivos."], ["chamber", "No hay que correr. Prefiero volver a verlos contigo que terminar rápido, la verdad."]] },
-    { id: "art", number: "03", title: "Tu arte dejó", highlight: "estrellas por el mapa.", desc: "Tus dos pinturas esconden seis destellos. Memoriza dónde aparecen y recupéralos sobre los lienzos; yo ya me distraje mirando esos cielos otra vez.", goal: "ENCUENTRA 6 DETALLES EN TUS LIENZOS", type: "art", color: "rgba(195,157,248,.19)", label: "EL MAPA DE TUS PINTURAS", reward: { icon: "✎", title: "Un museo solo tuyo", text: "Tus cielos y gatitos son el escenario y las pistas de la misión." }, lines: [["fade", "Hay seis destellos repartidos en tus dos obras. Mira cómo aparecen y repite la ruta."], ["chamber", "No es por distraerme, pero tus pinturas tienen algo que hace que uno se quede viéndolas. Ya me pasó otra vez jaja."], ["fade", "Cada destello está sobre tu arte. Toca el detalle indicado y lo celebramos en equipo."]] },
-    { id: "duo", number: "04", title: "Operación", highlight: "Michito MVP.", desc: "El capitán felino dejó cinco señales en su foto. Mira la ruta, recuérdala y síguela para que nos deje entrar al squad; yo llevo la ofrenda, por si acaso.", goal: "RECLUTA AL JEFE DEL SQUAD", type: "duo", color: "rgba(115,215,213,.17)", label: "RECLUTAMIENTO FELINO", reward: { icon: "♧", title: "Michito, agente honorario", text: "El gato queda oficialmente en el equipo. La última palabra igual la tiene él." }, lines: [["fade", "No hay manera de apurar a un gato. Mira la ruta y luego seguimos las señales."], ["chamber", "Ese michi tiene mirada de quien ya decidió que esta casa es suya. Respeto al líder."], ["fade", "Cinco señales sobre la foto del capitán. Si te equivocas, la revancha trae otra ruta."]] },
-    { id: "wishes", number: "05", title: "Antes de irnos…", highlight: "tres cosas bonitas.", desc: "Este árbol guarda deseos para ti. Escoge los que más te gusten y déjalos brillando; aquí no existe una respuesta incorrecta.", goal: "ELIGE 3 DESEOS PARA TU AÑO", type: "wishes", color: "rgba(255,194,174,.17)", label: "ÁRBOL DE NAVIDAD · SOLO PARA TI", reward: { icon: "★", title: "Tres buenos deseos", text: "Calma, inspiración y un año con muchas razones para sonreír." }, lines: [["fade", "Esta misión es distinta: elige lo que tú quieras, no hay nada que adivinar ni perder."], ["chamber", "Yo voy a pedirte días tranquilos, ideas bonitas y gente que te cuide bien. Sí, ya aparté mi estrella jaja."], ["fade", "Toca las luces que te hagan ilusión. La misión puede esperar un ratito."]] },
-    { id: "tactical", number: "06", title: "Una jugada", highlight: "de pura confianza.", desc: "Ahora toca coordinar como dúo. Tres patrones distintos de cuatro, cinco y seis señales; cada ronda aprieta un poquito más. Plata 3 y Oro 2, a ver ese teamplay.", goal: "SUPERA 3 RONDAS · 15 SEÑALES EN TOTAL", type: "tactical", color: "rgba(115,215,213,.17)", label: "PROTOCOLO DE DÚO", reward: { icon: "◈", title: "La mejor dupla del lobby", text: "Plata 3 con una ruta hacia Oro; yo hago barra desde Oro 2." }, lines: [["chamber", "Esta prueba es de coordinación, no de quién tiene más kills. Aunque si haces clutch, yo lo voy a presumir toda la semana jaja."], ["fade", "Observa las tres rutas: empiezan con cuatro señales y terminan con seis. Sin reloj, pero bien atenta."], ["chamber", "Respira, mírame un segundo y listo. Yo sigo tu ritmo."]] },
-    { id: "constellation", number: "07", title: "Todo lo que juntamos", highlight: "apunta a una carta.", desc: "Ya tienes seis recuerdos. Observa el orden nuevo de la constelación y reármala para abrir la última señal de la campaña.", goal: "REARMA LA CONSTELACIÓN DE RECUERDOS", type: "constellation", color: "rgba(242,205,135,.18)", reward: { icon: "✉", title: "La carta que faltaba", text: "La portada ya está lista. El mensaje del reverso espera a que la abras." }, lines: [["fade", "Cada recuerdo encontró su sitio. Ahora hay que mirar la secuencia y reconstruirla."], ["chamber", "Foto, video, arte, michi, deseos y nuestra jugada de dúo. Esta sí la armamos juntos."], ["fade", "Observa los destellos; al final, todo el mapa va a señalar la carta."]] },
-    { id: "secret", number: "08", title: "Una última señal", highlight: "para quien llegó hasta aquí.", desc: "Hay una bóveda extra escondida detrás de la carta. Mezcla los recuerdos de la aventura y cambia su código si hace falta revancha.", goal: "ABRE LA BÓVEDA SECRETA", type: "secret", optional: true, color: "rgba(195,157,248,.2)", reward: { icon: "☾", title: "Final secreto · Luz de invierno", text: "Una escena bonus para celebrar todo lo que compartimos en esta misión." }, lines: [["fade", "Este reto es opcional y un poquito más difícil. No hay prisa; puedes volver a intentarlo cuando quieras."], ["chamber", "Llegaste hasta acá. Ya con eso me tienes sonriendo, pero a ver si desciframos la bóveda juntos jaja."], ["fade", "Mira el código de recuerdos; las estrellas anteriores no se mueven."]] }
+    { id: "universe", number: "01", title: "Ecos en la nieve", highlight: "busca las señales ocultas.", desc: "La tormenta cubrió el mapa. Explora las zonas con el radar y encuentra las balizas que dejaron Chamber y Fade.", goal: "LOCALIZA 6 BALIZAS ENTRE LA NIEVE", type: "search", color: "rgba(147,220,207,.18)", label: "BÚSQUEDA · PERÍMETRO POLAR", reward: { icon: "♡", title: "Un recuerdo que guardé", text: "Hay momentos que me gusta volver a mirar. Este es uno de ellos.", media: [photoReward(0, "Ese ratito contigo", "Esta foto me da una ternura… me gusta tenerla aquí para acordarme de ese día y sonreír otra vez."), photoReward(2, "Un recuerdo con mucho cariño", "Me gusta esta foto porque se nota el cariño que tienes por la gente que quieres. Te ves lindísima, Radianita.")] }, lines: [["fade", "El radar encontró varias señales falsas. Toca para explorar y avísame si aparece una baliza."], ["chamber", "Yo te acompaño desde el canal. Si te pierdes, no pasa nada; me gusta recorrer el mapa contigo."], ["fade", "Hay seis balizas reales. Las falsas solo hacen ruido; explora la cuadrícula con calma."]] },
+    { id: "moments", number: "02", title: "El laberinto polar", highlight: "nos necesita en equipo.", desc: "Hay que cruzar pasillos congelados, activar dos relés y llegar al portal. Cada decisión abre o cierra el camino.", goal: "CRUZA EL LABERINTO Y ACTIVA LOS RELÉS", type: "maze", color: "rgba(242,205,135,.16)", label: "NAVEGACIÓN · SITE NAVIDEÑO", reward: { icon: "▶", title: "Un momento que quiero revivir", text: "A veces me acuerdo de estos ratitos y sí me dan ganas de volver a estar ahí contigo.", media: [videoReward(0, "Un recuerdo en movimiento", "Mira… me acuerdo de este momento y todavía me dan ganas de decirte ‘una más’ para seguir contigo."), videoReward(1, "Otro pedacito de nosotros", "Este también lo guardé con cariño. Me gusta poder volver a esos ratitos contigo.")] }, lines: [["fade", "Te marco la salida y dos relés. Busca habitaciones vecinas; los muros no se pueden cruzar."], ["chamber", "No te voy a soltar el dúo a mitad del laberinto, tranquila. Yo miro el mapa contigo jaja."], ["fade", "La orientación puede cambiar si hay revancha. Activa ambos relés antes de llegar al portal."]] },
+    { id: "art", number: "03", title: "Patrones de artista", highlight: "ojo con los detalles.", desc: "Ocho sellos se mezclaron en la mesa de trabajo. Empareja los que comparten forma y color para descifrar el cofre.", goal: "ENCUENTRA LOS 8 PARES DE SIMILITUDES", type: "similarity", color: "rgba(195,157,248,.19)", label: "SIMILITUDES · MESA DE ARTISTA", reward: { icon: "✎", title: "Tu mundo en colores", text: "Me encanta que puedas convertir un cielo y unos gatitos en algo que se siente tan tuyo.", media: [artworkReward(0, "Un pedacito de tu arte", "Tus cielos y tus gatitos me encantan. Se nota todo el cariño que les pones; ojalá nunca dejes de crear.")] }, lines: [["fade", "Busca parejas idénticas entre los sellos. No te preocupes, aquí el radar no tiene límite."], ["chamber", "Yo intenté memorizar los ocho y me distraje pensando en tus pinturas. Ya sabes, muy profesional lo mío jaja."], ["fade", "Son dieciséis fichas y ocho parejas. Si te equivocas, solo contamos el error; no se pierde lo encontrado hasta la revancha."]] },
+    { id: "duo", number: "04", title: "El examen del capitán", highlight: "Michito decide.", desc: "El jefe del squad preparó cuatro acertijos para ver si merecemos estar en su equipo. Contesta con cuidado; yo no quiero caerle mal al gato.", goal: "RESUELVE LOS 4 ACERTIJOS FELINOS", type: "riddles", color: "rgba(115,215,213,.17)", label: "ACERTIJO · SQUAD FELINO", reward: { icon: "♧", title: "MVP con bigotes", text: "Yo digo que el michi ya nos aceptó. Igual no le digas que lo estoy presumiendo jaja.", media: [photoReward(3, "El capitán del squad", "Míralo, parece que ya sabe que es el jefe. Le tengo respeto… y un poquito de miedo, la verdad jaja.")] }, lines: [["fade", "El capitán nos observa. Piensa en sus costumbres antes de contestar."], ["chamber", "Si fallo yo, dile que fue lag. Si fallas tú, yo te cubro. Negocio justo jaja."], ["fade", "Cuatro acertijos, tres errores como máximo. La revancha conserva las otras estrellas."]] },
+    { id: "wishes", number: "05", title: "Un deseo para ti", highlight: "sin respuestas incorrectas.", desc: "Enciende tres luces para el año que viene. Cada una guarda algo bueno que quiero para ti.", goal: "ELIGE 3 DESEOS PARA TU AÑO", type: "wishes", color: "rgba(255,194,174,.17)", label: "ÁRBOL DE NAVIDAD · SOLO PARA TI", reward: { icon: "★", title: "Tus ojos, en mi recuerdo", text: "Hay miradas que se te quedan en la memoria sin pedir permiso. La tuya es una de esas.", media: [photoReward(1, "Esa mirada que me distrae", "No sé cómo decirlo sin sonar cursi, pero tus ojos se me quedan dando vueltas en la cabeza jaja.")] }, lines: [["fade", "Esta misión es distinta: elige lo que tú quieras, no hay nada que adivinar ni perder."], ["chamber", "Yo voy a pedirte días tranquilos, ideas bonitas y gente que te cuide bien. Sí, ya aparté mi estrella jaja."], ["fade", "Toca las luces que te hagan ilusión. La misión puede esperar un ratito."]] },
+    { id: "tactical", number: "06", title: "Decisiones de dúo", highlight: "haz la jugada inteligente.", desc: "Seis situaciones de Valorant nos esperan. Coordina con tu compañero, lee el escenario y elige cómo jugamos juntos.", goal: "RESUELVE 6 DECISIONES TÁCTICAS", type: "tactical-choice", color: "rgba(115,215,213,.17)", label: "SIMULACIÓN · COMMS DE DÚO", reward: { icon: "◈", title: "Nuestro mejor teamplay", text: "Plata 3 con una ruta hacia Oro; yo hago barra desde mi Oro 2.", media: [videoReward(2, "Una jugada que me gusta", "Ganar está buenísimo, pero la mejor parte para mí es tenerte en el dúo."), videoReward(3, "Nuestro ratito de juego", "Si algún día me preguntas qué recuerdo con cariño, seguro te cuento de nuestras partidas.")] }, lines: [["chamber", "Seis rondas de decisiones, nada de repetir luces. Lee la situación y armamos la jugada juntos."], ["fade", "Tienes tiempo para pensar. Una buena decisión de equipo vale más que correr a buscar la jugada heroica."], ["chamber", "Plata 3 y Oro 2 en el mismo canal. Tú piensa la estrategia; yo me encargo de hacerte barra jaja."]] },
+    { id: "constellation", number: "07", title: "El mapa de lo nuestro", highlight: "arma el rompecabezas.", desc: "Las piezas del mapa quedaron revueltas. Encájalas para abrir la última señal y llegar a la carta.", goal: "ORDENA LOS 6 FRAGMENTOS DEL MAPA", type: "constellation", color: "rgba(242,205,135,.18)", reward: { icon: "✉", title: "El último recuerdo de la campaña", text: "Llegamos juntos hasta aquí. Preparé estos momentos para que los guardes a tu ritmo.", media: [videoReward(4, "Un momento para guardar", "Me gusta volver a esto. Me da un poquito de nostalgia y muchas ganas de compartir más ratitos contigo."), videoReward(5, "Este también es nuestro", "Lo guardé porque me hace sonreír. Ojalá a ti también te saque una sonrisa, Radianita."), artworkReward(1, "Un cielo hecho por ti", "Este cuadro tuyo me encanta. Tiene algo que dan ganas de mirar en silencio contigo un buen rato.")] }, lines: [["fade", "Esta es la última pieza del mapa. Usa los nombres y las siluetas, no las fotos: el recuerdo llega al ganar."], ["chamber", "Cada misión fue distinta y me la pasé bien jugando contigo. Ahora sí, vamos a abrir la carta."], ["fade", "Encaja los seis fragmentos. La secuencia cambia con cada intento."]] },
+    { id: "secret", number: "08", title: "El archivo escondido", highlight: "solo para curiosas.", desc: "La bóveda mezcla seis acertijos personales. Escucha las pistas de Misumi; este es el desafío más difícil de la aventura.", goal: "RESUELVE EL ARCHIVO DE 6 ACERTIJOS", type: "secret-riddle", optional: true, color: "rgba(195,157,248,.2)", reward: { icon: "☾", title: "Una escena secreta", text: "Gracias por compartir esta aventura conmigo. Esta escena la guardé pensando en ti.", media: [{ kind: "image", src: "assets/art/portada-carta.png", alt: "Dibujo de Chamber y Fade abrazándose", title: "Nuestro abrazo en la nieve", voice: "Quería que Fade y Chamber cerraran esta historia acompañándote. Yo también me quedo por aquí, Radianita." }] }, lines: [["fade", "La bóveda tiene seis acertijos y pocas pistas. No hay cronómetro; escucha a Misumi y piensa con calma."], ["chamber", "Sí, este lo hice difícil a propósito jaja. Pero no estás sola; aquí sigo en el canal contigo."], ["fade", "Tres errores y hay revancha. Tus otras estrellas se quedan guardadas."]] }
   ];
   const sceneRoot = document.getElementById("sceneRoot");
   const dialogueDock = document.getElementById("dialogueDock");
@@ -40,6 +43,8 @@
   let toastTimer = 0;
   let musicActive = false;
   let audioContext = null;
+  let audioDelay = null;
+  let audioEchoGain = null;
   let musicTimer = 0;
   let noteCursor = 0;
   let currentSceneMode = "intro";
@@ -81,12 +86,23 @@
       ? Array.from({ length: size }, (_, index) => values[Math.floor(Math.random() * values.length)])
       : shuffleItems(values).slice(0, size);
     const previous = Array.isArray(patternHistory[key]) ? patternHistory[key] : null;
-    if (previous && JSON.stringify(previous) === JSON.stringify(result) && result.length > 1) {
+    if (previous && JSON.stringify(previous) === JSON.stringify(result) && result.length > 0) {
       if (allowRepeats) {
-        const first = result[0];
-        result = result.slice(1).concat(first);
-        if (JSON.stringify(previous) === JSON.stringify(result)) result[result.length - 1] = values[(values.indexOf(result[result.length - 1]) + 1) % values.length];
-      } else result = result.slice(1).concat(result[0]);
+        if (result.length > 1) { const first = result[0]; result = result.slice(1).concat(first); }
+        if (JSON.stringify(previous) === JSON.stringify(result) && values.length > 1) result[result.length - 1] = values[(values.indexOf(result[result.length - 1]) + 1) % values.length];
+      } else if (result.length > 1) result = result.slice(1).concat(result[0]);
+      else if (values.length > 1) result[0] = values[(values.indexOf(result[0]) + 1) % values.length];
+    }
+    patternHistory[key] = result.slice();
+    saveStoredObject(patternStorageKey, patternHistory);
+    return result;
+  }
+  function freshSelection(key, values, count) {
+    let result = shuffleItems(values).slice(0, count);
+    const previous = Array.isArray(patternHistory[key]) ? patternHistory[key] : null;
+    if (previous && previous.length === result.length && previous.slice().sort().join(",") === result.slice().sort().join(",") && values.length > count) {
+      const replacement = values.find((value) => !previous.includes(value));
+      if (replacement !== undefined) result[0] = replacement;
     }
     patternHistory[key] = result.slice();
     saveStoredObject(patternStorageKey, patternHistory);
@@ -348,14 +364,240 @@
     }
   }
   function renderMiniGame(chapter) {
-    if (chapter.type === "memory") renderMemoryGame(chapter);
-    else if (chapter.type === "hunt") renderSignalHunt(chapter);
-    else if (chapter.type === "art") renderArtGame(chapter);
-    else if (chapter.type === "duo") renderDuoGame(chapter);
+    if (chapter.type === "search") renderSearchGame(chapter);
+    else if (chapter.type === "maze") renderMazeGame(chapter);
+    else if (chapter.type === "similarity") renderSimilarityGame(chapter);
+    else if (chapter.type === "riddles") renderRiddleGame(chapter);
     else if (chapter.type === "wishes") renderWishesGame(chapter);
-    else if (chapter.type === "tactical") renderTacticalGame(chapter);
+    else if (chapter.type === "tactical-choice") renderTacticalChoices(chapter);
     else if (chapter.type === "constellation") renderConstellationGame(chapter);
+    else if (chapter.type === "secret-riddle") renderSecretRiddles(chapter);
     else renderSecretGame(chapter);
+  }
+  function renderSearchGame(chapter) {
+    const cells = Array.from({ length: 16 }, (_, index) => index);
+    const signals = new Set(freshSelection("universe-hidden-signals", cells, 8));
+    const labels = cells.map((index) => String.fromCharCode(65 + (index % 4)) + (Math.floor(index / 4) + 1));
+    mountBoard(chapter, '<div class="search-mission"><div class="search-brief"><span>RADAR DE RECUERDOS · BÚSQUEDA</span><p>Hay ocho balizas entre dieciséis zonas. Encuentra seis antes de que el frío apague el radar.</p><b id="searchHint">Toca una zona para escanearla. Misumi sigue en el canal contigo.</b></div><div class="search-grid" id="searchGrid" role="group" aria-label="Zonas de búsqueda">' + cells.map((index) => '<button class="search-cell" type="button" data-cell="' + index + '" aria-label="Escanear sector ' + labels[index] + '"><span>?</span><small>' + labels[index] + '</small></button>').join("") + '</div><div class="search-readout"><span>SEÑALES <b id="searchCount">00 / 06</b></span><span>INTERFERENCIAS <b id="searchErrors">00 / 05</b></span></div></div><div class="board-status" id="boardStatus"><span>Radar polar · buscando balizas</span><strong>00 / 06</strong></div>', "ESCANEA SECTORES · RECUPERA SEIS BALIZAS · 5 INTERFERENCIAS MÁXIMO");
+    let found = 0;
+    let misses = 0;
+    const missLimit = 5;
+    const tiles = Array.from(document.querySelectorAll(".search-cell"));
+    const reactions = [
+      "¡Una! Ya salió la primera baliza. Me gusta tenerte de exploradora en mi equipo jaja.",
+      "Otra señal encontrada. Yo sigo aquí contigo, pendiente del radar y de que no te me pierdas.",
+      "¡Buena! Esa la sacaste con puro instinto. Ya te dije que haces buen dúo conmigo.",
+      "Mitad del rastreo. Tú encuentra las luces; yo me encargo de celebrar cada una como clutch.",
+      "Una más y nos acercamos al recuerdo que te guardé. No te voy a spoilear cuál jaja.",
+      "¡Última baliza! Sabía que podías con el mapa; ahora sí te toca tu recompensa."
+    ];
+    tiles.forEach((tile) => tile.addEventListener("click", () => {
+      if (tile.disabled) return;
+      const cell = Number(tile.dataset.cell);
+      tile.disabled = true;
+      if (signals.has(cell)) {
+        found += 1;
+        tile.classList.add("is-signal");
+        tile.querySelector("span").textContent = "✦";
+        tile.querySelector("small").textContent = "SEÑAL";
+        playSfx("reveal");
+        setMessage("chamber", reactions[found - 1]);
+        document.getElementById("searchHint").textContent = ["Señal estable. El radar te debe una, Radianita.", "Dos balizas en el mapa. Ya te sigo el ritmo.", "Tres encontradas. Yo sabía que ibas a ver el brillo.", "Cuatro. Me tienes bien orgulloso de mi exploradora jaja.", "Cinco. Ya casi; acá estoy contigo.", "Todas recuperadas. Ve preparando tu recuerdo."][found - 1];
+        document.getElementById("searchCount").textContent = String(found).padStart(2, "0") + " / 06";
+        updateBoardStatus("Balizas recuperadas", found + " / 06");
+        if (found === 6) { tiles.forEach((item) => { item.disabled = true; }); window.setTimeout(() => finishChapter(false), 420); }
+      } else {
+        misses += 1;
+        tile.classList.add("is-cold");
+        tile.querySelector("span").textContent = "·";
+        tile.querySelector("small").textContent = "FRÍO";
+        playSfx("miss");
+        document.getElementById("searchErrors").textContent = String(misses).padStart(2, "0") + " / 05";
+        document.getElementById("searchHint").textContent = "Esa zona estaba congelada. El radar conserva el resto; sigue buscando.";
+        setMessage("chamber", ["Ese punto salió frío jaja. Tranqui, el radar todavía tiene señal.", "Nada por aquí, pero yo sigo contigo. Probamos otra zona.", "Me adelanté al radar, culpa mía. Busca el siguiente brillo, agente.", "La nieve nos hizo una finta. No pasa nada, todavía hay balizas.", "Última interferencia. Respira; ya casi recuperamos ese recuerdo."][Math.min(misses - 1, 4)]);
+        updateBoardStatus("Interferencia fría", misses + " / " + missLimit);
+        if (misses >= missLimit) { tiles.forEach((item) => { item.disabled = true; }); window.setTimeout(() => showOutcome("defeat"), 460); }
+      }
+    }));
+  }
+  function renderMazeGame(chapter) {
+    const transform = (cell, rotation) => {
+      let row = Math.floor(cell / 4), col = cell % 4;
+      for (let i = 0; i < rotation; i += 1) [row, col] = [col, 3 - row];
+      return row * 4 + col;
+    };
+    const rotation = freshPattern("moments-maze-rotation", [0, 1, 2, 3], 1, false)[0];
+    const walkable = new Set([0, 1, 2, 3, 5, 6, 7, 9, 10, 11, 13, 14, 15].map((cell) => transform(cell, rotation)));
+    const start = transform(0, rotation), exit = transform(15, rotation);
+    const relays = [transform(6, rotation), transform(10, rotation)];
+    mountBoard(chapter, '<div class="maze-mission"><div class="maze-head"><span>POLAR SITE · SECTOR 04</span><b id="mazeStep">RELES 00 / 02</b></div><p class="maze-brief" id="mazeHint">Desde el portal de entrada, activa los dos relés en orden y encuentra la salida. Solo puedes moverte a una sala vecina.</p><div class="maze-grid" id="mazeGrid" role="group" aria-label="Laberinto de dieciséis salas">' + Array.from({ length: 16 }, (_, index) => '<button class="maze-cell" type="button" data-maze-cell="' + index + '" aria-label="Sala ' + String(index + 1).padStart(2, "0") + '"><span>·</span></button>').join("") + '</div><div class="maze-controls"><span>INTEGRIDAD <b id="mazeErrors">05 / 05</b></span><span>PASOS <b id="mazeMoves">00</b></span></div></div><div class="board-status" id="boardStatus"><span>Navega por las salas conectadas</span><strong>RELES 00 / 02</strong></div>', "NAVEGA CON EL MAPA · ACTIVA LOS DOS RELES · LLEGA AL PORTAL");
+    let current = start;
+    let activated = 0;
+    let moves = 0;
+    let errors = 0;
+    const maxErrors = 5;
+    const visited = new Set([start]);
+    const cells = Array.from(document.querySelectorAll(".maze-cell"));
+    function adjacent(a, b) { return Math.abs(Math.floor(a / 4) - Math.floor(b / 4)) + Math.abs((a % 4) - (b % 4)) === 1; }
+    function drawMaze() {
+      cells.forEach((button) => {
+        const id = Number(button.dataset.mazeCell);
+        button.classList.toggle("is-wall", !walkable.has(id));
+        button.classList.toggle("is-current", id === current);
+        button.classList.toggle("is-visited", visited.has(id));
+        button.classList.toggle("is-exit", id === exit);
+        const relayIndex = relays.indexOf(id);
+        button.classList.toggle("is-relay", relayIndex >= activated);
+        button.querySelector("span").textContent = id === current ? "◉" : id === exit ? "⇧" : relayIndex >= activated ? "◇" : visited.has(id) ? "·" : "?";
+      });
+    }
+    drawMaze();
+    cells.forEach((button) => button.addEventListener("click", () => {
+      const destination = Number(button.dataset.mazeCell);
+      const tooSoonForExit = destination === exit && activated < relays.length;
+      if (!walkable.has(destination) || !adjacent(current, destination) || tooSoonForExit) {
+        errors += 1;
+        playSfx("miss");
+        document.getElementById("mazeErrors").textContent = String(maxErrors - errors).padStart(2, "0") + " / 05";
+        document.getElementById("mazeHint").textContent = tooSoonForExit ? "El portal no se activa: todavía faltan relés." : "Sala bloqueada o demasiado lejos. Busca una conexión desde la sala marcada ◉.";
+        setMessage("chamber", ["Ese pasillo está cerrado. Mira cuáles salas tocan la que ocupamos.", "La salida no nos va a dejar ir sin los dos relés; me tiene vigilado jaja.", "Ese movimiento no conecta. Yo te sigo el mapa desde acá.", "Nos metimos en un callejón, pero no en problemas. Probemos otra puerta.", "Último error. Respira y encuentra una sala vecina; yo sigo contigo."][Math.min(errors - 1, 4)]);
+        updateBoardStatus("Puerta bloqueada", errors + " / " + maxErrors);
+        if (errors >= maxErrors) { cells.forEach((item) => { item.disabled = true; }); window.setTimeout(() => showOutcome("defeat"), 440); }
+        return;
+      }
+      current = destination;
+      moves += 1;
+      visited.add(current);
+      playSfx("step");
+      const relayIndex = relays.indexOf(current);
+      if (relayIndex === activated) {
+        activated += 1;
+        playSfx("reveal");
+        setMessage("chamber", activated === 1 ? "Primer relé encendido. Así sí me gusta cruzar el mapa contigo." : "Segundo relé listo. Buena ruta, Radianita; mi brújula era puro adorno jaja.");
+      } else if (relayIndex > activated) {
+        document.getElementById("mazeHint").textContent = "Ese relé va después. Vuelve por el primero y regresa por un corredor conectado.";
+      } else setMessage("fade", "Sala despejada. La ruta que ya recorrieron queda marcada en el HUD.");
+      document.getElementById("mazeStep").textContent = "RELES " + String(activated).padStart(2, "0") + " / 02";
+      document.getElementById("mazeMoves").textContent = String(moves).padStart(2, "0");
+      updateBoardStatus("Ruta explorada", activated + " / 02 relés");
+      drawMaze();
+      if (current === exit && activated === relays.length) { cells.forEach((item) => { item.disabled = true; }); window.setTimeout(() => finishChapter(false), 420); }
+    }));
+  }
+  function renderSimilarityGame(chapter) {
+    const sigils = ["✦", "☾", "♡", "◇", "❄", "♧", "✿", "✧"];
+    const key = "art-similarity-deck";
+    const deck = shuffleItems(sigils.flatMap((_, index) => [index, index]));
+    const previous = Array.isArray(patternHistory[key]) ? patternHistory[key] : null;
+    const pairLayout = (cards) => sigils.map((_, symbol) => cards.map((value, index) => value === symbol ? index : -1).filter((index) => index >= 0).join("-")).filter(Boolean).sort().join("|");
+    if (previous && pairLayout(previous) === pairLayout(deck)) {
+      const other = deck.findIndex((symbol, index) => index > 0 && symbol !== deck[0]);
+      if (other > 0) [deck[0], deck[other]] = [deck[other], deck[0]];
+    }
+    patternHistory[key] = deck.slice();
+    saveStoredObject(patternStorageKey, patternHistory);
+    mountBoard(chapter, '<div class="similarity-mission"><div class="similarity-brief"><span>ANÁLISIS VISUAL · SIMILITUDES</span><h3>Encuentra dos sellos exactamente iguales.</h3><p>Ocho parejas escondidas en dieciséis fichas. Cada par correcto abre una parte del cofre.</p></div><div class="similarity-grid" id="similarityGrid">' + deck.map((sigil, index) => '<button class="similarity-card" type="button" data-sigil="' + sigil + '" aria-label="Sello oculto ' + (index + 1) + '"><span class="similarity-back">✦</span><b>' + sigils[sigil] + '</b></button>').join("") + '</div><div class="similarity-readout"><span>PAREJAS <b id="similarityPairs">00 / 08</b></span><span>INTENTOS <b id="similarityMisses">00 / 06</b></span></div></div><div class="board-status" id="boardStatus"><span>Analiza los sellos</span><strong>00 / 08 parejas</strong></div>', "ENCUENTRA LAS PAREJAS · OCHO PARES · SEIS ERRORES MÁXIMO");
+    let first = null, locked = false, pairs = 0, misses = 0;
+    const cards = Array.from(document.querySelectorAll(".similarity-card"));
+    const lines = ["¡Sí! Esas dos formas iban juntas. Buen ojo, Radianita.", "Encontraste otro par. Creo que ya entendí por qué me gusta tanto hacer equipo contigo jaja.", "Buena lectura. Yo estaba viendo la forma equivocada; menos mal te tengo de dúo.", "Cuatro pares. Ya veo la luz del cofre, y también que eres buenísima con estos detalles.", "Cinco. Esa fue limpia; desde Oro 2 te doy el punto de MVP.", "Seis parejas. El cofre ya casi abre y yo sigo aquí presumiendo a mi compañera.", "Siete pares. ¿Ves? Tú y yo nos sincronizamos hasta con los sellos jaja.", "¡Último par! Cofre abierto y una recompensa que guardé para ti."];
+    cards.forEach((card) => card.addEventListener("click", () => {
+      if (locked || card.disabled || card.classList.contains("is-open")) return;
+      card.classList.add("is-open");
+      playSfx("flip");
+      if (!first) { first = card; return; }
+      if (first.dataset.sigil === card.dataset.sigil) {
+        first.classList.add("is-match"); card.classList.add("is-match"); first.disabled = true; card.disabled = true; first = null; pairs += 1;
+        playSfx("match");
+        document.getElementById("similarityPairs").textContent = String(pairs).padStart(2, "0") + " / 08";
+        updateBoardStatus("Similitudes descifradas", pairs + " / 08 parejas");
+        setMessage("chamber", lines[pairs - 1]);
+        if (pairs === 8) { cards.forEach((item) => { item.disabled = true; }); window.setTimeout(() => finishChapter(false), 420); }
+      } else {
+        locked = true; misses += 1; playSfx("miss");
+        document.getElementById("similarityMisses").textContent = String(misses).padStart(2, "0") + " / 06";
+        setMessage("chamber", ["Esos dos no eran gemelos. Yo me hice bolas primero, así que te entiendo jaja.", "Mmm, se parecen pero no son iguales. Mira bien los bordes.", "Casi, esos sellos cambiaban de color. Te espero, no hay reloj.", "Una pareja menos, pero no aflojes. Yo sigo aquí contigo.", "Última confusión. Ya casi encontramos los patrones que faltan."][Math.min(misses - 1, 4)]);
+        updateBoardStatus("Sellos distintos", misses + " / 06 errores");
+        if (misses >= 6) { cards.forEach((item) => { item.disabled = true; }); window.setTimeout(() => showOutcome("defeat"), 440); }
+        window.setTimeout(() => {
+          first?.classList.remove("is-open"); card.classList.remove("is-open"); first = null; locked = false;
+        }, 760);
+      }
+    }));
+  }
+  function renderChoiceChallenge(chapter, config) {
+    const questions = config.questions || [];
+    const order = freshPattern(chapter.id + "-choice-order", questions.map((_, index) => index));
+    let round = 0, errors = 0, locked = false;
+    const maxErrors = config.maxErrors || 3;
+    function drawRound() {
+      const question = questions[order[round]];
+      const optionOrder = freshPattern(chapter.id + "-options-" + question.prompt, question.options.map((option) => option.key));
+      const options = optionOrder.map((key) => question.options.find((option) => option.key === key));
+      const isTactical = config.mode === "tactical";
+      mountBoard(chapter, '<div class="choice-mission choice-mission--' + (isTactical ? "tactical" : "riddle") + '"><div class="choice-mission-head"><span>' + escapeHtml(config.kicker) + '</span><b>RONDA ' + String(round + 1).padStart(2, "0") + ' / ' + String(questions.length).padStart(2, "0") + '</b></div><div class="choice-scene"><i>' + escapeHtml(question.mark || (isTactical ? "◈" : "?")) + '</i><small>' + escapeHtml(question.label || (isTactical ? "SIMULACIÓN DE COMBATE" : "ACERTIJO DEL DÚO")) + '</small></div><h3 class="choice-question">' + escapeHtml(question.prompt) + '</h3><p class="choice-hint" id="choiceHint">' + escapeHtml(question.hint || "Piénsalo con calma. Yo sigo en el canal.") + '</p><div class="choice-options">' + options.map((option, index) => '<button class="answer-choice" type="button" data-answer="' + escapeHtml(option.key) + '"><span>' + String.fromCharCode(65 + index) + '</span><b>' + escapeHtml(option.text) + '</b><i>↗</i></button>').join("") + '</div><div class="choice-footer"><span id="choiceErrors">ERRORES ' + String(errors).padStart(2, "0") + ' / ' + String(maxErrors).padStart(2, "0") + '</span><span id="choiceProgress">' + escapeHtml(config.progressText || "TU DÚO SIGUE CONTIGO") + '</span></div></div><div class="board-status" id="boardStatus"><span>' + escapeHtml(isTactical ? "Decisión de equipo" : "Pista del canal") + '</span><strong>' + String(round).padStart(2, "0") + ' / ' + String(questions.length).padStart(2, "0") + '</strong></div>', config.footer || "LEE LA SITUACIÓN · ELIGE TU RESPUESTA");
+      locked = false;
+      document.querySelectorAll(".answer-choice").forEach((button) => button.addEventListener("click", () => {
+        if (locked || button.disabled) return;
+        if (button.dataset.answer !== question.answer) {
+          errors += 1; button.disabled = true; button.classList.add("is-wrong"); playSfx("miss");
+          document.getElementById("choiceErrors").textContent = "ERRORES " + String(errors).padStart(2, "0") + " / " + String(maxErrors).padStart(2, "0");
+          document.getElementById("choiceHint").textContent = question.reveal || "No era esa jugada. Revisa la pista y probamos otra.";
+          updateBoardStatus("Revisa la pista", errors + " / " + maxErrors + " errores");
+          setMessage("chamber", config.missLines[Math.min(errors - 1, config.missLines.length - 1)]);
+          if (errors >= maxErrors) { locked = true; document.querySelectorAll(".answer-choice").forEach((item) => { item.disabled = true; }); window.setTimeout(() => showOutcome("defeat"), 460); }
+          return;
+        }
+        locked = true; button.classList.add("is-correct"); document.querySelectorAll(".answer-choice").forEach((item) => { item.disabled = true; });
+        playSfx(isTactical ? "impact" : "riddle");
+        setMessage("chamber", question.success || "¡Eso! Buena respuesta, Radianita. Yo sabía que lo íbamos a sacar en equipo.");
+        updateBoardStatus(isTactical ? "Jugada coordinada" : "Acertijo resuelto", String(round + 1) + " / " + questions.length);
+        round += 1;
+        window.setTimeout(() => round >= questions.length ? finishChapter(false) : drawRound(), 650);
+      }));
+    }
+    drawRound();
+  }
+  function renderRiddleGame(chapter) {
+    renderChoiceChallenge(chapter, {
+      kicker: "CANAL DEL CAPITÁN · CUATRO ACERTIJOS",
+      footer: "PIENSA COMO EL MICHI · RESUELVE EL ACERTIJO",
+      maxErrors: 3,
+      missLines: ["Uy, al capitán no le convence esa respuesta jaja. Prueba otra.", "El michi entrecerró los ojos. Respira, yo sigo aquí para ayudarte.", "Nos ganaron los bigotes esta ronda. La revancha trae otra mezcla; el squad sigue junto."],
+      questions: [
+        { label: "IDENTIDAD DEL MVP", mark: "♧", prompt: "Tiene bigotes, llega sin invitación y aun así manda sobre Chamber y Fade. ¿Quién es?", hint: "Pista: su rango no aparece en Valorant; se gana durmiendo en cualquier sitio.", answer: "cat", success: "Ese es el capitán. Jaja, hasta en el juego nos toca pedirle permiso.", options: [{ key: "chamber", text: "Chamber, claramente." }, { key: "fade", text: "Fade, porque todo lo sabe." }, { key: "cat", text: "Michito, el jefe real." }, { key: "spike", text: "La Spike, que también necesita que la cuiden." }] },
+        { label: "NEGOCIACIÓN DE SITE", mark: "♡", prompt: "El jefe bloquea la entrada del site felino. ¿Qué ofrenda tiene más posibilidades de funcionar?", hint: "Pista: no se compra con créditos; cruje y viene en una bolsita.", answer: "treats", success: "Croquetas. Yo sabía que eras la negociadora estrella de este equipo.", options: [{ key: "credits", text: "Ofrecerle créditos de Valorant." }, { key: "treats", text: "Una ofrenda de croquetas." }, { key: "spike", text: "Pedirle que plante la Spike." }, { key: "rank", text: "Prometerle un rango nuevo." }] },
+        { label: "PROTOCOLO FELINO", mark: "✦", prompt: "El capitán te mira como si ya hubiera ganado la ronda. ¿Cuál es la jugada correcta?", hint: "Pista: puede que el líder ya nos haya adoptado sin avisar.", answer: "respect", success: "Eso. Respeto al jefe y seguimos juntos; así sí funciona el squad.", options: [{ key: "argue", text: "Discutirle la estrategia." }, { key: "leave", text: "Abandonar la partida." }, { key: "respect", text: "Saludar al líder y hacerle espacio." }, { key: "flash", text: "Lanzar una flash al sofá." }] },
+        { label: "ÚLTIMO EXAMEN", mark: "♧", prompt: "El jefe se acomoda justo encima del teclado cuando vas a entrar al site. ¿Qué hacemos?", hint: "Pista: el capitán decidió que la ronda terminó y quiere atención.", answer: "pause", success: "Jajaja, sí. Se pausa la ronda y se le hace cariño al jefe. Él manda.", options: [{ key: "pause", text: "Parar un segundo y darle cariño." }, { key: "blame", text: "Echarle la culpa del aim." }, { key: "flash", text: "Usar la habilidad más cerca de sus ojos." }, { key: "kick", text: "Sacarlo del squad." }] }
+      ]
+    });
+  }
+  function renderTacticalChoices(chapter) {
+    renderChoiceChallenge(chapter, {
+      mode: "tactical", kicker: "SIMULACIÓN TÁCTICA · DECISIONES DE DÚO", footer: "LEE EL SITE · COORDINA · JUEGA EN EQUIPO", maxErrors: 3,
+      missLines: ["Esa jugada nos dejó vendidos jaja. Mira el minimapa mental y rearmamos.", "Casi, agente. No tienes que cargar sola; yo estoy en el canal contigo.", "Nos castigó la ronda. Plata 3 y Oro 2 siguen siendo dúo; pedimos revancha."],
+      questions: [
+        { label: "2 CONTRA 1 · POST PLANT", mark: "◈", prompt: "La Spike está plantada y son 2 contra 1. ¿Cómo cerramos la ronda?", hint: "Pista: un compañero cerca vale más que dos duelos separados.", answer: "trade", success: "Jugar juntos y tradear. Así te quiero en mi equipo: confiando el uno en el otro.", options: [{ key: "rush", text: "Entrar por separado y correr a buscarlo." }, { key: "trade", text: "Juntar ángulos y cubrir el trade." }, { key: "hide", text: "Esconderse hasta que acabe el tiempo." }, { key: "chat", text: "Discutir quién debía plantar." }] },
+        { label: "COMMS DE RANGO", mark: "♫", prompt: "Radianita está en Plata 3 y quiere llegar a Oro. ¿Qué hace su Chamber de Oro 2?", hint: "Pista: la buena dupla anima y comunica; no mete presión.", answer: "support", success: "Dar confianza y comunicar. Yo creo en ti; subirás a tu ritmo y yo te voy a echar porras.", options: [{ key: "blame", text: "Echarle la culpa de cada ronda." }, { key: "rush", text: "Pedirle que siempre entre primero." }, { key: "support", text: "Animarla, hablar claro y jugar como equipo." }, { key: "quit", text: "Irse si perdemos la primera." }] },
+        { label: "RETAKE COORDINADO", mark: "⌖", prompt: "El rival controla el site y tu compañero quedó lejos. ¿Qué llamada es mejor?", hint: "Pista: espera al dúo, anuncia la entrada y sincroniza utilidades.", answer: "sync", success: "Sincronizar la entrada. Yo prefiero esperar contigo a hacerme el héroe solo jaja.", options: [{ key: "solo", text: "Entrar solo sin decir nada." }, { key: "sync", text: "Esperar al dúo y coordinar la utilidad." }, { key: "noise", text: "Hacer ruido en el otro site y desaparecer." }, { key: "blame", text: "Preguntar quién tuvo la culpa." }] },
+        { label: "ÚLTIMA RONDA · CONFIANZA", mark: "✧", prompt: "La ronda se complica. ¿Qué importa más para seguir jugando bien?", hint: "Pista: respirar, aprender y seguir cuidando el dúo.", answer: "together", success: "Esa es. Ganar me encanta, pero la verdad me divierto un montón jugando contigo.", options: [{ key: "together", text: "Mantener la calma y seguir juntos." }, { key: "tilt", text: "Enojarse y dejar de hablar." }, { key: "rush", text: "Correr sin mirar el minimapa." }, { key: "quit", text: "Rendirse antes de que termine." }] },
+        { label: "RONDA DE ECO · ECONOMÍA", mark: "₡", prompt: "Perdimos la primera ronda y el equipo tiene pocos créditos. ¿Qué compra ayuda más al próximo intento?", hint: "Pista: comprar por separado suele dejar a unas personas fuertes y a otras sin nada.", answer: "save", success: "¡Buena! Compra coordinada para que entremos al próximo site con todo el equipo listo.", options: [{ key: "save", text: "Acordar una compra de equipo y guardar juntos." }, { key: "solo", text: "Comprar un arma cara cada quien." }, { key: "blame", text: "Esperar a que alguien regale un arma." }, { key: "rush", text: "Correr al site sin utilidad." }] },
+        { label: "INFORMACIÓN · RETAKE", mark: "⌖", prompt: "El rival plantó, tienen poca vida y ya gastaron casi toda la utilidad. ¿Cómo buscan el retake?", hint: "Pista: primero recuperen información y entren juntos; no regalen duelos aislados.", answer: "info", success: "Exacto. Información, llamada y entrada sincronizada. Te luciste en esa lectura, Radianita.", options: [{ key: "info", text: "Reconocer el site, esperar al dúo y coordinar la entrada." }, { key: "solo", text: "Asomarse de uno en uno para sacar un pick." }, { key: "save", text: "Abandonar a la compañera sin avisar." }, { key: "rush", text: "Gastar todo a ciegas y correr." }] }
+      ]
+    });
+  }
+  function renderSecretRiddles(chapter) {
+    renderChoiceChallenge(chapter, {
+      kicker: "BÓVEDA BONUS · SEIS ACERTIJOS PERSONALES", footer: "DESCIFRA LAS PISTAS · ABRE EL FINAL SECRETO", maxErrors: 3,
+      missLines: ["La bóveda respondió con un eco jaja. Piénsalo otra vez, Radianita.", "No era esa pista. No te preocupes, sigo aquí en el canal contigo.", "La cerradura ganó esta ronda. La próxima cambia el orden; tus estrellas siguen a salvo."],
+      questions: [
+        { label: "PISTA 01 · UNA PARTIDA", mark: "▶", prompt: "Puedo empezar con un ‘una más’ y hacer que la tarde se vaya volando. ¿Qué soy?", hint: "Pista: no importa tanto quién gana si tengo a mi dúo al lado.", answer: "duo", success: "Sí: otra partida contigo. Casi nunca es solo una más jaja.", options: [{ key: "duo", text: "Una partida contigo." }, { key: "rank", text: "Una tabla de rangos." }, { key: "clock", text: "Un reloj sin agujas." }, { key: "spike", text: "La Spike." }] },
+        { label: "PISTA 02 · UN CIELO", mark: "✎", prompt: "No soy un cielo real, pero tus manos pueden llenarme de estrellas, flores y un michi. ¿Qué soy?", hint: "Pista: lo creas tú; cada pincelada cuenta una historia.", answer: "art", success: "Tus pinturas. Ojalá sigas creando todos esos mundos que se te ocurren.", options: [{ key: "map", text: "El minimapa de Ascent." }, { key: "art", text: "Uno de tus lienzos." }, { key: "rank", text: "Una insignia de rango." }, { key: "snow", text: "La nieve del juego." }] },
+        { label: "PISTA 03 · UNA MIRADA", mark: "♡", prompt: "No está marcada en el minimapa, pero a veces hace que Misumi olvide la estrategia. ¿Qué es?", hint: "Pista: aparece en una foto y acompaña una sonrisa preciosa.", answer: "eyes", success: "Esa mirada tuya. Sí, ya sé, muy difícil fingir que sigo apuntando jaja.", options: [{ key: "eyes", text: "Tus ojitos." }, { key: "crosshair", text: "La mira de Chamber." }, { key: "site", text: "La entrada al site." }, { key: "rank", text: "El rango Oro." }] },
+        { label: "PISTA 04 · LA COMPAÑÍA", mark: "✦", prompt: "Si una partida sale mal, igual me quedo con la parte que sí salió bien. ¿Cuál?", hint: "Pista: no es la puntuación ni el rango.", answer: "you", success: "Jugar contigo. Ese era el acertijo y también mi respuesta de verdad.", options: [{ key: "score", text: "El marcador perfecto." }, { key: "rank", text: "Subir de rango sin parar." }, { key: "you", text: "Compartir ese rato contigo." }, { key: "mvp", text: "Quedar como MVP." }] },
+        { label: "PISTA 05 · PRÓXIMA META", mark: "◈", prompt: "Tú estás en Plata 3, yo en Oro 2 y jugamos el mismo mapa. ¿Cuál es el plan que sí me gusta?", hint: "Pista: el rango importa menos que seguir divirtiéndonos como dúo.", answer: "cheer", success: "Ese. Yo te hago barra para Oro y no te voy a meter presión; disfruto jugar contigo, punto.", options: [{ key: "carry", text: "Que yo decida todo porque tengo rango más alto." }, { key: "cheer", text: "Animarte, coordinar y disfrutar las partidas." }, { key: "rush", text: "Apurarte para que subas cuanto antes." }, { key: "quit", text: "Dejar de jugar si perdemos." }] },
+        { label: "PISTA 06 · EL REGALO", mark: "♡", prompt: "¿Por qué preparé todo este mapa, sus luces y sus recuerdos?", hint: "Pista: no tienes que hacer nada a cambio; solo quería regalarte algo hecho pensando en ti.", answer: "care", success: "Sí, porque me importas y quería hacerte sonreír. No necesitas responder nada, ¿sí?", options: [{ key: "rank", text: "Para ganar puntos de rango." }, { key: "care", text: "Porque quería preparar algo bonito para ti." }, { key: "bet", text: "Porque hicimos una apuesta." }, { key: "team", text: "Para que hagas todas mis misiones." }] }
+      ]
+    });
   }
   function mountBoard(chapter, body, footer) {
     document.getElementById("boardMount").innerHTML = boardShell(chapter, body, footer);
@@ -398,7 +640,9 @@
     const chapter = chapters[currentChapter] || {};
     const quote = nextOutcomeLine(chapter.id, result);
     const reward = chapter.reward || {};
-    const rewardMarkup = victory && reward.title ? `<div class="outcome-reward"><span>${escapeHtml(reward.icon || "✦")}</span><div><small>RECUERDO DESBLOQUEADO</small><strong>${escapeHtml(reward.title)}</strong><p>${escapeHtml(reward.text || "Una nueva pieza se queda contigo en la misión.")}</p></div></div>` : "";
+    const rewardMedia = victory && Array.isArray(reward.media) ? reward.media.filter((item) => item && item.src) : [];
+    const mediaMarkup = rewardMedia.length ? `<div class="outcome-memory-grid" aria-label="Recuerdos desbloqueados">${rewardMedia.map((item, index) => `<article class="outcome-memory-card"><div class="outcome-memory-frame">${item.kind === "video" ? `<video src="${escapeHtml(item.src)}" controls playsinline preload="none" aria-label="${escapeHtml(item.title || "Recuerdo en video")}" data-reward-video="${index}"></video>` : `<button class="outcome-memory-image" type="button" data-reward-image="${index}" aria-label="Ampliar ${escapeHtml(item.title || "recuerdo")}"><img src="${escapeHtml(item.src)}" alt="${escapeHtml(item.alt || item.title || "Recuerdo desbloqueado")}" loading="lazy"><span aria-hidden="true">⌕</span></button>`}</div><div class="outcome-memory-copy"><small>${item.kind === "video" ? "RECUERDO EN MOVIMIENTO" : "RECUERDO GUARDADO"}</small><strong>${escapeHtml(item.title || "Un recuerdo contigo")}</strong><p>${escapeHtml(item.voice || "Un momento bonito que quería compartir contigo.")}</p></div></article>`).join("")}</div>` : "";
+    const rewardMarkup = victory && reward.title ? `<div class="outcome-reward"><span>${escapeHtml(reward.icon || "✦")}</span><div><small>RECUERDO DESBLOQUEADO</small><strong>${escapeHtml(reward.title)}</strong><p>${escapeHtml(reward.text || "Una nueva pieza se queda contigo en la misión.")}</p></div></div>${mediaMarkup}` : "";
     const subline = victory ? (reward.text || "La misión sigue brillando en nuestra constelación.") : "Las estrellas que ya juntaste siguen ahí. Respira; reiniciamos este reto y lo sacamos juntos.";
     const screen = document.createElement("section");
     screen.className = "outcome-screen outcome-screen--" + result;
@@ -406,8 +650,29 @@
     screen.setAttribute("role", "dialog");
     screen.setAttribute("aria-modal", "true");
     screen.setAttribute("aria-labelledby", "outcomeTitle");
-    screen.innerHTML = `<div class="outcome-scanlines" aria-hidden="true"></div><div class="outcome-grid" aria-hidden="true"></div><div class="outcome-burst" aria-hidden="true"></div><div class="outcome-content"><div class="outcome-agent"><img src="assets/agents/chamber.png" alt=""><span>${escapeHtml(agentNames.chamber.toUpperCase())} <i>·</i> ORO 2</span></div><p class="outcome-kicker">${victory ? "ESA RONDA ES TUYA" : "UY… ESA NO CONTABA"}</p><h2 id="outcomeTitle">${victory ? "¡VICTORIA!" : "DERROTA"}<i>${victory ? "✦" : "↻"}</i></h2><div class="outcome-message"><span>${escapeHtml(agentNames.chamber.toUpperCase())} <i>·</i> TE HABLA MISUMI</span><p class="outcome-quote">${escapeHtml(quote)}</p></div>${rewardMarkup}<p class="outcome-subline">${escapeHtml(subline)}</p><button class="outcome-action" id="outcomeAction" type="button">${victory ? (currentChapter >= MAIN_CHAPTER_COUNT - 1 ? "VOLVER A LA CARTA" : "¡VAMOS A LA SIGUIENTE!") : "VA, OTRA VEZ"}<span aria-hidden="true">↗</span></button><small class="outcome-foot">${victory ? "UN RECUERDO MÁS PARA NUESTRA CONSTELACIÓN" : "TU AVANCE ANTERIOR SIGUE A SALVO"}</small></div>`;
+    screen.innerHTML = `<div class="outcome-scanlines" aria-hidden="true"></div><div class="outcome-grid" aria-hidden="true"></div><div class="outcome-burst" aria-hidden="true"></div><div class="outcome-content"><div class="outcome-agent"><img src="assets/agents/chamber.png" alt=""><span>${escapeHtml(agentNames.chamber.toUpperCase())} <i>·</i> ORO 2</span></div><p class="outcome-kicker">${victory ? "ESA RONDA ES TUYA" : "UY… ESA NO CONTABA"}</p><h2 id="outcomeTitle">${victory ? "¡VICTORIA!" : "DERROTA"}<i>${victory ? "✦" : "↻"}</i></h2><div class="outcome-message"><span>${escapeHtml(agentNames.chamber.toUpperCase())} <i>·</i> TE HABLA MISUMI</span><p class="outcome-quote">${escapeHtml(quote)}</p></div>${rewardMarkup}<p class="outcome-subline">${escapeHtml(subline)}</p><button class="outcome-action" id="outcomeAction" type="button">${victory ? (currentChapter >= MAIN_CHAPTER_COUNT - 1 ? "VOLVER A LA CARTA" : "¡VAMOS A LA SIGUIENTE!") : "VA, OTRA VEZ"}<span aria-hidden="true">↗</span></button><small class="outcome-foot">${victory ? "UN RECUERDO MÁS PARA NUESTRA CONSTELACIÓN" : "TU AVANCE ANTERIOR SIGUE A SALVO"}</small></div><div class="reward-image-viewer" id="rewardImageViewer" hidden role="dialog" aria-modal="true" aria-label="Recuerdo ampliado"><button type="button" class="reward-image-close" id="rewardImageClose">CERRAR <i>×</i></button><img id="rewardImageLarge" alt=""><p id="rewardImageCaption"></p></div>`;
     shell.appendChild(screen);
+    const imageViewer = screen.querySelector("#rewardImageViewer");
+    const closeViewer = () => { imageViewer.hidden = true; screen.querySelector("#outcomeAction")?.focus(); };
+    screen.querySelectorAll("[data-reward-image]").forEach((button) => button.addEventListener("click", () => {
+      const item = rewardMedia[Number(button.dataset.rewardImage)];
+      if (!item) return;
+      screen.querySelector("#rewardImageLarge").src = item.src;
+      screen.querySelector("#rewardImageLarge").alt = item.alt || item.title || "Recuerdo desbloqueado";
+      screen.querySelector("#rewardImageCaption").textContent = item.voice || item.title || "Un recuerdo contigo";
+      imageViewer.hidden = false;
+      screen.querySelector("#rewardImageClose").focus();
+      setMessage("chamber", item.voice || "Mira, este recuerdo lo guardé para volver a compartirlo contigo.");
+      playSfx("reward");
+    }));
+    screen.querySelectorAll("[data-reward-video]").forEach((video) => video.addEventListener("play", () => {
+      const item = rewardMedia[Number(video.dataset.rewardVideo)];
+      if (item) setMessage("chamber", item.voice || "Me gusta volver a este momento contigo.");
+      playSfx("play");
+    }));
+    screen.querySelector("#rewardImageClose")?.addEventListener("click", closeViewer);
+    imageViewer.addEventListener("click", (event) => { if (event.target === imageViewer) closeViewer(); });
+    screen.addEventListener("keydown", (event) => { if (event.key === "Escape" && !imageViewer.hidden) closeViewer(); });
     if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       for (let i = 0; i < 28; i += 1) {
         const particle = document.createElement("i");
@@ -953,12 +1218,12 @@
   function renderConstellationGame(chapter) {
     renderOrderedPuzzle(chapter, {
       kicker: "CÓDIGO DE LA CAMPAÑA · 6 FRAGMENTOS",
-      prompt: "Cada destello te muestra un recuerdo de la aventura. Guarda los seis en la memoria y luego arma la constelación en ese orden.",
-      detail: "La secuencia puede cambiar en cada intento. Tienes una repetición visual y tres errores antes de la revancha.",
+      prompt: "Sigue seis señales de la campaña, guarda el orden y reconstruye la ruta. Son símbolos de la historia; tus fotos y videos se entregan al ganar.",
+      detail: "La secuencia cambia en cada revancha. Puedes volver a verla, pero solo tienes tres errores antes de reiniciar la ruta.",
       choices: [
-        { key: "photo", image: content.photos && content.photos[0] && content.photos[0].src, label: "Fotos", note: "el primer recuerdo" },
-        { key: "clips", icon: "▶", label: "Videos", note: "momentos en movimiento" },
-        { key: "art", image: content.artworks && content.artworks[0] && content.artworks[0].src, label: "Pinturas", note: "tu mundo en color" },
+        { key: "photo", icon: "♡", label: "La sonrisa", note: "un momento guardado" },
+        { key: "clips", icon: "▶", label: "La partida", note: "un rato en dúo" },
+        { key: "art", icon: "✎", label: "El lienzo", note: "tu mundo en color" },
         { key: "cat", icon: "♧", label: "Michito", note: "capitán del squad" },
         { key: "wishes", icon: "★", label: "Deseos", note: "para el año nuevo" },
         { key: "duo", icon: "◈", label: "Nuestra dupla", note: "Plata 3 × Oro 2" }
@@ -967,8 +1232,8 @@
       footer: "ORDENA LOS FRAGMENTOS · EL ÚLTIMO ABRE LA CARTA",
       completedText: "CONSTELACIÓN COMPLETA · LA CARTA YA ESTÁ LISTA",
       correctLineByChoice: {
-        photo: "Ahí está esa foto. Me sigue gustando tenerla en el mapa contigo jaja.",
-        clips: "Sí, esos videos también son parte de esta historia. Me gusta verlos a tu lado.",
+        photo: "La sonrisa queda marcada en el mapa. Cuando terminemos, te enseño el recuerdo que te guardé.",
+        clips: "La partida queda en la constelación; el video te lo enseño como recompensa al terminar.",
         art: "Tus pinturas tenían que estar en el centro, obvio. Son muy tú.",
         cat: "El jefe felino puso su sello; ahora sí se siente completo el squad.",
         wishes: "Esos deseos son para ti. Ojalá el año te traiga cada cosa bonita que elegiste.",
@@ -983,12 +1248,12 @@
       prompt: "La bóveda mezcló seis recuerdos distintos. Observa su orden, arma la ruta de nuevo y descubre qué dejó escondido el mapa.",
       detail: "El patrón cambia si hay revancha. Mira con atención: son seis fragmentos, tres errores como máximo y cero cronómetro.",
       choices: [
-        { key: "photos", image: content.photos && content.photos[1] && content.photos[1].src, label: "Esa mirada", note: "recuerdo personal" },
-        { key: "art", image: content.artworks && content.artworks[1] && content.artworks[1].src, label: "Tus pinturas", note: "cielos y gatitos" },
+        { key: "photos", icon: "♡", label: "Esa mirada", note: "un recuerdo personal" },
+        { key: "art", icon: "✎", label: "Tus pinturas", note: "cielos y gatitos" },
         { key: "clips", icon: "▶", label: "Los momentos", note: "seis archivos" },
         { key: "duo", icon: "◈", label: "La señal de dúo", note: "Misumi + Radianita" },
         { key: "wishes", icon: "★", label: "Lo que te deseo", note: "calma y cosas lindas" },
-        { key: "cat", image: content.photos && content.photos[3] && content.photos[3].src, label: "El jefe felino", note: "MVP del squad" }
+        { key: "cat", icon: "♧", label: "El jefe felino", note: "MVP del squad" }
       ],
       sequence: () => freshPattern("secret-memory-route", ["photos", "art", "clips", "duo", "wishes", "cat"]),
       footer: "RETO BONUS · SEIS SEÑALES · SIN LÍMITE DE TIEMPO",
@@ -1062,12 +1327,22 @@
   const soundCues = {
     launch: [523.25, 659.25, 783.99], warp: [392, 523.25, 784], flip: [783.99], match: [659.25, 987.77],
     miss: [392, 349.23], ping: [987.77, 1318.51], reveal: [523.25, 783.99, 1046.5],
-    play: [587.33], wish: [659.25, 880], victory: [523.25, 659.25, 783.99, 1046.5], letter: [523.25, 392, 659.25], toggle: [783.99]
+    play: [587.33], step: [261.63], scan: [392, 587.33, 783.99], riddle: [523.25, 659.25, 880],
+    impact: [220, 440, 659.25], wish: [659.25, 880], reward: [392, 523.25, 783.99, 1046.5],
+    victory: [523.25, 659.25, 783.99, 1046.5], letter: [523.25, 392, 659.25], toggle: [783.99]
   };
   async function armAudio() {
     const AudioContextType = window.AudioContext || window.webkitAudioContext;
     if (!AudioContextType) throw new Error("Audio no disponible");
     if (!audioContext) audioContext = new AudioContextType();
+    if (!audioDelay) {
+      audioDelay = audioContext.createDelay(.6);
+      audioDelay.delayTime.value = .24;
+      audioEchoGain = audioContext.createGain();
+      audioEchoGain.gain.value = .09;
+      audioDelay.connect(audioEchoGain);
+      audioEchoGain.connect(audioContext.destination);
+    }
     if (audioContext.state !== "running") await audioContext.resume();
     return audioContext;
   }
@@ -1081,13 +1356,14 @@
         const when = startAt + index * .075;
         const osc = audioContext.createOscillator();
         const gain = audioContext.createGain();
-        const duration = kind === "victory" || kind === "launch" ? .23 : .14;
-        osc.type = kind === "miss" ? "triangle" : "sine";
+        const duration = kind === "victory" || kind === "launch" || kind === "reward" ? .27 : kind === "step" ? .09 : .16;
+        osc.type = kind === "miss" || kind === "step" || kind === "impact" ? "triangle" : "sine";
         osc.frequency.setValueAtTime(frequency, when);
         gain.gain.setValueAtTime(.0001, when);
-        gain.gain.exponentialRampToValueAtTime(kind === "victory" ? .048 : .027, when + .018);
+        gain.gain.exponentialRampToValueAtTime(kind === "victory" || kind === "reward" ? .046 : kind === "step" ? .012 : .027, when + .018);
         gain.gain.exponentialRampToValueAtTime(.0001, when + duration);
         osc.connect(gain); gain.connect(audioContext.destination);
+        if (audioDelay) gain.connect(audioDelay);
         osc.start(when); osc.stop(when + duration + .02);
       });
     };
@@ -1104,22 +1380,27 @@
     if (effectsActive) armAudio().then(() => playSfx("toggle")).catch(() => toastMessage("Este navegador no permite activar los efectos."));
     else if (!musicActive && audioContext) audioContext.suspend();
   }
-  function playNote(frequency, time, duration) {
+  function playNote(frequency, time, duration, volume, waveform) {
     if (!audioContext) return;
     const osc = audioContext.createOscillator();
     const gain = audioContext.createGain();
-    osc.type = "sine";
+    osc.type = waveform || "sine";
     osc.frequency.setValueAtTime(frequency, time);
     gain.gain.setValueAtTime(.0001, time);
-    gain.gain.exponentialRampToValueAtTime(.035, time + .035);
+    gain.gain.exponentialRampToValueAtTime(volume || .035, time + .035);
     gain.gain.exponentialRampToValueAtTime(.0001, time + duration);
     osc.connect(gain); gain.connect(audioContext.destination);
+    if (audioDelay) gain.connect(audioDelay);
     osc.start(time); osc.stop(time + duration + .04);
   }
   function melodyLoop() {
     if (!musicActive || !audioContext) return;
     const now = audioContext.currentTime + .04;
-    notes.forEach((note, index) => playNote(notes[(noteCursor + index) % notes.length], now + index * .52, .5));
+    notes.forEach((note, index) => {
+      const frequency = notes[(noteCursor + index) % notes.length];
+      playNote(frequency, now + index * .52, .49, .025);
+      if (index === 0 || index === 4) playNote(frequency * .5, now + index * .52, 1.9, .006, "triangle");
+    });
     noteCursor = (noteCursor + notes.length) % notes.length;
     musicTimer = window.setTimeout(melodyLoop, notes.length * 520);
   }
