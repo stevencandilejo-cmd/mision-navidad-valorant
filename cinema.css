@@ -1315,6 +1315,43 @@ body.snow-off .world--snow { display: none; }
 .cat-mission-panel > p strong { color: var(--mint); font: 700 8px var(--display); }
 .cat-find { width: 32px; height: 32px; }
 
+/* Las pistas visuales son parte del reto: el brillo marca la secuencia y los medios permanecen dentro del mapa. */
+.puzzle-choice.is-preview { border-color: var(--mint); background: rgba(157,241,223,.19); color: #effff9; box-shadow: 0 0 25px rgba(157,241,223,.32),inset 0 0 18px rgba(157,241,223,.08); transform: translateY(-3px) scale(1.035); }
+.art-spark.is-preview,.cat-find.is-preview { border-color: #fff7d2; background: rgba(255,238,180,.65); color: #fff; box-shadow: 0 0 0 8px rgba(255,232,166,.13),0 0 34px rgba(255,236,181,.8); transform: translate(-50%,-50%) scale(1.38); animation: target-lock .58s ease-in-out infinite alternate; }
+.signal-beacon.is-current { border-color: #e7fff7; background: rgba(156,255,225,.45); color: #fff; box-shadow: 0 0 0 8px rgba(157,241,223,.13),0 0 36px rgba(157,241,223,.82); }
+.signal-map .signal-beacon i { font-size: 13px; }
+.signal-map .signal-beacon.is-found { clip-path: polygon(50% 0,100% 50%,50% 100%,0 50%); }
+.signal-hunt > .pattern-replay { width: max-content; max-width: 100%; margin: 8px auto; }
+.signal-order-brief { margin-bottom: 8px; }
+.signal-order-brief p { max-width: 58ch; }
+.signal-packet[hidden] { display: none; }
+.found-clip { overflow: hidden; }
+.found-clip video { max-height: min(38vh,330px); }
+.art-piece { background: radial-gradient(ellipse at 50% 48%,rgba(126,107,154,.18),#0c111a 78%); }
+.art-piece img { object-fit: contain; }
+.art-piece::after { z-index: 1; }
+.art-piece figcaption { z-index: 2; }
+.art-spark,.cat-find { touch-action: manipulation; }
+.art-clues span { line-height: 1.45; }
+.cat-mission-panel .pattern-replay { width: max-content; max-width: 100%; justify-self: start; }
+.cat-find.is-found { background: rgba(124,242,210,.34); }
+.cat-find.is-found:not(:disabled) { opacity: .82; }
+.cat-photo-wrap { background: radial-gradient(ellipse at 50% 45%,rgba(255,167,185,.16),#0c1119 78%); }
+.cat-photo-wrap > img { object-fit: contain; }
+.cat-find.is-preview { z-index: 4; }
+.signal-map .signal-beacon:disabled { cursor: default; }
+.signal-replay[hidden],#signalReplay[hidden] { display: none; }
+.sequence-echo { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 8px; }
+.sequence-echo > span { color: #96a5b2; font: 700 6px var(--display); letter-spacing: .11em; }
+.sequence-echo > strong { color: var(--gold); font: 800 8px var(--display); }
+.sequence-echo .pattern-replay { justify-self: end; }
+.art-piece:has(.art-spark.is-preview) { box-shadow: 0 0 30px rgba(255,236,181,.2),0 12px 28px rgba(0,0,0,.3); }
+.tactical-game .pattern-replay { min-height: 38px; }
+.sequence-key { touch-action: manipulation; }
+.signal-beacon,.puzzle-choice,.sequence-key { -webkit-tap-highlight-color: transparent; }
+
+@keyframes target-lock { from { filter: brightness(1); } to { filter: brightness(1.5); } }
+
 @keyframes signal-pulse { 0%,100% { box-shadow: 0 0 10px rgba(255,224,151,.12); opacity: .8; } 50% { box-shadow: 0 0 24px rgba(255,224,151,.38); opacity: 1; } }
 @keyframes evidence-in { from { opacity: 0; transform: translateY(8px) scale(.98); clip-path: inset(0 0 100%); } to { opacity: 1; transform: none; clip-path: inset(0); } }
 @keyframes found-pop { 0% { transform: translate(-50%,-50%) scale(.5); } 65% { transform: translate(-50%,-50%) scale(1.28); } 100% { transform: translate(-50%,-50%) scale(1); } }
@@ -1341,6 +1378,13 @@ body.snow-off .world--snow { display: none; }
   .art-hunt-gallery { grid-template-columns: 1fr 1fr; gap: 6px; }
   .art-piece { height: clamp(132px,23vh,205px); }
   .art-spark { width: 28px; height: 28px; }
+  .art-piece img { object-fit: contain; }
+  .signal-map .signal-beacon { width: 36px; height: 36px; }
+  .signal-hunt > .pattern-replay { min-height: 36px; }
+  .signal-order-brief p { font-size: 8px; }
+  .sequence-echo { grid-template-columns: 1fr auto; }
+  .sequence-echo .pattern-replay { grid-column: 1 / -1; justify-self: stretch; }
+  .found-clip video { max-height: 30vh; }
   .art-hunt-log { margin-top: 6px; padding: 5px 7px; }
   .art-hunt-log > p { font-size: 7px; }
   .art-clues span { font-size: 4.5px; }
@@ -1352,6 +1396,9 @@ body.snow-off .world--snow { display: none; }
   .cat-find-list b { font-size: 5px; }
   .cat-find { width: 27px; height: 27px; }
   .mission-loadout b { max-width: 68px; overflow: hidden; text-overflow: ellipsis; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .art-spark.is-preview,.cat-find.is-preview,.puzzle-choice.is-preview { animation: none; transition: none; }
 }
 @media (max-height: 740px) and (min-width: 701px) {
   .signal-map { height: 180px; }

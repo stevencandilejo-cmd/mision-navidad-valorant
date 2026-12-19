@@ -5,17 +5,19 @@
   const chapterIds = ["universe", "moments", "art", "duo", "wishes", "tactical", "constellation", "secret"];
   const MAIN_CHAPTER_COUNT = 7;
   const storageKey = "estrella-polar-progress-v3";
+  const patternStorageKey = "estrella-polar-pattern-history-v1";
+  const outcomeStorageKey = "estrella-polar-outcome-history-v1";
   const settings = { snow: "estrella-polar-snow-v1", effects: "estrella-polar-effects-v1" };
   const agentNames = Object.assign({ chamber: "Misumi · Chamber", fade: "Radianita · Fade" }, content.playerNames || {});
   const chapters = [
-    { id: "universe", number: "01", title: "Hay recuerdos", highlight: "escondidos por aquí.", desc: "Primero toca recuperar cuatro fotos. Cuando las encuentres, ponlas en el orden en que te fueron apareciendo; esta parte sí necesita memoria, Radianita.", goal: "RECUPERA Y ORDENA 4 RECUERDOS", type: "memory", color: "rgba(147,220,207,.18)", label: "RASTRO DE RECUERDOS", reward: { icon: "♡", title: "La primera constelación", text: "Tus fotos ya tienen un lugarcito seguro en nuestro mapa." }, memory: [0, 1, 2, 3, 0, 1, 2, 3], lines: [["fade", "Una memoria está partida en dos etapas. Primero arma las parejas y luego sigue el orden que te voy a enseñar."], ["chamber", "Yo mezclé las cartas, así que si te haces bolas me toca asumir la culpa jaja. Dale, tú puedes."], ["fade", "Cuando termine la primera ronda, mira bien las fotos. La segunda prueba es de memoria, pero sin cronómetro."]] },
-    { id: "moments", number: "02", title: "La señal viene", highlight: "en movimiento.", desc: "Seis videos quedaron dentro de tres paquetes. Antes de abrirlos, repite la ruta de señales que dejó el mapa; cada acierto nos acerca a otro pedacito de esta historia.", goal: "RECUERDA LA RUTA Y RECUPERA 3 PAQUETES", type: "hunt", color: "rgba(242,205,135,.16)", label: "RASTREO DE SEÑALES", reward: { icon: "▶", title: "Seis recuerdos en movimiento", text: "Los clips se quedan aquí dentro de la misión, listos para verlos juntas." }, lines: [["chamber", "Mira bien cómo parpadea el mapa, Radianita. Luego sí quiero verte presumir esa memoria jaja."], ["fade", "Las señales guardan dos videos cada una. Repite la ruta y los abrimos aquí mismo."], ["chamber", "Y no hay que correr. Prefiero verlos contigo que terminar rápido, la verdad."]] },
-    { id: "art", number: "03", title: "Tu arte dejó", highlight: "estrellas por el mapa.", desc: "Tus dos pinturas esconden detalles, pero cada lienzo tiene su orden. Sigue las pistas con calma; yo ya me distraje mirando esos cielos otra vez.", goal: "DESCIFRA LA SECUENCIA DE TUS LIENZOS", type: "art", color: "rgba(195,157,248,.19)", label: "EL MAPA DE TUS PINTURAS", reward: { icon: "✎", title: "Un museo solo tuyo", text: "Tus cielos y gatitos se quedan como la obra central de la misión." }, lines: [["fade", "Voy a darte una pista por cada destello. Hay que encontrar los tres en el orden correcto."], ["chamber", "No es por distraerme, pero tus pinturas tienen algo que hace que uno se quede viéndolas. Ya me pasó otra vez jaja."], ["fade", "Toca el detalle indicado. Si fallas, respiramos y seguimos; aquí no hay reloj."]] },
-    { id: "duo", number: "04", title: "Operación", highlight: "Michito MVP.", desc: "El capitán felino dejó tres señales en su foto. Sigue el orden de sus pistas para que nos deje entrar al squad; yo llevo la ofrenda, por si acaso.", goal: "RECLUTA AL JEFE DEL SQUAD", type: "duo", color: "rgba(115,215,213,.17)", label: "RECLUTAMIENTO FELINO", reward: { icon: "♧", title: "Michito, agente honorario", text: "El gato queda oficialmente en el equipo. La última palabra igual la tiene él." }, lines: [["fade", "No hay manera de apurar a un gato. Mejor vamos pista por pista."], ["chamber", "Ese michi tiene mirada de quien ya decidió que esta casa es suya. Respeto al líder."], ["fade", "Corazones, mirada y sello: sigue la secuencia y queda reclutado."]] },
+    { id: "universe", number: "01", title: "Hay recuerdos", highlight: "escondidos por aquí.", desc: "Primero recupera cuatro fotos entre ocho cartas; después memoriza una ruta de seis señales hecha con esos mismos recuerdos. Sin cronómetro, pero la memoria sí juega.", goal: "RECUPERA 4 FOTOS Y SUPERA LA RUTA", type: "memory", color: "rgba(147,220,207,.18)", label: "RASTRO DE RECUERDOS", reward: { icon: "♡", title: "La primera constelación", text: "Tus fotos ya tienen un lugarcito seguro en nuestro mapa." }, memory: [0, 1, 2, 3, 0, 1, 2, 3], lines: [["fade", "Una memoria está partida en dos etapas. Primero arma las parejas y luego sigue el orden que te voy a enseñar."], ["chamber", "Yo mezclé las cartas, así que si te haces bolas me toca asumir la culpa jaja. Dale, tú puedes."], ["fade", "Cuando termine la primera ronda, mira bien las fotos. La segunda prueba es de memoria, pero sin cronómetro."]] },
+    { id: "moments", number: "02", title: "La señal viene", highlight: "en movimiento.", desc: "Seis videos forman una secuencia escondida en el mapa. Recupéralos en orden y cada acierto abrirá el archivo ahí mismo, como parte de la misión.", goal: "MEMORIZA Y RECUPERA LOS 6 VIDEOS", type: "hunt", color: "rgba(242,205,135,.16)", label: "RASTREO DE SEÑALES", reward: { icon: "▶", title: "Seis recuerdos en movimiento", text: "Cada clip se descubre al resolver la ruta; todos viven dentro de esta misión." }, lines: [["chamber", "Mira bien cómo parpadea el mapa, Radianita. Luego sí quiero verte presumir esa memoria jaja."], ["fade", "Cada señal abre un video aquí mismo. Repite el pulso y recuperamos los seis archivos."], ["chamber", "No hay que correr. Prefiero volver a verlos contigo que terminar rápido, la verdad."]] },
+    { id: "art", number: "03", title: "Tu arte dejó", highlight: "estrellas por el mapa.", desc: "Tus dos pinturas esconden seis destellos. Memoriza dónde aparecen y recupéralos sobre los lienzos; yo ya me distraje mirando esos cielos otra vez.", goal: "ENCUENTRA 6 DETALLES EN TUS LIENZOS", type: "art", color: "rgba(195,157,248,.19)", label: "EL MAPA DE TUS PINTURAS", reward: { icon: "✎", title: "Un museo solo tuyo", text: "Tus cielos y gatitos son el escenario y las pistas de la misión." }, lines: [["fade", "Hay seis destellos repartidos en tus dos obras. Mira cómo aparecen y repite la ruta."], ["chamber", "No es por distraerme, pero tus pinturas tienen algo que hace que uno se quede viéndolas. Ya me pasó otra vez jaja."], ["fade", "Cada destello está sobre tu arte. Toca el detalle indicado y lo celebramos en equipo."]] },
+    { id: "duo", number: "04", title: "Operación", highlight: "Michito MVP.", desc: "El capitán felino dejó cinco señales en su foto. Mira la ruta, recuérdala y síguela para que nos deje entrar al squad; yo llevo la ofrenda, por si acaso.", goal: "RECLUTA AL JEFE DEL SQUAD", type: "duo", color: "rgba(115,215,213,.17)", label: "RECLUTAMIENTO FELINO", reward: { icon: "♧", title: "Michito, agente honorario", text: "El gato queda oficialmente en el equipo. La última palabra igual la tiene él." }, lines: [["fade", "No hay manera de apurar a un gato. Mira la ruta y luego seguimos las señales."], ["chamber", "Ese michi tiene mirada de quien ya decidió que esta casa es suya. Respeto al líder."], ["fade", "Cinco señales sobre la foto del capitán. Si te equivocas, la revancha trae otra ruta."]] },
     { id: "wishes", number: "05", title: "Antes de irnos…", highlight: "tres cosas bonitas.", desc: "Este árbol guarda deseos para ti. Escoge los que más te gusten y déjalos brillando; aquí no existe una respuesta incorrecta.", goal: "ELIGE 3 DESEOS PARA TU AÑO", type: "wishes", color: "rgba(255,194,174,.17)", label: "ÁRBOL DE NAVIDAD · SOLO PARA TI", reward: { icon: "★", title: "Tres buenos deseos", text: "Calma, inspiración y un año con muchas razones para sonreír." }, lines: [["fade", "Esta misión es distinta: elige lo que tú quieras, no hay nada que adivinar ni perder."], ["chamber", "Yo voy a pedirte días tranquilos, ideas bonitas y gente que te cuide bien. Sí, ya aparté mi estrella jaja."], ["fade", "Toca las luces que te hagan ilusión. La misión puede esperar un ratito."]] },
-    { id: "tactical", number: "06", title: "Una jugada", highlight: "de pura confianza.", desc: "Ahora toca coordinar como dúo. Mira tres patrones cada vez y repítelos; cada ronda suma una señal nueva. Plata 3 y Oro 2, vamos a ver ese teamplay.", goal: "SUPERA 3 RONDAS DE COMUNICACIÓN", type: "tactical", color: "rgba(115,215,213,.17)", label: "PROTOCOLO DE DÚO", reward: { icon: "◈", title: "La mejor dupla del lobby", text: "Plata 3 con una ruta hacia Oro; yo hago barra desde Oro 2." }, lines: [["chamber", "Esta prueba es de coordinación, no de quién tiene más kills. Aunque si haces clutch, yo lo voy a presumir toda la semana jaja."], ["fade", "Observa los destellos y repite cada patrón. En la última ronda ya serán cinco señales."], ["chamber", "Respira, mírame un segundo y listo. Yo sigo tu ritmo."]] },
-    { id: "constellation", number: "07", title: "Todo lo que juntamos", highlight: "apunta a una carta.", desc: "Ya tienes seis recuerdos. Ordénalos como fueron apareciendo en nuestra aventura y se abrirá la última señal de la campaña.", goal: "REARMA LA CONSTELACIÓN DE RECUERDOS", type: "constellation", color: "rgba(242,205,135,.18)", reward: { icon: "✉", title: "La carta que faltaba", text: "La portada ya está lista. El mensaje del reverso espera a que la abras." }, lines: [["fade", "Cada recuerdo encontró su sitio. Ahora hay que reconstruir la ruta que recorrimos."], ["chamber", "Foto, video, arte, michi, deseos y nuestra jugada de dúo. Esta sí la armamos juntos."], ["fade", "Ordena las seis piezas. Al final, todo el mapa va a señalar la carta."]] },
-    { id: "secret", number: "08", title: "Una última señal", highlight: "para quien llegó hasta aquí.", desc: "Hay una bóveda extra escondida detrás de la carta. Sus pistas son más discretas: piensa en lo que te calma, en lo que creas y en las cosas que guardamos juntas.", goal: "ABRE LA BÓVEDA SECRETA", type: "secret", optional: true, color: "rgba(195,157,248,.2)", reward: { icon: "☾", title: "Final secreto · Luz de invierno", text: "Una escena bonus para celebrar todo lo que compartimos en esta misión." }, lines: [["fade", "Este reto es opcional y un poquito más difícil. No hay prisa; puedes volver a intentarlo cuando quieras."], ["chamber", "Llegaste hasta acá. Ya con eso me tienes sonriendo, pero a ver si desciframos la bóveda juntos jaja."], ["fade", "Lee las pistas y elige el recuerdo que encaja. Las estrellas anteriores no se mueven."]] }
+    { id: "tactical", number: "06", title: "Una jugada", highlight: "de pura confianza.", desc: "Ahora toca coordinar como dúo. Tres patrones distintos de cuatro, cinco y seis señales; cada ronda aprieta un poquito más. Plata 3 y Oro 2, a ver ese teamplay.", goal: "SUPERA 3 RONDAS · 15 SEÑALES EN TOTAL", type: "tactical", color: "rgba(115,215,213,.17)", label: "PROTOCOLO DE DÚO", reward: { icon: "◈", title: "La mejor dupla del lobby", text: "Plata 3 con una ruta hacia Oro; yo hago barra desde Oro 2." }, lines: [["chamber", "Esta prueba es de coordinación, no de quién tiene más kills. Aunque si haces clutch, yo lo voy a presumir toda la semana jaja."], ["fade", "Observa las tres rutas: empiezan con cuatro señales y terminan con seis. Sin reloj, pero bien atenta."], ["chamber", "Respira, mírame un segundo y listo. Yo sigo tu ritmo."]] },
+    { id: "constellation", number: "07", title: "Todo lo que juntamos", highlight: "apunta a una carta.", desc: "Ya tienes seis recuerdos. Observa el orden nuevo de la constelación y reármala para abrir la última señal de la campaña.", goal: "REARMA LA CONSTELACIÓN DE RECUERDOS", type: "constellation", color: "rgba(242,205,135,.18)", reward: { icon: "✉", title: "La carta que faltaba", text: "La portada ya está lista. El mensaje del reverso espera a que la abras." }, lines: [["fade", "Cada recuerdo encontró su sitio. Ahora hay que mirar la secuencia y reconstruirla."], ["chamber", "Foto, video, arte, michi, deseos y nuestra jugada de dúo. Esta sí la armamos juntos."], ["fade", "Observa los destellos; al final, todo el mapa va a señalar la carta."]] },
+    { id: "secret", number: "08", title: "Una última señal", highlight: "para quien llegó hasta aquí.", desc: "Hay una bóveda extra escondida detrás de la carta. Mezcla los recuerdos de la aventura y cambia su código si hace falta revancha.", goal: "ABRE LA BÓVEDA SECRETA", type: "secret", optional: true, color: "rgba(195,157,248,.2)", reward: { icon: "☾", title: "Final secreto · Luz de invierno", text: "Una escena bonus para celebrar todo lo que compartimos en esta misión." }, lines: [["fade", "Este reto es opcional y un poquito más difícil. No hay prisa; puedes volver a intentarlo cuando quieras."], ["chamber", "Llegaste hasta acá. Ya con eso me tienes sonriendo, pero a ver si desciframos la bóveda juntos jaja."], ["fade", "Mira el código de recuerdos; las estrellas anteriores no se mueven."]] }
   ];
   const sceneRoot = document.getElementById("sceneRoot");
   const dialogueDock = document.getElementById("dialogueDock");
@@ -42,8 +44,10 @@
   let noteCursor = 0;
   let currentSceneMode = "intro";
   let memoryDeal = null;
+  let artResizeHandler = null;
   let effectsActive = true;
-  const lossCounts = new Map();
+  const patternHistory = loadStoredObject(patternStorageKey);
+  const outcomeHistory = loadStoredObject(outcomeStorageKey);
 
   function escapeHtml(value) {
     return String(value == null ? "" : value).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
@@ -53,6 +57,58 @@
       const value = JSON.parse(localStorage.getItem(storageKey) || "[]");
       return new Set(Array.isArray(value) ? value.filter((id) => chapterIds.includes(id)) : []);
     } catch (error) { return new Set(); }
+  }
+  function loadStoredObject(key) {
+    try {
+      const value = JSON.parse(localStorage.getItem(key) || "{}");
+      return value && typeof value === "object" && !Array.isArray(value) ? value : {};
+    } catch (error) { return {}; }
+  }
+  function saveStoredObject(key, value) {
+    try { localStorage.setItem(key, JSON.stringify(value)); } catch (error) { /* El reto sigue funcionando durante esta visita. */ }
+  }
+  function shuffleItems(items) {
+    const shuffled = items.slice();
+    for (let index = shuffled.length - 1; index > 0; index -= 1) {
+      const swap = Math.floor(Math.random() * (index + 1));
+      [shuffled[index], shuffled[swap]] = [shuffled[swap], shuffled[index]];
+    }
+    return shuffled;
+  }
+  function freshPattern(key, values, length, allowRepeats) {
+    const size = length == null ? values.length : length;
+    let result = allowRepeats
+      ? Array.from({ length: size }, (_, index) => values[Math.floor(Math.random() * values.length)])
+      : shuffleItems(values).slice(0, size);
+    const previous = Array.isArray(patternHistory[key]) ? patternHistory[key] : null;
+    if (previous && JSON.stringify(previous) === JSON.stringify(result) && result.length > 1) {
+      if (allowRepeats) {
+        const first = result[0];
+        result = result.slice(1).concat(first);
+        if (JSON.stringify(previous) === JSON.stringify(result)) result[result.length - 1] = values[(values.indexOf(result[result.length - 1]) + 1) % values.length];
+      } else result = result.slice(1).concat(result[0]);
+    }
+    patternHistory[key] = result.slice();
+    saveStoredObject(patternStorageKey, patternHistory);
+    return result;
+  }
+  function nextOutcomeLine(chapterId, result) {
+    const lines = content.outcomes && content.outcomes[chapterId] && content.outcomes[chapterId][result]
+      || (result === "victory" ? content.wins : content.losses)
+      || [];
+    if (!lines.length) return result === "victory" ? "¡Eso, Radianita! Yo sabía que lo sacábamos juntos jaja." : "Uy, nos ganó esta. No pasa nada, yo sigo aquí para la revancha.";
+    const key = chapterId + ":" + result;
+    const history = outcomeHistory[key] && typeof outcomeHistory[key] === "object" ? outcomeHistory[key] : { used: [], last: -1 };
+    if (!Array.isArray(history.used)) history.used = [];
+    let available = lines.map((_, index) => index).filter((index) => !history.used.includes(index));
+    if (!available.length) available = lines.map((_, index) => index).filter((index) => index !== history.last);
+    if (!available.length) available = lines.map((_, index) => index);
+    const chosen = available[Math.floor(Math.random() * available.length)];
+    history.used = history.used.includes(chosen) ? [chosen] : history.used.concat(chosen);
+    history.last = chosen;
+    outcomeHistory[key] = history;
+    saveStoredObject(outcomeStorageKey, outcomeHistory);
+    return lines[chosen];
   }
   function saveProgress() {
     try { localStorage.setItem(storageKey, JSON.stringify(Array.from(completed))); } catch (error) { toastMessage("El avance se conserva durante esta visita."); }
@@ -265,6 +321,7 @@
     return `<div class="board-orbit" aria-hidden="true"></div><div class="board-aura" aria-hidden="true"></div><section class="game-board" aria-label="Mini juego: ${escapeHtml(chapter.label)}"><div class="board-topline"><span class="board-channel"><i></i>${escapeHtml(chapter.label)}</span><b class="round-status" id="boardStep">RONDA ACTIVA</b></div><div class="board-body">${body}</div><div class="board-footer"><span>${footer}</span><span class="board-footer-seal">RADIANITA <i>×</i> MISUMI</span></div></section>`;
   }
   function renderChapter(index) {
+    if (artResizeHandler) { window.removeEventListener("resize", artResizeHandler); artResizeHandler = null; }
     currentChapter = index;
     chapterReady = completed.has(chapters[index].id);
     currentSceneMode = "chapter";
@@ -332,10 +389,7 @@
     flash.className = "cinematic-flash is-active " + (victory ? "is-victory" : "is-defeat");
     window.setTimeout(() => flash.classList.remove("is-active", "is-victory", "is-defeat"), 620);
     const chapter = chapters[currentChapter] || {};
-    const quotes = victory ? (content.wins || []) : (content.losses || []);
-    const attempt = (lossCounts.get(chapter.id) || 0) + 1;
-    if (!victory) lossCounts.set(chapter.id, attempt);
-    const quote = quotes.length ? quotes[victory ? currentChapter % quotes.length : (currentChapter + attempt - 1) % quotes.length] : (victory ? "Estrella reunida. Qué gran equipo." : "No pasa nada. Respiramos y probamos otra vez.");
+    const quote = nextOutcomeLine(chapter.id, result);
     const reward = chapter.reward || {};
     const rewardMarkup = victory && reward.title ? `<div class="outcome-reward"><span>${escapeHtml(reward.icon || "✦")}</span><div><small>RECUERDO DESBLOQUEADO</small><strong>${escapeHtml(reward.title)}</strong><p>${escapeHtml(reward.text || "Una nueva pieza se queda contigo en la misión.")}</p></div></div>` : "";
     const subline = victory ? (reward.text || "La misión sigue brillando en nuestra constelación.") : "Las estrellas que ya juntaste siguen ahí. Respira; reiniciamos este reto y lo sacamos juntos.";
@@ -366,7 +420,8 @@
         if (currentChapter >= MAIN_CHAPTER_COUNT - 1) showFinal();
         else goToNextChapter();
       } else {
-        runTransition("VA DE NUEVO, SIN PRISA", () => renderChapter(currentChapter), 1050);
+        memoryDeal = null;
+        runTransition("NUEVA RUTA · REORGANIZANDO RECUERDOS", () => renderChapter(currentChapter), 1050);
       }
     });
   }
@@ -387,21 +442,50 @@
 
   function renderOrderedPuzzle(chapter, config) {
     const choices = config.choices || [];
-    const sequence = config.sequence || [];
+    const sequence = typeof config.sequence === "function" ? config.sequence() : (config.sequence || []);
     const choicesMarkup = choices.map((choice) => `<button class="puzzle-choice" type="button" data-choice="${escapeHtml(choice.key)}"><span class="puzzle-choice-icon">${choice.image ? `<img src="${escapeHtml(choice.image)}" alt="">` : escapeHtml(choice.icon || "✦")}</span><strong>${escapeHtml(choice.label || "Recuerdo")}</strong>${choice.note ? `<small>${escapeHtml(choice.note)}</small>` : ""}</button>`).join("");
-    mountBoard(chapter, `<div class="ordered-puzzle"><div class="puzzle-brief"><span>${escapeHtml(config.kicker || "PISTA DEL DÚO")}</span><h3>${escapeHtml(config.prompt || "Sigue las pistas en orden.")}</h3><p>${escapeHtml(config.detail || "No hay cronómetro. Mira bien las señales.")}</p></div><div class="puzzle-slots" id="puzzleSlots" aria-label="Progreso del orden">${sequence.map((_, index) => `<i data-slot="${index}"><span>${String(index + 1).padStart(2, "0")}</span><b>◇</b></i>`).join("")}</div><div class="puzzle-choices">${choicesMarkup}</div><div class="puzzle-readout"><span id="puzzleHint">RUTA · SIGUE LAS PISTAS</span><strong id="puzzleCount">00 / ${String(sequence.length).padStart(2, "0")}</strong></div></div><div class="board-status" id="boardStatus"><span>Señales correctas</span><strong>00 / ${String(sequence.length).padStart(2, "0")}</strong></div>`, config.footer || "RESUELVE EL ORDEN · SIN PRISA");
+    mountBoard(chapter, `<div class="ordered-puzzle"><div class="puzzle-brief"><span>${escapeHtml(config.kicker || "PISTA DEL DÚO")}</span><h3>${escapeHtml(config.prompt || "Mira la secuencia y repítela en orden.")}</h3><p>${escapeHtml(config.detail || "No hay cronómetro. Puedes volver a ver la ruta cuando quieras.")}</p></div><div class="sequence-echo" aria-live="polite"><span id="sequenceEchoLabel">PREPARANDO SECUENCIA</span><strong id="sequenceEcho">✦</strong><button class="pattern-replay" id="sequenceReplay" type="button">↻ &nbsp; VER DE NUEVO</button></div><div class="puzzle-slots" id="puzzleSlots" aria-label="Progreso del orden">${sequence.map((_, index) => `<i data-slot="${index}"><span>${String(index + 1).padStart(2, "0")}</span><b>◇</b></i>`).join("")}</div><div class="puzzle-choices">${choicesMarkup}</div><div class="puzzle-readout"><span id="puzzleHint">RUTA · SIGUE LAS PISTAS</span><strong id="puzzleCount">00 / ${String(sequence.length).padStart(2, "0")}</strong></div></div><div class="board-status" id="boardStatus"><span>Señales correctas</span><strong>00 / ${String(sequence.length).padStart(2, "0")}</strong></div>`, config.footer || "RESUELVE EL ORDEN · SIN PRISA");
     let cursor = 0;
     let mistakes = 0;
-    let locked = false;
+    let locked = true;
+    let previewTimer = 0;
     const slots = Array.from(document.querySelectorAll("#puzzleSlots [data-slot]"));
-    document.querySelectorAll(".puzzle-choice").forEach((button) => button.addEventListener("click", () => {
+    const choiceButtons = Array.from(document.querySelectorAll(".puzzle-choice"));
+    function previewSequence() {
+      if (previewTimer) return;
+      locked = true;
+      document.querySelectorAll(".puzzle-choice").forEach((button) => button.classList.remove("is-preview"));
+      const echo = document.getElementById("sequenceEcho");
+      const echoLabel = document.getElementById("sequenceEchoLabel");
+      let step = 0;
+      function pulse() {
+        choiceButtons.forEach((button) => button.classList.remove("is-preview"));
+        if (step >= sequence.length) {
+          echo.textContent = "¿LISTA?";
+          echoLabel.textContent = "TU TURNO · REPÍTELA";
+          previewTimer = window.setTimeout(() => { previewTimer = 0; locked = false; }, 480);
+          return;
+        }
+        const choice = choices.find((item) => String(item.key) === String(sequence[step]));
+        const button = choiceButtons.find((item) => item.dataset.choice === String(sequence[step]));
+        if (button) button.classList.add("is-preview");
+        echo.textContent = choice ? (choice.label || choice.icon || "✦") : String(sequence[step]);
+        echoLabel.textContent = "SEÑAL " + String(step + 1).padStart(2, "0") + " / " + String(sequence.length).padStart(2, "0");
+        playSfx("ping");
+        step += 1;
+        previewTimer = window.setTimeout(() => { previewTimer = 0; pulse(); }, 680);
+      }
+      pulse();
+    }
+    document.getElementById("sequenceReplay").addEventListener("click", previewSequence);
+    choiceButtons.forEach((button) => button.addEventListener("click", () => {
       if (locked || button.disabled) return;
       const key = button.dataset.choice;
       if (key !== String(sequence[cursor])) {
         mistakes += 1;
         playSfx("miss");
         const remaining = 3 - mistakes;
-        document.getElementById("puzzleHint").textContent = mistakes === 1 ? "ESA PISTA NO ERA; MIRA LA RUTA CON CALMA" : `PISTA EQUIVOCADA · ${remaining} ${remaining === 1 ? "INTENTO" : "INTENTOS"} ANTES DE LA REVANCHA`;
+        document.getElementById("puzzleHint").textContent = mistakes === 1 ? "ESA SEÑAL NO ERA; PUEDES REPETIR EL PATRÓN" : `SEÑAL EQUIVOCADA · ${remaining} ${remaining === 1 ? "INTENTO" : "INTENTOS"} ANTES DE LA REVANCHA`;
         updateBoardStatus("La ruta nos hizo un amague", `${mistakes} / 3`);
         const lines = config.mistakeLines || ["Uy, esa no era jaja. No te preocupes, vamos otra vez.", "Casi, mira bien la pista. Yo sigo aquí contigo.", "Esta ruta se puso terca. Si nos da derrota, la repetimos juntos."];
         setMessage("chamber", lines[Math.min(mistakes - 1, lines.length - 1)]);
@@ -409,24 +493,26 @@
         return;
       }
       cursor += 1;
-      button.disabled = true;
+      if (!config.allowRepeatedItems) button.disabled = true;
       button.classList.add("is-correct");
       slots[cursor - 1].classList.add("is-filled");
       slots[cursor - 1].querySelector("b").textContent = button.querySelector(".puzzle-choice-icon").textContent.trim() || "✦";
       document.getElementById("puzzleCount").textContent = String(cursor).padStart(2, "0") + " / " + String(sequence.length).padStart(2, "0");
       updateBoardStatus(config.progressLabel || "Señales correctas", String(cursor).padStart(2, "0") + " / " + String(sequence.length).padStart(2, "0"));
       playSfx("match");
-      if (config.correctLines && config.correctLines[cursor - 1]) setMessage(config.speakers && config.speakers[cursor - 1] || "chamber", config.correctLines[cursor - 1]);
+      const correctLine = config.correctLineByChoice && config.correctLineByChoice[key] || (config.correctLines && config.correctLines[cursor - 1]);
+      if (correctLine) setMessage(config.speakers && config.speakers[cursor - 1] || "chamber", correctLine);
       if (cursor === sequence.length) {
         locked = true;
         document.getElementById("puzzleHint").textContent = config.completedText || "RUTA COMPLETA · RECUERDO RECUPERADO";
         window.setTimeout(() => config.onComplete ? config.onComplete() : finishChapter(false), 520);
       }
     }));
+    previewSequence();
   }
 
   function renderMemoryGame(chapter) {
-    const symbols = memoryDeal ? memoryDeal.slice() : chapter.memory.slice().sort(() => Math.random() - .5);
+    const symbols = memoryDeal ? memoryDeal.slice() : freshPattern("universe-memory-deal", chapter.memory);
     memoryDeal = symbols.slice();
     const photos = Array.isArray(content.photos) ? content.photos : [];
     mountBoard(chapter, '<div class="memory-grid" id="memoryGrid">' + symbols.map((photoIndex, index) => {
@@ -460,13 +546,19 @@
           setMessage("chamber", "Va, encontraste todas. Ahora viene mi parte favorita: ponlas en el orden en que aparecieron, a ver qué tanto te acuerdas jaja.");
           renderOrderedPuzzle(chapter, {
             kicker: "ARCHIVO DE RECUERDOS · FASE 2",
-            prompt: "El selfie espontáneo abre la ruta; luego vienen esos ojos que paran cualquier plan, la luz violeta y, al final, el jefe de la casa.",
-            detail: "Toca cada recuerdo una sola vez en el orden de la pista.",
+            prompt: "Mira los destellos sobre las fotos y guarda el orden en la cabeza. Luego reconstruye la ruta; algunos recuerdos pueden volver a aparecer.",
+            detail: "Son seis señales mezcladas. Puedes volver a ver la secuencia, pero cada intento fallido reinicia solo este reto con otra ruta.",
             choices: photos.slice(0, 4).map((item, index) => ({ key: index, label: ["Selfie sorpresa", "Esos ojitos", "Luz violeta", "Jefe felino"][index], image: item.src })),
-            sequence: [0, 1, 2, 3],
-            footer: "REARMA EL ORDEN DE LA HISTORIA · SIN CRONÓMETRO",
+            sequence: () => freshPattern("universe-photo-route", [0, 1, 2, 3], 6, true),
+            allowRepeatedItems: true,
+            footer: "REARMA SEIS SEÑALES DE NUESTRAS FOTOS · SIN CRONÓMETRO",
             completedText: "MEMORIA COMPLETA · PRIMERA ESTRELLA RECUPERADA",
-            correctLines: ["Sí, ese selfie abrió la misión. Yo lo habría puesto primero también jaja.", "Luego esos ojos… ahí ya se me había olvidado qué estaba diciendo.", "La luz violeta quedó bien bonita, y ustedes dos también.", "Y el jefe felino cierra la ruta. Era obvio que él tenía la última palabra."]
+            correctLineByChoice: {
+              0: "Ese selfie volvió a aparecer. No me quejo; me gusta este recuerdo contigo jaja.",
+              1: "Otra vez esos ojitos… sí, ya sé que me distraen. Déjame fingir que apuntaba bien.",
+              2: "La luz violeta le queda perfecta a este recuerdo. Qué bonito se ve aquí.",
+              3: "El jefe felino salió otra vez. Ya está pidiendo regalías por tanto protagonismo jaja."
+            }
           });
         }
       } else {
@@ -474,7 +566,7 @@
         first = null;
         misses += 1;
         playSfx("miss");
-        const lines = ["Uy, esas no eran. Yo las mezclé, así que cero culpa tuya jaja.", "Casi, Radianita. Si yo estuviera al lado te pasaba una pista… bueno, sí te la paso: mira las fotos con calma.", "Jajaja, ahora sí me hice bolas yo. Respira y en la revancha buscamos juntas las que faltan."];
+        const lines = ["Uy, esas no eran. Yo las mezclé, así que cero culpa tuya jaja.", "Casi, Radianita. Si yo estuviera al lado te pasaba una pista… bueno, sí te la paso: mira las fotos con calma.", "Jajaja, ahora sí me hice bolas yo. Respira y en la revancha buscamos en equipo las que faltan."];
         setMessage("chamber", lines[Math.min(misses - 1, lines.length - 1)]);
         if (misses >= 3) {
           window.setTimeout(() => showOutcome("defeat"), 620);
@@ -497,112 +589,163 @@
   }
   function renderSignalHunt(chapter) {
     const clips = Array.isArray(content.clips) ? content.clips : [];
-    const points = [[18,31],[70,20],[45,70]];
-    const route = [1, 2, 0];
-    const pointNames = ["entrada norte", "mirador alto", "ladera nevada"];
-    mountBoard(chapter, '<div class="signal-hunt"><div class="signal-order-brief"><span>RUTA DETECTADA · MEMORIZA</span><p>El pulso baja desde el <b>mirador alto</b>, sigue por la <b>ladera nevada</b> y termina en la <b>entrada norte</b>.</p><small>3 errores = revancha de esta misión · sin cronómetro</small></div><div class="signal-map" id="signalMap"><div class="signal-map-readout"><span>MAPA DE SEÑAL</span><b id="signalReadout">RUTA · 03 / 01</b></div><i class="signal-map-route"></i>' + points.map((point, index) => '<button class="signal-beacon" type="button" data-signal="' + index + '" style="--signal-x:' + point[0] + '%;--signal-y:' + point[1] + '%" aria-label="Revisar señal ' + (index + 1) + ' · ' + pointNames[index] + '"><span>' + String(index + 1).padStart(2, "0") + '</span><i>✦</i></button>').join("") + '<div class="signal-map-coords">POLAR SITE · SECTOR 07</div></div><div class="signal-packet" id="signalPacket" hidden></div></div><div class="board-status"><span>Paquetes recuperados</span><strong id="signalCount">0 / 3</strong></div>', "MEMORIZA LA RUTA · CADA SEÑAL GUARDA DOS VIDEOS");
-    let packetIndex = 0;
+    const route = freshPattern("moments-video-route", clips.map((_, index) => index));
+    const points = [[16,37],[43,24],[73,34],[26,72],[56,61],[82,75]];
+    const mapMarkup = clips.map((clip, index) => '<button class="signal-beacon" type="button" data-signal="' + index + '" style="--signal-x:' + points[index % points.length][0] + '%;--signal-y:' + points[index % points.length][1] + '%" aria-label="Señal de video ' + String(index + 1).padStart(2, "0") + '"><span>' + String(index + 1).padStart(2, "0") + '</span><i>▶</i></button>').join("");
+    mountBoard(chapter, '<div class="signal-hunt"><div class="signal-order-brief"><span>ARCHIVOS ENCRIPTADOS · OBSERVA LA RUTA</span><p>Seis recuerdos en movimiento se mezclaron por el mapa. Memoriza el pulso, toca cada señal en su orden y abre el video aquí mismo para recuperar la pista.</p><small>3 errores = nueva ruta y revancha · no hay cronómetro</small></div><div class="signal-map" id="signalMap"><div class="signal-map-readout"><span>RECUERDOS EN MOVIMIENTO</span><b id="signalReadout">RUTA · 00 / 06</b></div><i class="signal-map-route"></i>' + mapMarkup + '<div class="signal-map-coords">ARCHIVO AUDIOVISUAL · SOLO PERSONAL</div></div><button class="pattern-replay" id="signalReplay" type="button">↻ &nbsp; VOLVER A VER LA RUTA</button><div class="signal-packet" id="signalPacket" hidden></div></div><div class="board-status"><span>Videos recuperados dentro de la misión</span><strong id="signalCount">0 / ' + String(clips.length).padStart(2, "0") + '</strong></div>', "LEE EL PATRÓN · RECUPERA CADA VIDEO · SIGUE LA SEÑAL");
+    let cursor = 0;
     let opening = false;
     let mistakes = 0;
-    const foundSignals = new Set();
     const map = document.getElementById("signalMap");
     const packet = document.getElementById("signalPacket");
     const count = document.getElementById("signalCount");
     const beacons = Array.from(document.querySelectorAll(".signal-beacon"));
     beacons.forEach((beacon) => beacon.addEventListener("click", () => {
-      const signalIndex = Number(beacon.dataset.signal);
-      if (opening || foundSignals.has(signalIndex)) return;
-      if (signalIndex !== route[packetIndex]) {
+      if (opening || previewLocked || previewTimer || beacon.disabled) return;
+      const clipIndex = Number(beacon.dataset.signal);
+      if (clipIndex !== route[cursor]) {
         mistakes += 1;
         playSfx("miss");
-        const losses = ["Uy, ese pulso no era. Yo vi el mapa al revés jaja.", "Mira la ruta desde el mirador; todavía nos quedan intentos, tranqui.", "Esta señal se hizo la difícil. Si aparece Derrota, reiniciamos y la sacamos juntos."];
-        setMessage("chamber", losses[Math.min(mistakes - 1, losses.length - 1)]);
+        setMessage("chamber", ["Uy, me fui por el video equivocado jaja. Va otra vez, fíjate en el pulso.", "Ese archivo iba después. Ya casi lo tenemos, no me sueltes el dúo todavía.", "Se me cruzaron las señales. Si cae Derrota, reorganizo los videos y nos damos revancha."][Math.min(mistakes - 1, 2)]);
         document.getElementById("signalReadout").textContent = "RUTA · ERROR " + mistakes + " / 03";
+        updateBoardStatus("La ruta nos hizo un amague", mistakes + " / 3 errores");
         if (mistakes >= 3) { opening = true; window.setTimeout(() => showOutcome("defeat"), 430); }
         return;
       }
       opening = true;
-      playSfx("ping");
-      foundSignals.add(signalIndex);
+      const clip = clips[clipIndex] || {};
+      const title = clip.title || "Recuerdo recuperado";
       beacon.classList.add("is-found");
       beacon.disabled = true;
+      cursor += 1;
       map.hidden = true;
-      const firstClipIndex = signalIndex * 2;
-      const pair = clips.slice(firstClipIndex, firstClipIndex + 2);
-      let visibleClip = 0;
-      function drawPacket() {
-        const clip = pair[visibleClip] || {};
-        const clipIndex = firstClipIndex + visibleClip;
-        const title = clip.title || "Recuerdo recuperado";
-        packet.innerHTML = '<div class="packet-head"><span>ARCHIVO RECUPERADO · 0' + (packetIndex + 1) + '</span><b>SEÑAL LIMPIA ✦</b></div><div class="found-clip" id="foundClip"><div class="clip-hud"><span>MEMORIA <b>' + String(visibleClip + 1).padStart(2, "0") + '</b> / 02</span><span>ARCHIVO ' + String(clipIndex + 1).padStart(2, "0") + ' · PERSONAL</span></div><video src="' + escapeHtml(clip.src || "") + '" controls playsinline preload="metadata" aria-label="' + escapeHtml(title) + '" data-clip-index="' + clipIndex + '"></video><p><b>' + escapeHtml(title) + '</b><span>' + escapeHtml(clip.caption || "Un recuerdo que quería guardar contigo.") + '</span></p></div><div class="packet-actions">' + (pair.length > 1 ? '<button class="packet-watch-next" type="button" id="packetWatchNext">' + (visibleClip === 0 ? "VER EL OTRO RECUERDO" : "VOLVER AL PRIMERO") + '<i>↻</i></button>' : '') + '<button class="packet-next" type="button" id="packetNext">' + (packetIndex === 2 ? "YA ESTÁN A SALVO · TERMINAR" : "SEGUIR EL RASTRO · 0" + (packetIndex + 2)) + '<i>↗</i></button></div>';
-        const video = packet.querySelector("video");
-        video.addEventListener("play", () => {
-          setMessage("chamber", clip.caption || "Este también lo quería guardar contigo.");
-          playSfx("play");
-        });
-        document.getElementById("packetWatchNext")?.addEventListener("click", () => {
-          video.pause();
-          visibleClip = (visibleClip + 1) % pair.length;
-          playSfx("flip");
-          drawPacket();
-        });
-        document.getElementById("packetNext").addEventListener("click", () => {
-          packet.querySelectorAll("video").forEach((item) => item.pause());
-          packetIndex += 1;
-          if (packetIndex >= 3) { finishChapter(false); return; }
-          packet.hidden = true;
-          map.hidden = false;
-          opening = false;
-          document.getElementById("signalReadout").textContent = packetIndex === 1 ? "RUTA · 02 / 01" : "ÚLTIMO PULSO · 01";
-          setMessage("fade", ["Una señal menos. Sigue la ruta desde la ladera; yo te sigo.", "El último pulso está en la entrada norte. Ya casi reunimos todos esos recuerdos."][packetIndex - 1]);
-          playSfx("ping");
-        });
-      }
-      drawPacket();
+      packet.innerHTML = '<div class="packet-head"><span>SEÑAL LIMPIA · ' + String(cursor).padStart(2, "0") + ' / ' + String(clips.length).padStart(2, "0") + '</span><b>RECUERDO RECUPERADO ✦</b></div><div class="found-clip"><div class="clip-hud"><span>ARCHIVO PERSONAL <b>' + String(clipIndex + 1).padStart(2, "0") + '</b></span><span>PISTA ' + String(cursor).padStart(2, "0") + ' · VALORANT DUO</span></div><video src="' + escapeHtml(clip.src || "") + '" controls playsinline preload="metadata" aria-label="' + escapeHtml(title) + '"></video><p><b>' + escapeHtml(title) + '</b><span>' + escapeHtml(clip.caption || "Un recuerdo que quería guardar contigo.") + '</span></p></div><div class="packet-actions"><button class="packet-next" type="button" id="packetNext">' + (cursor === clips.length ? "TODOS LOS RECUERDOS A SALVO · TERMINAR" : "VOLVER AL MAPA · SEÑAL " + String(cursor + 1).padStart(2, "0")) + '<i>↗</i></button></div>';
       packet.hidden = false;
+      document.getElementById("signalReplay").hidden = true;
       packet.classList.remove("is-revealing"); void packet.offsetWidth; packet.classList.add("is-revealing");
-      setMessage("chamber", ["¡Esa! Video desbloqueado. Yo digo que lo veamos bien, agente; este recuerdo se lo ganó.", "Otra ruta correcta, Radianita. Ya sabía que mi dúo sí sabe leer el mapa jaja.", "¡Último paquete! Todo esto lo guardé porque me gusta compartir estos ratitos contigo."][packetIndex]);
+      const video = packet.querySelector("video");
+      video.addEventListener("play", () => { setMessage("chamber", clip.caption || "Este recuerdo sí lo quería ver contigo."); playSfx("play"); });
+      setMessage("chamber", ["¡Salió el primer archivo! Y sí, lo guardé porque me gusta compartir estos ratitos contigo.", "Ese video quedó en su lugar. Ya me dio gusto volverlo a ver aquí contigo jaja.", "Vamos bien, agente. Me encanta que cada señal nos deje un recuerdo para ver contigo.", "Otra memoria recuperada. Yo le habría puesto replay, pero te dejo elegir a ti jaja.", "Ya casi completamos la ruta. Este dúo sí sabe cuidar sus recuerdos.", "¡Último archivo! No era una galería aparte: cada video era parte de nuestra misión."][cursor - 1] || clip.caption || "Me gusta volver a este recuerdo contigo.");
+      count.textContent = cursor + " / " + String(clips.length).padStart(2, "0");
+      document.getElementById("signalReadout").textContent = "RUTA · " + String(cursor).padStart(2, "0") + " / " + String(clips.length).padStart(2, "0");
+      updateBoardStatus("Video recuperado", cursor + " / " + String(clips.length).padStart(2, "0"));
       playSfx("reveal");
-      count.textContent = foundSignals.size + " / 3";
+      document.getElementById("packetNext").addEventListener("click", () => {
+        video.pause();
+        if (cursor >= clips.length) { finishChapter(false); return; }
+        packet.hidden = true;
+        map.hidden = false;
+        document.getElementById("signalReplay").hidden = false;
+        opening = false;
+        setMessage("fade", "Esa señal ya está a salvo. Ahora mira las que quedan; yo te voy marcando el ritmo.");
+        playSfx("ping");
+      });
     }));
+    let previewTimer = 0;
+    let previewLocked = true;
+    function previewRoute() {
+      if (previewTimer || opening) return;
+      previewLocked = true;
+      let index = 0;
+      function pulse() {
+        beacons.forEach((beacon) => beacon.classList.remove("is-current"));
+        if (index >= route.length) {
+          document.getElementById("signalReadout").textContent = "TU TURNO · " + String(cursor).padStart(2, "0") + " / " + String(route.length).padStart(2, "0");
+          previewTimer = window.setTimeout(() => { previewTimer = 0; previewLocked = false; }, 400);
+          return;
+        }
+        beacons[route[index]]?.classList.add("is-current");
+        document.getElementById("signalReadout").textContent = "PULSO · " + String(index + 1).padStart(2, "0") + " / " + String(route.length).padStart(2, "0");
+        playSfx("ping");
+        index += 1;
+        previewTimer = window.setTimeout(() => { previewTimer = 0; pulse(); }, 520);
+      }
+      pulse();
+    }
+    document.getElementById("signalReplay").addEventListener("click", previewRoute);
+    previewRoute();
   }
   function renderArtGame(chapter) {
     const art = Array.isArray(content.artworks) ? content.artworks : [];
     const primary = art[0] || {};
     const secondary = art[1] || {};
     const targets = [
-      { x: 36, y: 72, clue: "la mariposa que se coló en el atardecer", line: "Hasta la mariposa quiso salir en tu cuadro. Te quedó precioso, Radianita." },
-      { x: 26, y: 83, clue: "el gatito negro mirando el cielo", line: "Ese gatito viendo el cielo… no sé, tiene algo que dan ganas de quedarse un rato ahí." },
-      { x: 75, y: 83, clue: "el gatito blanco bajo la luna", line: "Los dos cielos y los dos gatitos. Se nota todo el cariño que le pusiste a estas pinturas." }
+      { piece: 0, x: 48, y: 29, clue: "la mariposa que se coló en el atardecer", line: "Hasta la mariposa quiso salir en tu cuadro. Te quedó preciosa esa escena, Radianita." },
+      { piece: 0, x: 27, y: 33, clue: "el gatito negro mirando el cielo", line: "Ese gatito viendo el cielo tiene algo que hace que uno quiera quedarse ahí un rato." },
+      { piece: 0, x: 78, y: 34, clue: "el gatito blanco bajo la luna", line: "Ese gatito bajo la luna te quedó precioso. Tus cielos sí tienen magia, ¿sabías?" },
+      { piece: 1, x: 23, y: 35, clue: "las flores del cielo violeta", line: "Ese campo de flores y luces se siente como entrar a uno de tus sueños." },
+      { piece: 1, x: 74, y: 39, clue: "el michi entre las flores", line: "El gatito entre las flores parece cuidar todo tu mundo pintado. Qué bonito lo hiciste." },
+      { piece: 1, x: 25, y: 76, clue: "las pequeñas luces entre la hierba", line: "Las flores chiquitas también tienen su encanto. Se nota el cariño en cada rincón." }
     ];
-    mountBoard(chapter, '<div class="art-hunt"><div class="art-hunt-gallery"><figure class="art-piece art-piece--main"><img src="' + escapeHtml(primary.src || "") + '" alt="' + escapeHtml(primary.alt || "Pintura de gatitos al atardecer") + '"><figcaption><span>LIENZO 01</span> · TU UNIVERSO</figcaption>' + targets.map((target, index) => '<button class="art-spark" type="button" data-art-detail="' + index + '" style="--hot-x:' + target.x + '%;--hot-y:' + target.y + '%" aria-label="Encontrar detalle: ' + escapeHtml(target.clue) + '"><i>✦</i></button>').join("") + '</figure><figure class="art-piece art-piece--side"><img src="' + escapeHtml(secondary.src || "") + '" alt="' + escapeHtml(secondary.alt || "Pintura de un gato bajo las estrellas") + '"><figcaption><span>LIENZO 02</span> · OTRO MUNDO TUYO</figcaption></figure></div><div class="art-hunt-log"><div class="hunt-log-head"><span>DETALLES ENCONTRADOS</span><b id="artCount">00 / 03</b></div><p id="artHint">Empieza por el gato negro que mira el atardecer.</p><div class="art-clues">' + targets.map((target, index) => '<span id="artClue' + index + '">◇ ' + (index + 1) + ' · ???</span>').join("") + '</div></div></div><div class="board-status"><span>Tu arte, en primera fila</span><strong id="boardStatusCount">✦ ✦ ✦</strong></div>', "SIGUE LAS PISTAS · ENCUENTRA LOS DESTELLOS EN ORDEN");
-    const route = [1, 0, 2];
+    const makeMarkers = (pieceIndex) => targets.map((target, index) => target.piece === pieceIndex ? '<button class="art-spark" type="button" data-art-detail="' + index + '" style="--hot-x:' + target.x + '%;--hot-y:' + target.y + '%" aria-label="Encontrar detalle del cuadro: ' + escapeHtml(target.clue) + '"><i>✦</i></button>' : '').join('');
+    mountBoard(chapter, '<div class="art-hunt"><div class="art-hunt-gallery"><figure class="art-piece art-piece--main"><img src="' + escapeHtml(primary.src || "") + '" alt="' + escapeHtml(primary.alt || "Pintura de gatitos al atardecer") + '"><figcaption><span>LIENZO 01</span> · TU UNIVERSO</figcaption>' + makeMarkers(0) + '</figure><figure class="art-piece art-piece--side"><img src="' + escapeHtml(secondary.src || "") + '" alt="' + escapeHtml(secondary.alt || "Pintura de un gato bajo las estrellas") + '"><figcaption><span>LIENZO 02</span> · OTRO MUNDO TUYO</figcaption>' + makeMarkers(1) + '</figure></div><div class="art-hunt-log"><div class="hunt-log-head"><span>DESTELLOS DEL LIENZO · SIGUE LA SECUENCIA</span><b id="artCount">00 / 06</b></div><p id="artHint">Memoriza los seis destellos sobre tus obras; luego encuentra cada detalle en el mismo orden.</p><button class="pattern-replay" id="artReplay" type="button">↻ &nbsp; VOLVER A VER LA RUTA</button><div class="art-clues">' + targets.map((target, index) => '<span id="artClue' + index + '">◇ ' + (index + 1) + ' · POR DESCUBRIR</span>').join("") + '</div></div></div><div class="board-status"><span>Tu arte guía la misión</span><strong id="boardStatusCount">00 / 06</strong></div>', "RECUERDA LOS DESTELLOS · ENCUÉNTRALOS EN TUS DOS PINTURAS");
+    const route = freshPattern("artwork-detail-route", targets.map((_, index) => index));
     let found = 0;
     let mistakes = 0;
-    document.querySelectorAll(".art-spark").forEach((button) => button.addEventListener("click", () => {
+    let previewTimer = 0;
+    let previewLocked = true;
+    const markers = Array.from(document.querySelectorAll(".art-spark"));
+    function positionMarkers() {
+      document.querySelectorAll(".art-piece").forEach((piece) => {
+        const image = piece.querySelector("img");
+        if (!image || !image.naturalWidth || !piece.clientWidth || !piece.clientHeight) return;
+        const scale = Math.min(piece.clientWidth / image.naturalWidth, piece.clientHeight / image.naturalHeight);
+        const renderedWidth = image.naturalWidth * scale;
+        const renderedHeight = image.naturalHeight * scale;
+        const offsetX = (piece.clientWidth - renderedWidth) / 2;
+        const offsetY = (piece.clientHeight - renderedHeight) / 2;
+        piece.querySelectorAll(".art-spark").forEach((marker) => {
+          const target = targets[Number(marker.dataset.artDetail)];
+          marker.style.setProperty("--hot-x", ((offsetX + renderedWidth * target.x / 100) / piece.clientWidth * 100) + "%");
+          marker.style.setProperty("--hot-y", ((offsetY + renderedHeight * target.y / 100) / piece.clientHeight * 100) + "%");
+        });
+      });
+    }
+    document.querySelectorAll(".art-piece img").forEach((image) => image.addEventListener("load", positionMarkers, { once: true }));
+    artResizeHandler = positionMarkers;
+    window.addEventListener("resize", artResizeHandler, { passive: true });
+    window.requestAnimationFrame(positionMarkers);
+    function previewRoute() {
+      if (previewTimer) return;
+      previewLocked = true;
+      let step = 0;
+      function pulse() {
+        markers.forEach((marker) => marker.classList.remove("is-preview"));
+        if (step >= route.length) { document.getElementById("artHint").textContent = "TU TURNO · PRIMER DESTELLO: " + targets[route[0]].clue + "."; previewTimer = window.setTimeout(() => { previewTimer = 0; previewLocked = false; }, 400); return; }
+        markers.find((marker) => Number(marker.dataset.artDetail) === route[step])?.classList.add("is-preview");
+        document.getElementById("artHint").textContent = "DESTELLO " + String(step + 1).padStart(2, "0") + " / 06 · MÍRALO BIEN";
+        playSfx("ping"); step += 1;
+        previewTimer = window.setTimeout(() => { previewTimer = 0; pulse(); }, 560);
+      }
+      pulse();
+    }
+    document.getElementById("artReplay").addEventListener("click", previewRoute);
+    markers.forEach((button) => button.addEventListener("click", () => {
+      if (previewLocked || previewTimer) return;
       const index = Number(button.dataset.artDetail);
       if (button.disabled) return;
       if (index !== route[found]) {
         mistakes += 1;
         playSfx("miss");
-        setMessage("chamber", ["Casi, esa es la mariposa. Primero va el gatito negro jaja.", "No era ese destello todavía. Vamos por el gato del atardecer y luego te digo el siguiente.", "Uy, este lienzo nos está haciendo practicar. Si nos gana, revancha y listo."][Math.min(mistakes - 1, 2)]);
-        document.getElementById("artHint").textContent = "Pista: " + targets[route[found]].clue + ".";
-        if (mistakes >= 3) { document.querySelectorAll(".art-spark").forEach((target) => { target.disabled = true; }); window.setTimeout(() => showOutcome("defeat"), 430); }
+        setMessage("chamber", ["Uy, piqué otro destello jaja. Te vuelvo a mostrar la ruta, mira conmigo.", "Casi, agente. Ya salió esa pista; buscamos el siguiente detalle en equipo.", "Ese cielo nos está haciendo trabajar. Si aparece Derrota, la próxima ruta cambia completa."][Math.min(mistakes - 1, 2)]);
+        document.getElementById("artHint").textContent = "Pista actual: busca " + targets[route[found]].clue + ".";
+        if (mistakes >= 3) { markers.forEach((target) => { target.disabled = true; }); window.setTimeout(() => showOutcome("defeat"), 430); }
         return;
       }
       button.disabled = true; button.classList.add("is-found"); found += 1;
-      document.getElementById("artCount").textContent = String(found).padStart(2, "0") + " / 03";
+      document.getElementById("artCount").textContent = String(found).padStart(2, "0") + " / 06";
       document.getElementById("artClue" + index).textContent = "✦ " + (index + 1) + " · " + targets[index].clue;
       document.getElementById("artClue" + index).classList.add("is-found");
       document.getElementById("artHint").textContent = found < route.length ? targets[index].line + " Ahora sigue: " + targets[route[found]].clue + "." : targets[index].line;
-      document.getElementById("boardStatusCount").textContent = found + " / 3";
+      document.getElementById("boardStatusCount").textContent = found + " / 6";
       setMessage(index === 2 ? "fade" : "chamber", targets[index].line);
       playSfx("reveal");
-      if (found === 3) {
-        document.getElementById("artHint").textContent = (primary.note || "Qué bonito lo que haces. Sigue pintando.") + " Esta parte tenía que estar en tu misión.";
+      if (found === 6) {
+        document.getElementById("artHint").textContent = (secondary.note || primary.note || "Qué bonito lo que haces. Sigue pintando.") + " Esta parte tenía que estar dentro de tu misión.";
         finishChapter(false);
       }
     }));
+    previewRoute();
   }
   function renderDuoGame(chapter) {
     const photo = (Array.isArray(content.photos) ? content.photos[3] : {}) || {};
@@ -611,31 +754,76 @@
       { x: 48, y: 29, clue: "la mirada del jefe", line: "Esa mirada es de capitán. No sé si nos está aprobando o esperando que le sirvamos algo jaja." },
       { x: 55, y: 93, clue: "su sello oficial", line: "Listo, queda reclutado. Aunque creo que él nos reclutó primero." }
     ];
-    mountBoard(chapter, '<div class="cat-hunt"><div class="cat-photo-wrap"><img src="' + escapeHtml(photo.src || "") + '" alt="' + escapeHtml(photo.alt || "El gato negro del squad") + '">' + finds.map((find, index) => '<button class="cat-find" type="button" data-cat-find="' + index + '" style="--hot-x:' + find.x + '%;--hot-y:' + find.y + '%" aria-label="Buscar ' + escapeHtml(find.clue) + '"><i>✦</i></button>').join("") + '</div><div class="cat-mission-panel"><span>OBJETIVO DE DÚO · SQUAD FELINO</span><h3 id="catHint">Primero su mirada, luego los corazones y termina con su sello.</h3><div class="cat-find-list">' + finds.map((find, index) => '<b id="catClue' + index + '">◇ ' + (index + 1) + ' · POR ENCONTRAR</b>').join("") + '</div><p><strong id="catCount">00 / 03</strong> señales encontradas</p></div></div><div class="board-status"><span>Estado del reclutamiento</span><strong id="catStatus">PENDIENTE</strong></div>', "BUSCA LOS TRES SELLOS DEL GATO · SIN PRISA");
-    const route = [1, 0, 2];
+    mountBoard(chapter, '<div class="cat-hunt"><div class="cat-photo-wrap"><img src="' + escapeHtml(photo.src || "") + '" alt="' + escapeHtml(photo.alt || "El gato negro del squad") + '">' + finds.map((find, index) => '<button class="cat-find" type="button" data-cat-find="' + index + '" style="--hot-x:' + find.x + '%;--hot-y:' + find.y + '%" aria-label="Buscar ' + escapeHtml(find.clue) + '"><i>✦</i></button>').join("") + '</div><div class="cat-mission-panel"><span>OBJETIVO DE DÚO · SQUAD FELINO</span><h3 id="catHint">Memoriza cinco señales sobre la foto del capitán.</h3><div class="cat-find-list">' + finds.map((find, index) => '<b id="catClue' + index + '">◇ ' + (index + 1) + ' · POR ENCONTRAR</b>').join("") + '</div><p><strong id="catCount">00 / 05</strong> señales encontradas</p></div></div><div class="board-status"><span>Estado del reclutamiento</span><strong id="catStatus">PENDIENTE</strong></div>', "BUSCA LAS CINCO SEÑALES DEL GATO · SIN PRISA");
+    const route = freshPattern("duo-cat-route", [0, 1, 2], 5, true);
     let found = 0;
     let mistakes = 0;
-    document.querySelectorAll(".cat-find").forEach((button) => button.addEventListener("click", () => {
+    let previewTimer = 0;
+    let previewLocked = true;
+    const markers = Array.from(document.querySelectorAll(".cat-find"));
+    function positionCatMarkers() {
+      const frame = document.querySelector(".cat-photo-wrap");
+      const image = frame && frame.querySelector("img");
+      if (!frame || !image || !image.naturalWidth || !frame.clientWidth || !frame.clientHeight) return;
+      const scale = Math.min(frame.clientWidth / image.naturalWidth, frame.clientHeight / image.naturalHeight);
+      const renderedWidth = image.naturalWidth * scale;
+      const renderedHeight = image.naturalHeight * scale;
+      const offsetX = (frame.clientWidth - renderedWidth) / 2;
+      const offsetY = (frame.clientHeight - renderedHeight) / 2;
+      markers.forEach((marker) => {
+        const target = finds[Number(marker.dataset.catFind)];
+        marker.style.setProperty("--hot-x", ((offsetX + renderedWidth * target.x / 100) / frame.clientWidth * 100) + "%");
+        marker.style.setProperty("--hot-y", ((offsetY + renderedHeight * target.y / 100) / frame.clientHeight * 100) + "%");
+      });
+    }
+    const catImage = document.querySelector(".cat-photo-wrap img");
+    catImage.addEventListener("load", positionCatMarkers, { once: true });
+    artResizeHandler = positionCatMarkers;
+    window.addEventListener("resize", artResizeHandler, { passive: true });
+    window.requestAnimationFrame(positionCatMarkers);
+    function previewRoute() {
+      if (previewTimer) return;
+      previewLocked = true;
+      let step = 0;
+      function pulse() {
+        markers.forEach((marker) => marker.classList.remove("is-preview"));
+        if (step >= route.length) { document.getElementById("catHint").textContent = "TU TURNO · EMPIEZA POR " + finds[route[0]].clue + "."; previewTimer = window.setTimeout(() => { previewTimer = 0; previewLocked = false; }, 400); return; }
+        markers.find((marker) => Number(marker.dataset.catFind) === route[step])?.classList.add("is-preview");
+        document.getElementById("catHint").textContent = "SEÑAL " + String(step + 1).padStart(2, "0") + " / 05 · RECUERDA EL ORDEN";
+        playSfx("ping"); step += 1;
+        previewTimer = window.setTimeout(() => { previewTimer = 0; pulse(); }, 590);
+      }
+      pulse();
+    }
+    const replay = document.createElement("button");
+    replay.className = "pattern-replay";
+    replay.type = "button";
+    replay.textContent = "↻  VOLVER A VER LA RUTA";
+    document.querySelector(".cat-mission-panel").appendChild(replay);
+    replay.addEventListener("click", previewRoute);
+    markers.forEach((button) => button.addEventListener("click", () => {
+      if (previewLocked || previewTimer) return;
       const index = Number(button.dataset.catFind);
       if (button.disabled) return;
       if (index !== route[found]) {
         mistakes += 1;
         playSfx("miss");
-        setMessage("chamber", ["Jaja, el michi nos está probando. Primero va su mirada de jefe.", "Ese sello va después; mira bien la pista que dejó el capitán.", "El jefe nos ganó esta ronda. Tranquila, pedimos revancha con croquetas."][Math.min(mistakes - 1, 2)]);
-        document.getElementById("catHint").textContent = "Pista: " + finds[route[found]].clue + ".";
-        if (mistakes >= 3) { document.querySelectorAll(".cat-find").forEach((target) => { target.disabled = true; }); window.setTimeout(() => showOutcome("defeat"), 430); }
+        setMessage("chamber", ["Jaja, el jefe nos está midiendo. Te enseño otra vez las señales, mira.", "Ese sello va después. El capitán felino no acepta sobornos todavía.", "Nos ganó la pata… digo, la ronda jaja. En la revancha cambia la ruta."][Math.min(mistakes - 1, 2)]);
+        document.getElementById("catHint").textContent = "Pista actual: " + finds[route[found]].clue + ".";
+        if (mistakes >= 3) { markers.forEach((target) => { target.disabled = true; }); window.setTimeout(() => showOutcome("defeat"), 430); }
         return;
       }
-      button.disabled = true; button.classList.add("is-found"); found += 1;
-      document.getElementById("catCount").textContent = String(found).padStart(2, "0") + " / 03";
+      button.classList.add("is-found"); found += 1;
+      document.getElementById("catCount").textContent = String(found).padStart(2, "0") + " / 05";
       document.getElementById("catClue" + index).textContent = "✦ " + (index + 1) + " · " + finds[index].clue.toUpperCase();
       document.getElementById("catClue" + index).classList.add("is-found");
       document.getElementById("catHint").textContent = found < route.length ? finds[index].line + " Ahora busca " + finds[route[found]].clue + "." : finds[index].line;
-      document.getElementById("catStatus").textContent = found === 3 ? "RECLUTADO ✦" : "BUSCANDO…";
+      document.getElementById("catStatus").textContent = found === 5 ? "RECLUTADO ✦" : "BUSCANDO… · " + found + " / 05";
       setMessage(index === 1 ? "fade" : "chamber", finds[index].line);
       playSfx("match");
-      if (found === 3) finishChapter(false);
+      if (found === 5) finishChapter(false);
     }));
+    previewRoute();
   }
   function renderWishesGame(chapter) {
     const wishes = Array.isArray(content.wishes) && content.wishes.length ? content.wishes : ["Que el año nuevo traiga momentos bonitos."];
@@ -666,7 +854,11 @@
   }
 
   function renderTacticalGame(chapter) {
-    const patterns = [[0, 2, 1], [3, 0, 2, 1], [1, 3, 0, 2, 1]];
+    const patterns = [
+      freshPattern("tactical-route-1", [0, 1, 2, 3], 4, true),
+      freshPattern("tactical-route-2", [0, 1, 2, 3], 5, true),
+      freshPattern("tactical-route-3", [0, 1, 2, 3], 6, true)
+    ];
     const keys = [
       { icon: "◇", label: "APUNTAR", color: "#9fd7ed" },
       { icon: "✦", label: "MARCAR", color: "#f7c66d" },
@@ -754,40 +946,54 @@
   function renderConstellationGame(chapter) {
     renderOrderedPuzzle(chapter, {
       kicker: "CÓDIGO DE LA CAMPAÑA · 6 FRAGMENTOS",
-      prompt: "Reconstruye la ruta: empieza con nuestras fotos, sigue con lo que guardé en movimiento, luego tus lienzos, el michi, los deseos y al final nuestra jugada de dúo.",
-      detail: "Cada pieza se desbloqueó en una misión distinta. Tócalas en el orden de la aventura.",
+      prompt: "Cada destello te muestra un recuerdo de la aventura. Guarda los seis en la memoria y luego arma la constelación en ese orden.",
+      detail: "La secuencia puede cambiar en cada intento. Tienes una repetición visual y tres errores antes de la revancha.",
       choices: [
-        { key: "photo", icon: "♡", label: "Fotos", note: "el primer recuerdo" },
+        { key: "photo", image: content.photos && content.photos[0] && content.photos[0].src, label: "Fotos", note: "el primer recuerdo" },
         { key: "clips", icon: "▶", label: "Videos", note: "momentos en movimiento" },
-        { key: "art", icon: "✎", label: "Pinturas", note: "tu mundo en color" },
+        { key: "art", image: content.artworks && content.artworks[0] && content.artworks[0].src, label: "Pinturas", note: "tu mundo en color" },
         { key: "cat", icon: "♧", label: "Michito", note: "capitán del squad" },
         { key: "wishes", icon: "★", label: "Deseos", note: "para el año nuevo" },
         { key: "duo", icon: "◈", label: "Nuestra dupla", note: "Plata 3 × Oro 2" }
       ],
-      sequence: ["photo", "clips", "art", "cat", "wishes", "duo"],
+      sequence: () => freshPattern("constellation-memory-route", ["photo", "clips", "art", "cat", "wishes", "duo"]),
       footer: "ORDENA LOS FRAGMENTOS · EL ÚLTIMO ABRE LA CARTA",
       completedText: "CONSTELACIÓN COMPLETA · LA CARTA YA ESTÁ LISTA",
-      correctLines: ["Las fotos fueron el primer pedacito. Ahí empezó todo este mapa.", "Luego los videos que guardé; sí, los quería tener aquí contigo jaja.", "Tus pinturas tenían que estar en el centro, obvio.", "El jefe felino también dejó su sello en nuestra ruta.", "Los deseos que te guardé van brillando con los demás.", "Y al final nuestra dupla. Ya quedó, agente: la carta es tuya."]
+      correctLineByChoice: {
+        photo: "Ahí está esa foto. Me sigue gustando tenerla en el mapa contigo jaja.",
+        clips: "Sí, esos videos también son parte de esta historia. Me gusta verlos a tu lado.",
+        art: "Tus pinturas tenían que estar en el centro, obvio. Son muy tú.",
+        cat: "El jefe felino puso su sello; ahora sí se siente completo el squad.",
+        wishes: "Esos deseos son para ti. Ojalá el año te traiga cada cosa bonita que elegiste.",
+        duo: "Y aquí estamos nosotros. Ya quedó, agente: la carta es tuya."
+      }
     });
   }
 
   function renderSecretGame(chapter) {
     renderOrderedPuzzle(chapter, {
       kicker: "BÓVEDA POLAR · CÓDIGO BONUS",
-      prompt: "Primero elige lo que te deseo para tus días; después lo que creas, esa mirada que me distrae, el jefe felino, nuestra señal de dúo y, al final, los momentos que guardé en movimiento.",
-      detail: "La bóveda opcional mezcla todas las señales. Si te equivocas tres veces, reiniciamos solo este reto.",
+      prompt: "La bóveda mezcló seis recuerdos distintos. Observa su orden, arma la ruta de nuevo y descubre qué dejó escondido el mapa.",
+      detail: "El patrón cambia si hay revancha. Mira con atención: son seis fragmentos, tres errores como máximo y cero cronómetro.",
       choices: [
-        { key: "photos", icon: "♡", label: "Esa mirada", note: "recuerdo personal" },
-        { key: "art", icon: "✎", label: "Tus pinturas", note: "cielos y gatitos" },
+        { key: "photos", image: content.photos && content.photos[1] && content.photos[1].src, label: "Esa mirada", note: "recuerdo personal" },
+        { key: "art", image: content.artworks && content.artworks[1] && content.artworks[1].src, label: "Tus pinturas", note: "cielos y gatitos" },
         { key: "clips", icon: "▶", label: "Los momentos", note: "seis archivos" },
         { key: "duo", icon: "◈", label: "La señal de dúo", note: "Misumi + Radianita" },
         { key: "wishes", icon: "★", label: "Lo que te deseo", note: "calma y cosas lindas" },
-        { key: "cat", icon: "♧", label: "El jefe felino", note: "MVP del squad" }
+        { key: "cat", image: content.photos && content.photos[3] && content.photos[3].src, label: "El jefe felino", note: "MVP del squad" }
       ],
-      sequence: ["wishes", "art", "photos", "cat", "duo", "clips"],
+      sequence: () => freshPattern("secret-memory-route", ["photos", "art", "clips", "duo", "wishes", "cat"]),
       footer: "RETO BONUS · SEIS SEÑALES · SIN LÍMITE DE TIEMPO",
       completedText: "BÓVEDA ABIERTA · FINAL SECRETO DESBLOQUEADO",
-      correctLines: ["Que tengas días tranquilos. Ese deseo siempre va primero para mí.", "Lo que haces con tus pinturas es de las cosas que más admiro de ti.", "Y sí, esa mirada todavía me distrae. Ya ni modo jaja.", "El capitán felino vigila que este código esté bien armado.", "Nuestra señal de dúo ya quedó en su lugar; me gusta jugar contigo.", "Último archivo abierto. Me estoy divirtiendo demasiado en esta misión contigo."]
+      correctLineByChoice: {
+        photos: "Esa mirada todavía me distrae; ya ni modo, así no hay quien apunte jaja.",
+        art: "Lo que haces con tus pinturas es de las cosas que más admiro de ti.",
+        clips: "Un archivo más de los que quería compartir contigo. Esta misión me está gustando mucho.",
+        duo: "Nuestra señal de dúo; me encanta que sigamos armando cosas juntos.",
+        wishes: "Que tengas días tranquilos. Ese deseo siempre va primero para mí.",
+        cat: "El capitán felino confirma que el código va bien. Por fin nos aprobó jaja."
+      }
     });
   }
 
