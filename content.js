@@ -4,7 +4,7 @@ window.giftContent = {
   sender: "Misumi · Chamber · Oro 2",
   agent: "Chamber",
   playerNames: { chamber: "Misumi · Chamber", fade: "Radianita · Fade" },
-  introLine: "Ey, Radianita. Te hice una misión para que encuentres tus propios recuerdos por el mapa. No hay que tryhardear, ¿sí? Tú ve tranqui… yo te acompaño desde acá jaja.",
+  introLine: "Ey, Radianita. Te preparé una campaña completa con tus recuerdos, tus pinturas y varias pistas escondidas. Ponte cómoda; hoy soy tu Chamber, tu cómplice y tu porrista oficial jaja.",
   musicSrc: "",
   musicTitle: "Campanitas de invierno",
   favorites: [
@@ -54,14 +54,24 @@ window.giftContent = {
     ]
   },
   wins: [
-    "¡Esooo, Radianita! Yo sabía que te salía. Plata 3 va derechito a Oro, y yo desde Oro 2 vi todo jaja.",
-    "¡Viste! Una más y quedó. Ya me piqué, no te voy a mentir. ¿Le seguimos?",
-    "Buenísima. Mira que yo te hago barra siempre; hasta cuando me dejas sin kills en la partida jaja."
+    "¡Mira nomás, sí te acordabas! Yo sabía que esos recuerdos no se te iban a escapar… aunque los ojitos me distrajeron tantito jaja.",
+    "Esa ruta no tenía oportunidad contigo. Yo guardé los videos, pero tú hiciste el clutch de recuperarlos todos.",
+    "Tus pinturas ya ganaron la ronda antes de que empezáramos. Yo me quedé viendo el atardecer y casi se me olvida el objetivo jaja.",
+    "¡Michito nos aceptó en el squad! Ahora sí tenemos líder. Yo obedezco… mientras tú sigas de mi dúo.",
+    "Tres deseos encendidos. Yo pedí que te lleguen cosas bonitas; si se puede, también más partidas contigo jaja.",
+    "¡Qué coordinación! Plata 3 está a nada de Oro, yo ya estoy listo para presumir que te hice barra desde mi Oro 2.",
+    "Todo encajó. Mira esa constelación, Radianita: cada pieza se ve más bonita porque tiene algo tuyo.",
+    "¡Bóveda secreta abierta! Me divertí demasiado jugando esto contigo; ya quiero otra ronda de lo que sea jaja."
   ],
   losses: [
-    "Uy, se nos fue esa jaja. Pero las otras estrellas siguen ahí, tranqui. ¿Le damos otra?",
-    "No pasa nada, Radianita. Yo hago como que no vi ese click y empezamos de nuevo jaja.",
-    "Jajaja bueno, esa no cuenta. Revancha, que Plata 3 no se deja ganar por un botón."
+    "Uy, ese recuerdo se nos escondió bien. No pasa nada, yo también me hice bolas; probamos otra vez juntos jaja.",
+    "Ese pulso nos hizo un amague. Tus otros recuerdos siguen guardados, así que respiramos y le damos revancha.",
+    "El cuadro nos ganó esta ronda, pero no le voy a dar el gusto de quedarse con la última palabra. Vamos otra vez, agente.",
+    "Michito puso cara de juez y nos marcó error jaja. Con un soborno de cariño seguro nos deja intentar de nuevo.",
+    "No hay manera incorrecta de pedir algo bonito para ti. Si la secuencia se enredó, elegimos otra luz y ya.",
+    "La señal cambió de lado y nos engañó. Yo me quedo contigo hasta que salga, sin prisa.",
+    "Los recuerdos se cruzaron un poquito. Ya recuperamos casi todo; déjame ordenar el mapa contigo.",
+    "La bóveda sí estaba difícil jaja. Esa derrota no se lleva nada: tus estrellas siguen aquí y yo también."
   ],
   wishes: [
     "Que esta Navidad te regale calma, risas sinceras y momentos que quieras guardar.",

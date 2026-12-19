@@ -1,16 +1,18 @@
 # Protocolo: Estrella Polar
 
-Una aventura navideña jugable desde el navegador, sin instalar nada ni desplazarse por una página larga. Las escenas llenan la pantalla y cambian con transiciones cinematográficas; el avance de las cinco misiones se guarda en el navegador.
+Una aventura navideña jugable desde el navegador, sin instalar nada ni desplazarse por una página larga. Las escenas llenan la pantalla y cambian con transiciones cinematográficas; el avance de las siete misiones principales y el reto secreto se guarda en el navegador.
 
 ## Controles
 
 - **Música:** melodía suave de campanas, activada solo al tocar el botón.
 - **Nieve:** se puede encender y apagar.
 - **Voces del dúo:** Misumi (Chamber) y Radianita (Fade) se hablan por el canal durante las misiones; sus mensajes cambian cuando se encuentra una pista o un recuerdo.
-- **Búsqueda de recuerdos dentro del juego:** encuentra parejas de fotos, rastrea pulsos que revelan seis videos reproducibles sin salir de la escena, busca detalles sobre las pinturas y descubre tres pistas en la foto del michi.
-- **Mini misiones:** búsqueda de señales, hallazgos de recuerdos y arte, y árbol de deseos. Los retos de búsqueda dan pistas y permiten revancha; las estrellas de misiones anteriores se conservan.
+- **Campaña de siete misiones:** parejas de fotos y una secuencia de recuerdos; ruta de señales que desbloquea seis videos reproducibles; secuencia de pistas en sus pinturas; rastreo del michi; árbol de deseos sin respuestas incorrectas; reto de memoria visual por rondas; y constelación final para reunir todo lo encontrado.
+- **Bóveda secreta opcional:** un acertijo adicional conecta los deseos, el arte, sus fotos, su gato, las partidas en dúo y los videos. Al completarlo aparece una escena bonus.
+- **Recompensas dentro de la partida:** cada victoria desbloquea un recuerdo, emblema o fragmento de la carta y muestra un resultado cinematográfico. Tres errores en una prueba reinician solo ese reto; las estrellas de las demás misiones se conservan.
 - **Sonido:** melodía de campanitas y efectos de inicio, transiciones, hallazgos, recuerdos y victoria; ambos se controlan por separado.
-- **Resultados:** cada misión completada tiene una pantalla de Victoria. El mensaje anima a Estefani desde Plata 3 hacia Oro y menciona a su compañero de dúo en Oro 2; no consulta cuentas de Valorant.
+- **Resultados y voz:** Misumi · Chamber habla en primera persona, directo con Radianita, con frases distintas al encontrar pistas, ganar, fallar y desbloquear recuerdos. Las frases animan a Estefani desde Plata 3 hacia Oro y mencionan a Misumi en Oro 2; no consulta cuentas de Valorant.
+- **Interfaz adaptable:** el panel de comunicación reserva espacio para los dos avatares, sin tapar el texto, y los enmarca con un halo elíptico animado en móvil y escritorio.
 - **Carta:** la ilustración de Fade y Chamber es la portada. Tócala, haz clic o usa Enter/Espacio para abrir el reverso y leer la dedicatoria.
 
 ## Personalización

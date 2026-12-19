@@ -1074,6 +1074,158 @@ body.snow-off .world--snow { display: none; }
   .world--aurora,.portal-sweep,.portrait-hero,.intro-title,.outcome-screen::before,.outcome-screen::after,.outcome-particle,.transition-scan,.cinematic-flash { animation-duration: .01ms !important; }
 }
 
+/* V5 · campaña extendida, recompensas y retratos legibles */
+.dialogue-dock { grid-template-columns: clamp(178px,18vw,230px) minmax(0,1fr) auto; gap: clamp(10px,1.4vw,20px); }
+.dialogue-dock::before { display: none; }
+.portrait-stage { position: relative; display: flex; justify-content: center; align-items: end; width: 100%; min-width: 0; height: 104px; isolation: isolate; overflow: visible; }
+.portrait-halo { position: absolute; z-index: 0; inset: 19% 7% 4%; border: 1px solid rgba(157,241,223,.42); border-radius: 53% 47% 50% 45%; background: radial-gradient(ellipse at 50% 75%,rgba(157,241,223,.1),transparent 66%); box-shadow: 0 0 24px rgba(108,229,213,.12),inset 0 0 20px rgba(157,241,223,.08); transform: rotate(-8deg); animation: portrait-halo-breathe 4.8s ease-in-out infinite; pointer-events: none; }
+.portrait-halo::before,.portrait-halo::after { position: absolute; inset: -5px 7px; border: 1px solid rgba(244,217,154,.2); border-radius: 50%; content: ''; transform: rotate(32deg); }
+.portrait-halo::after { inset: -8px 15px; border-color: rgba(157,241,223,.14); transform: rotate(-27deg); }
+@keyframes portrait-halo-breathe { 0%,100% { opacity: .58; scale: .96; } 50% { opacity: 1; scale: 1.04; } }
+.agent-portrait { z-index: 1; width: clamp(82px,7.1vw,104px); height: 102px; flex: 0 0 clamp(82px,7.1vw,104px); margin: 0; filter: saturate(.82) brightness(.9) drop-shadow(0 10px 12px rgba(0,0,0,.36)); opacity: .67; }
+.agent-portrait--fade { z-index: 1; }
+.agent-portrait--chamber { z-index: 2; margin-left: -14px; }
+[data-speaker="fade"] .agent-portrait--fade,[data-speaker="chamber"] .agent-portrait--chamber { transform: translateY(-5px) scale(1.08); }
+.dialogue-content { min-width: 0; }
+.dialogue-line { overflow-wrap: anywhere; }
+.progress-pip.is-secret { width: 7px; height: 7px; rotate: 45deg; }
+.mission-route .is-secret { rotate: 45deg; }
+.mission-route .is-cleared.is-secret { background: var(--violet); box-shadow: 0 0 13px rgba(183,162,255,.7); }
+.outcome-reward { display: flex; align-items: center; gap: 13px; width: min(560px,100%); margin: 18px 0 16px; padding: 12px 15px; border: 1px solid rgba(157,241,223,.32); background: linear-gradient(110deg,rgba(157,241,223,.1),rgba(183,162,255,.06)); text-align: left; animation: reward-in .45s ease both; }
+.outcome-reward > span { display: grid; place-items: center; width: 44px; height: 44px; flex: 0 0 44px; border: 1px solid rgba(157,241,223,.42); border-radius: 50%; color: var(--mint); font-size: 22px; box-shadow: 0 0 22px rgba(157,241,223,.13); }
+.outcome-reward > div { display: grid; gap: 3px; }
+.outcome-reward small { color: var(--mint); font: 800 7px var(--display); letter-spacing: .16em; }
+.outcome-reward strong { color: #f4f3ee; font: 800 12px var(--display); }
+.outcome-reward p { margin: 0; color: #aebbc4; font: 500 10px/1.45 var(--body); }
+@keyframes reward-in { from { opacity: 0; transform: translateY(9px) scale(.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
+.signal-order-brief { display: grid; gap: 4px; margin-bottom: 9px; padding: 8px 10px; border-left: 2px solid var(--mint); background: rgba(157,241,223,.055); }
+.signal-order-brief > span { color: var(--mint); font: 800 7px var(--display); letter-spacing: .13em; }
+.signal-order-brief p { margin: 0; color: #e0e6e9; font: 500 10px/1.45 var(--body); }
+.signal-order-brief small { color: #8e9ba9; font: 600 7px var(--display); letter-spacing: .08em; }
+.ordered-puzzle { display: grid; gap: 10px; }
+.puzzle-brief { display: grid; gap: 5px; }
+.puzzle-brief > span { color: var(--mint); font: 800 7px var(--display); letter-spacing: .15em; }
+.puzzle-brief h3 { margin: 0; color: #f0f2ee; font: 700 clamp(13px,1.45vw,18px)/1.35 var(--display); text-wrap: pretty; }
+.puzzle-brief p { margin: 0; color: #9daab5; font: 500 9px/1.4 var(--body); }
+.puzzle-slots { display: grid; grid-template-columns: repeat(auto-fit,minmax(30px,1fr)); gap: 5px; }
+.puzzle-slots i { display: grid; grid-template-columns: 1fr auto; align-items: center; min-height: 28px; padding: 4px 6px; border: 1px solid rgba(190,211,224,.14); background: rgba(235,243,250,.025); color: #83909d; font-style: normal; }
+.puzzle-slots i > span { font: 700 6px var(--display); }
+.puzzle-slots i > b { color: #687886; font-size: 12px; font-weight: 500; }
+.puzzle-slots i.is-filled { border-color: rgba(157,241,223,.42); background: rgba(157,241,223,.08); color: var(--mint); }
+.puzzle-slots i.is-filled > b { color: var(--mint); }
+.puzzle-choices { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 7px; }
+.puzzle-choice { display: grid; justify-items: center; align-content: center; gap: 4px; min-width: 0; min-height: 76px; padding: 7px 5px; border: 1px solid rgba(174,204,218,.16); background: linear-gradient(145deg,rgba(230,240,249,.065),rgba(13,24,37,.66)); color: #e5e9e8; cursor: pointer; transition: transform .2s,border-color .2s,background .2s,opacity .2s; }
+.puzzle-choice:hover:not(:disabled) { transform: translateY(-2px); border-color: rgba(157,241,223,.55); background: rgba(157,241,223,.1); }
+.puzzle-choice:disabled { border-color: rgba(157,241,223,.4); background: rgba(157,241,223,.09); color: var(--mint); cursor: default; }
+.puzzle-choice-icon { display: grid; place-items: center; width: 36px; height: 36px; border: 1px solid rgba(183,202,215,.2); border-radius: 50%; color: var(--gold); font-size: 18px; }
+.puzzle-choice-icon img { width: 100%; height: 100%; border-radius: inherit; object-fit: cover; }
+.puzzle-choice strong { max-width: 100%; overflow: hidden; color: inherit; font: 800 8px var(--display); letter-spacing: .05em; text-overflow: ellipsis; white-space: nowrap; }
+.puzzle-choice small { max-width: 100%; overflow: hidden; color: #8795a3; font: 500 7px var(--body); text-overflow: ellipsis; white-space: nowrap; }
+.puzzle-readout { display: flex; justify-content: space-between; gap: 8px; color: #95a3b1; font: 700 7px var(--display); letter-spacing: .1em; }
+.puzzle-readout strong { color: var(--mint); }
+.tactical-game { display: grid; gap: 10px; }
+.tactical-head { display: flex; justify-content: space-between; gap: 10px; color: #a8b5c0; font: 700 7px var(--display); letter-spacing: .12em; }
+.tactical-head b { color: var(--gold); }
+.tactical-head strong { color: var(--mint); text-align: right; }
+.tactical-progress { display: flex; justify-content: center; gap: 6px; min-height: 22px; }
+.tactical-progress i { display: grid; place-items: center; width: 22px; height: 22px; border: 1px solid rgba(181,201,214,.2); border-radius: 50%; color: #81909d; font: 700 6px var(--display); font-style: normal; }
+.tactical-progress i.is-complete { border-color: var(--mint); background: rgba(157,241,223,.12); color: var(--mint); box-shadow: 0 0 14px rgba(157,241,223,.2); }
+.sequence-key { position: relative; display: grid; gap: 4px; min-height: clamp(55px,9vh,78px); }
+.sequence-key > span { font-size: 23px; }
+.sequence-key small { color: #a8b5c0; font: 800 6px var(--display); letter-spacing: .1em; }
+.pattern-replay { justify-self: center; min-height: 31px; padding: 0 12px; border: 1px solid rgba(157,241,223,.22); background: rgba(157,241,223,.05); color: #c7efe5; font: 800 7px var(--display); letter-spacing: .08em; cursor: pointer; }
+.pattern-replay:hover { border-color: var(--mint); background: rgba(157,241,223,.12); }
+.tactical-footnote { color: #7f8c99; font: 700 6px var(--display); letter-spacing: .13em; text-align: center; }
+.wish-stars { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 7px; }
+.wish-star { width: auto; height: 42px; border-radius: 4px; }
+.wish-star span { font-size: 17px; line-height: 1; }
+.wish-star small { color: #b7a887; font: 800 5px var(--display); letter-spacing: .08em; }
+.final-secret,.final-replay { justify-self: center; min-height: 36px; padding: 0 15px; border: 1px solid rgba(183,162,255,.38); background: rgba(183,162,255,.08); color: #ded3ff; font: 800 7px var(--display); letter-spacing: .12em; cursor: pointer; }
+.final-secret:hover { border-color: var(--violet); background: rgba(183,162,255,.16); }
+.secret-cleared-note { justify-self: center; margin: 0; color: var(--mint); font: 800 7px var(--display); letter-spacing: .13em; text-align: center; }
+.secret-cinema-banner { display: grid; justify-items: center; gap: 3px; width: min(640px,100%); padding: 7px 12px; border: 1px solid rgba(183,162,255,.25); background: linear-gradient(90deg,rgba(183,162,255,.08),rgba(157,241,223,.07)); text-align: center; animation: reward-in .55s ease both; }
+.secret-cinema-banner span { color: var(--violet); font: 800 6px var(--display); letter-spacing: .17em; }
+.secret-cinema-banner p { margin: 0; color: #e5dfef; font: 500 10px/1.35 var(--body); }
+.letter-scene.has-secret-cinematic { grid-template-rows: auto auto minmax(0,1fr) auto auto auto; gap: 6px; }
+.has-secret-cinematic .letter-card { min-height: 0; }
+.final-replay { border-color: rgba(157,241,223,.25); background: rgba(157,241,223,.045); color: #a9cfc4; }
+
+@media (max-width: 900px) {
+  .dialogue-dock { grid-template-columns: 155px minmax(0,1fr) auto; }
+  .portrait-stage { height: 91px; }
+  .agent-portrait { width: 83px; height: 87px; flex-basis: 83px; }
+  .agent-portrait--chamber { margin-left: -12px; }
+}
+@media (max-width: 700px) {
+  .dialogue-dock { grid-template-columns: 98px minmax(0,1fr) 32px; gap: 6px; min-height: calc(115px + var(--safe-bottom)); padding: 9px 10px calc(12px + var(--safe-bottom)); }
+  .portrait-stage { width: 98px; min-width: 0; height: 67px; }
+  .portrait-halo { inset: 17% 2% 2%; }
+  .agent-portrait { width: 52px; height: 62px; flex-basis: 52px; }
+  .agent-portrait--chamber { margin-left: -6px; }
+  .dialogue-content { align-self: center; }
+  .dialogue-meta { gap: 5px; flex-wrap: wrap; margin-bottom: 3px; }
+  .speaker-name { font-size: 6px; }
+  .speaker-tag { font-size: 5px; }
+  .dialogue-line { min-height: 36px; font-size: 9px; line-height: 1.38; }
+  .dialogue-next { width: 31px; min-height: 32px; padding: 0; }
+  .art-credit { display: none; }
+  .puzzle-choices { gap: 5px; }
+  .puzzle-choice { min-height: 62px; padding: 5px 3px; }
+  .puzzle-choice-icon { width: 28px; height: 28px; font-size: 15px; }
+  .puzzle-choice strong { font-size: 6px; }
+  .puzzle-choice small { font-size: 5px; }
+  .puzzle-brief h3 { font-size: 11px; }
+  .puzzle-brief p,.signal-order-brief p { font-size: 8px; }
+  .ordered-puzzle { gap: 7px; }
+  .signal-order-brief { padding: 6px 8px; }
+  .signal-map { height: clamp(126px,22vh,176px); }
+  .signal-beacon { width: 38px; height: 38px; }
+  .found-clip video { max-height: 18vh; }
+  .packet-actions { gap: 4px; }
+  .packet-next,.packet-watch-next { font-size: 5px; }
+  .wish-stars { gap: 5px; }
+  .wish-star { height: 37px; }
+  .secret-cinema-banner { padding: 5px 8px; }
+  .secret-cinema-banner p { font-size: 8px; }
+}
+@media (max-width: 390px) {
+  .hud-top { padding-inline: 10px; }
+  .hud-actions { gap: 3px; }
+  .hud-button { width: 26px; height: 26px; }
+  .mission-progress { font-size: 6px; }
+  .progress-pips { gap: 2px; }
+  .progress-pip { width: 6px; }
+}
+@media (max-height: 560px) and (orientation: landscape) {
+  .hud-top { height: calc(46px + var(--safe-top)); }
+  .scene-root { inset: calc(46px + var(--safe-top)) 0 calc(82px + var(--safe-bottom)); padding: 3px 14px; }
+  .scene--mission { display: grid; grid-template-columns: minmax(0,1fr); grid-template-rows: minmax(0,1fr); }
+  .mission-copy-panel,.board-coordinate { display: none; }
+  .board-wrap { align-self: center; min-height: 0; max-height: 100%; }
+  .game-board { width: min(100%,680px); }
+  .board-topline { min-height: 26px; padding: 5px 9px; }
+  .board-body { padding: 8px 12px; }
+  .board-footer { min-height: 21px; padding: 4px 9px; }
+  .ordered-puzzle,.tactical-game { gap: 6px; }
+  .puzzle-brief { gap: 3px; }
+  .puzzle-brief h3 { font-size: 12px; }
+  .puzzle-brief p { font-size: 8px; }
+  .puzzle-choice { min-height: 48px; }
+  .puzzle-choice-icon { width: 25px; height: 25px; }
+  .sequence-key { min-height: 44px; }
+  .dialogue-dock { grid-template-columns: 95px minmax(0,1fr) 32px; min-height: calc(79px + var(--safe-bottom)); padding: 5px 9px calc(7px + var(--safe-bottom)); }
+  .portrait-stage { height: 54px; }
+  .agent-portrait { width: 46px; height: 52px; flex-basis: 46px; }
+  .dialogue-line { min-height: 24px; font-size: 8px; line-height: 1.35; }
+  .dialogue-meta { margin-bottom: 2px; }
+  .speaker-name { font-size: 5px; }
+  .speaker-tag { font-size: 4px; }
+  .art-credit { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .portrait-halo,.outcome-reward,.secret-cinema-banner { animation: none !important; transition: none !important; }
+}
+
 /* V4 · recuerdos encontrados dentro de la partida */
 .sound-toggle { color: var(--mint); }
 .sound-toggle.is-muted { color: #7f8999; opacity: .68; }
