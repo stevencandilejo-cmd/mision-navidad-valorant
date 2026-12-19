@@ -243,6 +243,7 @@
     currentSceneMode = "intro";
     hideDialogue();
     const percent = completed.size / chapters.length;
+    const campaignComplete = chapters.every((chapter) => completed.has(chapter.id));
     sceneRoot.innerHTML = `
       <section class="scene scene--intro" id="inicio" aria-label="Inicio de la aventura">
         <div class="intro-copy">
@@ -250,7 +251,7 @@
           <h1 class="intro-title">EY,<br><span>RADIANITA.</span></h1>
           <div class="intro-briefing"><div class="briefing-head"><span>MENSAJE DE TU DÚO</span><b>♥ RECIBIDO</b></div><p class="intro-deck">${escapeHtml(content.introLine || "Te preparé esta misión con cariño. Ponte cómoda y disfruta, agente.")}</p></div>
           <div class="intro-meta"><span><b>01</b> 7 MISIONES EN DÚO</span><span><b>02</b> RECUERDOS, ARTE Y RETOS</span><span><b>03</b> CARTA + MISIÓN SECRETA</span></div>
-          <div class="intro-actions"><button class="launch-button" id="startMission" type="button"><span>${percent ? "SEGUIR LA MISIÓN" : "ENTRAR A LA MISIÓN"}</span><b aria-hidden="true">↗</b></button></div>
+          <div class="intro-actions"><button class="launch-button" id="startMission" type="button"><span>${campaignComplete ? "JUGAR OTRA VEZ" : percent ? "SEGUIR LA MISIÓN" : "ENTRAR A LA MISIÓN"}</span><b aria-hidden="true">↗</b></button></div>
           <p class="intro-foot"><span>MISUMI · CHAMBER · ORO 2</span><span>TODO LO QUE VAS A VER ESTÁ DENTRO DEL JUEGO ♡</span></p>
         </div>
         <div class="intro-constellation" aria-hidden="true">
@@ -303,6 +304,12 @@
   }
   function startMission() {
     armAudio().then(() => playSfx("launch")).catch(() => {});
+    if (chapters.every((chapter) => completed.has(chapter.id))) {
+      completed.clear();
+      saveProgress();
+      updateProgress();
+      memoryDeal = null;
+    }
     const first = nextUnfinishedIndex(0);
     runTransition("CARGANDO RECUERDOS", () => {
       if (first === -1) showFinal();
@@ -1007,7 +1014,7 @@
     const recipient = escapeHtml(content.recipient || "Agente especial");
     const title = escapeHtml(content.letterTitle || "Feliz Navidad");
     const sender = escapeHtml(content.sender || "Tu compañero de dúo");
-    sceneRoot.innerHTML = `<section class="scene scene--final" aria-label="Carta de Navidad"><div class="letter-scene"><div class="letter-snow-glow" aria-hidden="true">✧</div><p class="letter-overline">MENSAJE DESCIFRADO <i>·</i> SOLO PARA TI</p><article class="letter-card" id="letterCard" role="button" tabindex="0" aria-pressed="false" aria-label="Abrir la carta de Navidad"><div class="letter-card-inner"><div class="letter-face letter-front"><img src="assets/art/portada-carta.png" alt="Dibujo en blanco y negro de Fade y Chamber abrazándose, portada de la carta"><span class="letter-front-shade" aria-hidden="true"></span><span class="letter-front-label"><small>UNA CARTA · UN DESEO</small><b>Para ti, Radianita</b></span><span class="letter-front-seal" aria-hidden="true">♡</span></div><div class="letter-face letter-back"><div class="letter-back-scroll"><p class="eyebrow"><i></i> MENSAJE DESCIFRADO <em>·</em> SOLO PARA TI</p><h1 class="letter-title">${title},<br><span>${recipient}.</span></h1><div class="final-message">${paragraphs.map((paragraph) => '<p>' + escapeHtml(paragraph) + '</p>').join("")}</div><div class="final-signature"><span>Con mucho cariño,</span><strong>${sender}</strong></div><span class="letter-back-mark">✧</span></div></div></div></article><p class="letter-hint" id="letterHint">TOCA LA PORTADA PARA ABRIR LA CARTA</p>${completed.has("secret") ? '<p class="secret-cleared-note">✦ BÓVEDA SECRETA ABIERTA · FINAL BONUS CONSEGUIDO</p>' : '<button class="final-secret" id="startSecret" type="button">✦ &nbsp; DESCUBRIR MISIÓN SECRETA</button>'}<button class="final-replay" id="replayMission" type="button">↺ &nbsp; VOLVER AL INICIO · CONSERVAR ESTRELLAS</button></div></section>`;
+    sceneRoot.innerHTML = `<section class="scene scene--final" aria-label="Carta de Navidad"><div class="letter-scene"><div class="letter-snow-glow" aria-hidden="true">✧</div><p class="letter-overline">MENSAJE DESCIFRADO <i>·</i> SOLO PARA TI</p><article class="letter-card" id="letterCard" role="button" tabindex="0" aria-pressed="false" aria-label="Abrir la carta de Navidad"><div class="letter-card-inner"><div class="letter-face letter-front"><img src="assets/art/portada-carta.png" alt="Dibujo en blanco y negro de Fade y Chamber abrazándose, portada de la carta"><span class="letter-front-shade" aria-hidden="true"></span><span class="letter-front-label"><small>UNA CARTA · UN DESEO</small><b>Para ti, Radianita</b></span><span class="letter-front-seal" aria-hidden="true">♡</span></div><div class="letter-face letter-back"><div class="letter-back-scroll"><p class="eyebrow"><i></i> MENSAJE DESCIFRADO <em>·</em> SOLO PARA TI</p><h1 class="letter-title">${title},<br><span>${recipient}.</span></h1><div class="final-message">${paragraphs.map((paragraph) => '<p>' + escapeHtml(paragraph) + '</p>').join("")}</div><div class="final-signature"><span>Con mucho cariño,</span><strong>${sender}</strong></div><span class="letter-back-mark">✧</span></div></div></div></article><p class="letter-hint" id="letterHint">TOCA LA PORTADA PARA ABRIR LA CARTA</p>${completed.has("secret") ? '<p class="secret-cleared-note">✦ BÓVEDA SECRETA ABIERTA · FINAL BONUS CONSEGUIDO</p>' : '<button class="final-secret" id="startSecret" type="button">✦ &nbsp; DESCUBRIR MISIÓN SECRETA</button>'}<button class="final-replay" id="replayMission" type="button">↻ &nbsp; JUGAR OTRA VEZ · REINICIAR ESTRELLAS</button></div></section>`;
     if (completed.has("secret")) {
       document.querySelector(".letter-scene")?.classList.add("has-secret-cinematic");
       const bonus = document.createElement("div");
@@ -1031,7 +1038,13 @@
       if (event.key === "Enter" || event.key === " ") { event.preventDefault(); flipLetter(); }
     });
     document.getElementById("startSecret")?.addEventListener("click", () => runTransition("ABRIENDO LA BÓVEDA BONUS", () => renderChapter(chapters.findIndex((chapter) => chapter.id === "secret")), 1100));
-    document.getElementById("replayMission").addEventListener("click", () => runTransition("VOLVIENDO AL PUNTO DE PARTIDA", renderIntro, 850));
+    document.getElementById("replayMission").addEventListener("click", () => runTransition("PREPARANDO UNA NUEVA PARTIDA", () => {
+      completed.clear();
+      saveProgress();
+      updateProgress();
+      memoryDeal = null;
+      renderChapter(0);
+    }, 1100));
     dialogueQueue = [["fade", "Que este pequeño viaje te acompañe con una sonrisa, cuando quieras volver."], ["chamber", completed.has("secret") ? "Y además abriste la bóveda secreta. Me la pasé demasiado bien armando esto contigo, Radianita." : "Feliz Navidad, Radianita. Si te quedaste con ganas de otra ronda, hay una bóveda secreta escondida por aquí jaja."]];
     setMessage("chamber", completed.has("secret") ? "Siete misiones, una bóveda secreta y un montón de recuerdos. Me encantó jugar esta aventura contigo." : "Siete misiones y una carta para ti. Y si todavía quieres jugar, dejé un reto secreto esperándote jaja.");
     updateDialogueButton();
