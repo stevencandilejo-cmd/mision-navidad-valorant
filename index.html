@@ -9,9 +9,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Oxanium:wght@400;500;600;700;800&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="cinema.css?v=c6ee3d8">
-  <script src="content.js?v=c6ee3d8" defer></script>
-  <script src="game.js?v=c6ee3d8" defer></script>
+  <link rel="stylesheet" href="cinema.css?v=polar-cinema-20261218">
+  <script src="content.js?v=polar-cinema-20261218" defer></script>
+  <script src="game.js?v=polar-cinema-20261218" defer></script>
 </head>
 <body>
   <div class="game-shell" id="gameShell">
@@ -30,6 +30,8 @@
       <div class="hud-center"><span class="status-led"></span><span id="hudStatus">SEÑAL ESTABLE</span><span class="hud-divider"></span><span id="hudChapter">INVIERNO · 2026</span></div>
       <div class="hud-actions">
         <div class="mission-progress" aria-label="Progreso de misión"><span id="progressLabel">00 / 07</span><div class="progress-pips" id="progressPips"></div></div>
+        <button class="hud-button hud-map-button" id="mapToggle" type="button" aria-label="Abrir mapa de misiones" aria-haspopup="dialog"><span aria-hidden="true">⌖</span></button>
+        <button class="hud-button" id="voiceToggle" type="button" aria-label="Activar voces del dúo" aria-pressed="false"><span aria-hidden="true">◉</span></button>
         <button class="hud-button" id="musicToggle" type="button" aria-label="Activar música" aria-pressed="false"><span aria-hidden="true">♫</span><i class="music-bars" aria-hidden="true"><b></b><b></b><b></b><b></b></i></button>
         <button class="hud-button sound-toggle" id="effectsToggle" type="button" aria-label="Apagar efectos de sonido" aria-pressed="true"><span aria-hidden="true">◖))</span></button>
         <button class="hud-button" id="snowToggle" type="button" aria-label="Apagar nieve" aria-pressed="true"><span aria-hidden="true">❄</span></button>
@@ -60,7 +62,8 @@
         <h2>PREPARANDO LA PARTIDA</h2>
         <div class="transition-track"><span id="transitionFill"></span></div>
         <div class="transition-data"><small id="transitionPercent">00%</small><small>CANAL DE DÚO · EN LÍNEA</small></div>
-        <p class="transition-whisper">Tranqui, ya casi… ✦</p>
+        <p class="transition-whisper" id="transitionWhisper">Misumi: ¿Radianita, me copias? Ya abrí el mapa polar. ✦</p>
+        <button class="cinema-skip" id="transitionSkip" type="button">SALTAR CINEMÁTICA <span aria-hidden="true">↗</span></button>
       </div>
     </div>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>

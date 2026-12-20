@@ -7,7 +7,7 @@
   const storageKey = "estrella-polar-progress-v3";
   const patternStorageKey = "estrella-polar-pattern-history-v1";
   const outcomeStorageKey = "estrella-polar-outcome-history-v1";
-  const settings = { snow: "estrella-polar-snow-v1", effects: "estrella-polar-effects-v1" };
+  const settings = { snow: "estrella-polar-snow-v1", effects: "estrella-polar-effects-v1", voices: "estrella-polar-voices-v1" };
   const agentNames = Object.assign({ chamber: "Misumi · Chamber", fade: "Radianita · Fade" }, content.playerNames || {});
   function photoReward(index, title, voice) { const item = (content.photos || [])[index] || {}; return { kind: "image", src: item.src, alt: item.alt, title, voice }; }
   function videoReward(index, title, voice) { const item = (content.clips || [])[index] || {}; return { kind: "video", src: item.src, alt: title, title, voice }; }
@@ -45,8 +45,15 @@
   let audioContext = null;
   let audioDelay = null;
   let audioEchoGain = null;
+  let musicGain = null;
   let musicTimer = 0;
   let noteCursor = 0;
+  let musicTheme = "intro";
+  let voiceEnabled = false;
+  let transitionDone = null;
+  let transitionFrame = 0;
+  let transitionTimer = 0;
+  let speechToken = 0;
   let currentSceneMode = "intro";
   let memoryDeal = null;
   let artResizeHandler = null;
@@ -170,6 +177,64 @@
     speakerName.textContent = speakerLabel(speaker);
     document.getElementById("speakerTag").textContent = speaker === "fade" ? "RADIANITA EN EL CANAL · FADE" : "MISUMI EN EL CANAL · CHAMBER";
     typeMessage(text);
+    speakLine(speaker, text);
+  }
+  function availableSpeechVoices() {
+    if (!("speechSynthesis" in window)) return [];
+    return window.speechSynthesis.getVoices().filter((voice) => /^es([_-]|$)/i.test(voice.lang || ""));
+  }
+  function voiceForSpeaker(speaker) {
+    const voices = availableSpeechVoices();
+    if (!voices.length) return null;
+    const chamber = speaker === "chamber";
+    const preferred = chamber ? [/es[-_]mx/i, /es[-_]419/i, /male|hombre|diego|jorge|pablo|miguel/i] : [/es[-_]es/i, /es[-_]co/i, /female|mujer|monica|laura|lucia|helena/i];
+    for (const pattern of preferred) {
+      const found = voices.find((voice) => pattern.test(voice.lang + " " + voice.name));
+      if (found) return found;
+    }
+    return voices[chamber ? 0 : Math.min(1, voices.length - 1)];
+  }
+  function speakLine(speaker, text) {
+    if (!voiceEnabled || !text || !("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) return;
+    const token = ++speechToken;
+    window.speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(String(text));
+    const voice = voiceForSpeaker(speaker);
+    if (voice) { utterance.voice = voice; utterance.lang = voice.lang; }
+    else utterance.lang = "es-MX";
+    utterance.rate = speaker === "fade" ? 1.04 : .96;
+    utterance.pitch = speaker === "fade" ? 1.13 : .86;
+    utterance.volume = .88;
+    utterance.onerror = () => { if (token === speechToken) toastMessage("La voz no está disponible aquí; los subtítulos siguen activos."); };
+    try { window.speechSynthesis.speak(utterance); } catch (error) { /* Los subtítulos siguen siendo el canal principal. */ }
+  }
+  function toggleVoice() {
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+      voiceEnabled = false;
+      updateVoiceButton();
+      toastMessage("Este navegador no ofrece voces; la aventura sigue con subtítulos.");
+      return;
+    }
+    voiceEnabled = !voiceEnabled;
+    try { localStorage.setItem(settings.voices, voiceEnabled ? "on" : "off"); } catch (error) { /* La preferencia sigue activa durante esta visita. */ }
+    updateVoiceButton();
+    if (!voiceEnabled) {
+      speechToken += 1;
+      window.speechSynthesis.cancel();
+      toastMessage("Voces apagadas; los subtítulos continúan.");
+      return;
+    }
+    const currentText = lineElement.textContent.trim();
+    if (currentText) speakLine(dialogueDock.dataset.speaker || "chamber", currentText);
+    else speakLine("chamber", "Radianita, ya estoy en el canal. Lista para nuestra aventura.");
+    toastMessage(availableSpeechVoices().length > 1 ? "Canal de voces activado · Misumi y Radianita." : "Voces activadas · el timbre depende de este dispositivo.");
+  }
+  function updateVoiceButton() {
+    const button = document.getElementById("voiceToggle");
+    if (!button) return;
+    button.setAttribute("aria-pressed", String(voiceEnabled));
+    button.setAttribute("aria-label", voiceEnabled ? "Apagar voces del dúo" : "Activar voces del dúo");
+    button.classList.toggle("is-muted", !voiceEnabled);
   }
   function setupConversation(lines) {
     dialogueQueue = lines.slice(1);
@@ -259,7 +324,7 @@
     currentSceneMode = "intro";
     hideDialogue();
     const percent = completed.size / chapters.length;
-    const campaignComplete = chapters.every((chapter) => completed.has(chapter.id));
+    const campaignComplete = chapters.slice(0, MAIN_CHAPTER_COUNT).every((chapter) => completed.has(chapter.id));
     sceneRoot.innerHTML = `
       <section class="scene scene--intro" id="inicio" aria-label="Inicio de la aventura">
         <div class="intro-copy">
@@ -267,7 +332,7 @@
           <h1 class="intro-title">EY,<br><span>RADIANITA.</span></h1>
           <div class="intro-briefing"><div class="briefing-head"><span>MENSAJE DE TU DÚO</span><b>♥ RECIBIDO</b></div><p class="intro-deck">${escapeHtml(content.introLine || "Te preparé esta misión con cariño. Ponte cómoda y disfruta, agente.")}</p></div>
           <div class="intro-meta"><span><b>01</b> 7 MISIONES EN DÚO</span><span><b>02</b> RECUERDOS, ARTE Y RETOS</span><span><b>03</b> CARTA + MISIÓN SECRETA</span></div>
-          <div class="intro-actions"><button class="launch-button" id="startMission" type="button"><span>${campaignComplete ? "JUGAR OTRA VEZ" : percent ? "SEGUIR LA MISIÓN" : "ENTRAR A LA MISIÓN"}</span><b aria-hidden="true">↗</b></button></div>
+          <div class="intro-actions"><button class="launch-button" id="startMission" type="button"><span>${campaignComplete ? "ABRIR MAPA DE MISIONES" : percent ? "SEGUIR LA MISIÓN" : "ENTRAR A LA MISIÓN"}</span><b aria-hidden="true">↗</b></button></div>
           <p class="intro-foot"><span>MISUMI · CHAMBER · ORO 2</span><span>TODO LO QUE VAS A VER ESTÁ DENTRO DEL JUEGO ♡</span></p>
         </div>
         <div class="intro-constellation" aria-hidden="true">
@@ -280,13 +345,60 @@
           <span class="intro-coordinate intro-coordinate--a">38° 15' · DÚO</span><span class="intro-coordinate intro-coordinate--b">SEÑAL 01 / 07</span>
         </div>
       </section>`;
-    document.getElementById("startMission").addEventListener("click", startMission);
+    document.getElementById("startMission").addEventListener("click", campaignComplete ? openMissionMap : startMission);
     document.getElementById("hudStatus").textContent = "SEÑAL ESTABLE";
     document.getElementById("hudChapter").textContent = "INVIERNO · 2026";
+    setMusicTheme("intro");
   }
   function showIntro() { renderIntro(); }
 
+  function missionUnlocked(index) {
+    if (completed.has(chapters[index].id)) return true;
+    if (chapters[index].optional) return chapters.slice(0, MAIN_CHAPTER_COUNT).every((chapter) => completed.has(chapter.id));
+    return index === 0 || chapters.slice(0, index).every((chapter) => completed.has(chapter.id));
+  }
+  function closeMissionMap() {
+    const overlay = document.getElementById("missionMapOverlay");
+    if (overlay) overlay.remove();
+    document.getElementById("mapToggle")?.focus();
+  }
+  function openMissionMap() {
+    document.getElementById("missionMapOverlay")?.remove();
+    const overlay = document.createElement("section");
+    overlay.id = "missionMapOverlay";
+    overlay.className = "mission-map-overlay";
+    overlay.setAttribute("role", "dialog");
+    overlay.setAttribute("aria-modal", "true");
+    overlay.setAttribute("aria-labelledby", "missionMapTitle");
+    overlay.innerHTML = `<div class="mission-map-backdrop" aria-hidden="true"></div><div class="mission-map-card"><div class="mission-map-top"><div><p>CANAL DE DÚO · RUTA POLAR</p><h2 id="missionMapTitle">El mapa de la misión</h2><span>Las estrellas ganadas se quedan contigo. Elige un destino y volvemos a jugarlo.</span></div><button class="mission-map-close" type="button" aria-label="Cerrar mapa">×</button></div><div class="mission-map-route" role="list">${chapters.map((chapter, index) => {
+      const unlocked = missionUnlocked(index);
+      const cleared = completed.has(chapter.id);
+      const state = cleared ? "Completada · volver a jugar" : unlocked ? "Disponible" : "Bloqueada";
+      const glyph = cleared ? "✦" : chapter.optional ? "☾" : String(index + 1).padStart(2, "0");
+      return `<button class="mission-map-node ${cleared ? "is-cleared" : ""} ${unlocked ? "is-unlocked" : "is-locked"} ${chapter.optional ? "is-secret" : ""}" type="button" data-map-index="${index}" ${unlocked ? "" : "disabled"} aria-label="${escapeHtml(chapter.title)} · ${state}"><span class="mission-map-glyph">${glyph}</span><span class="mission-map-node-copy"><small>${chapter.optional ? "BONUS · OPCIONAL" : "MISIÓN " + chapter.number + " / 07"}</small><strong>${escapeHtml(chapter.title)}</strong><em>${state}</em></span><i aria-hidden="true">${unlocked ? "↗" : "⌑"}</i></button>`;
+    }).join("")}</div><div class="mission-map-foot"><span><i class="map-legend-dot is-done"></i> ESTRELLA REUNIDA</span><span><i class="map-legend-dot"></i> RUTA DISPONIBLE</span><b>${String(completed.size).padStart(2, "0")} / 08 ARCHIVOS</b></div></div>`;
+    document.getElementById("gameShell").appendChild(overlay);
+    overlay.querySelector(".mission-map-close").addEventListener("click", closeMissionMap);
+    overlay.addEventListener("click", (event) => { if (event.target === overlay || event.target.classList.contains("mission-map-backdrop")) closeMissionMap(); });
+    overlay.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") { closeMissionMap(); return; }
+      if (event.key !== "Tab") return;
+      const focusable = Array.from(overlay.querySelectorAll("button:not(:disabled)"));
+      if (!focusable.length) return;
+      const first = focusable[0], last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+    });
+    overlay.querySelectorAll("[data-map-index]:not(:disabled)").forEach((button) => button.addEventListener("click", () => {
+      const index = Number(button.dataset.mapIndex);
+      closeMissionMap();
+      runTransition("SINCRONIZANDO · " + chapters[index].title.toUpperCase(), () => renderChapter(index), 820);
+    }));
+    overlay.querySelector(".mission-map-close").focus();
+  }
+
   function runTransition(label, callback, duration) {
+    if (transitionDone) transitionDone();
     playSfx("warp");
     const shell = document.getElementById("gameShell");
     shell.classList.add("is-transitioning");
@@ -297,20 +409,29 @@
     transitionPercent.textContent = "00%";
     const total = duration || 1050;
     const start = performance.now();
+    let settled = false;
+    const finish = () => {
+      if (settled) return;
+      settled = true;
+      window.cancelAnimationFrame(transitionFrame);
+      window.clearTimeout(transitionTimer);
+      transitionDone = null;
+      callback();
+      transition.classList.remove("is-active");
+      transition.setAttribute("aria-hidden", "true");
+      shell.classList.remove("is-transitioning");
+    };
+    transitionDone = finish;
     function tick(now) {
+      if (settled) return;
       const progress = Math.min(1, (now - start) / total);
       const ease = 1 - Math.pow(1 - progress, 2.2);
       transitionFill.style.width = Math.round(ease * 100) + "%";
       transitionPercent.textContent = String(Math.round(ease * 100)).padStart(2, "0") + "%";
-      if (progress < 1) requestAnimationFrame(tick);
-      else window.setTimeout(() => {
-        callback();
-        transition.classList.remove("is-active");
-        transition.setAttribute("aria-hidden", "true");
-        shell.classList.remove("is-transitioning");
-      }, 180);
+      if (progress < 1) transitionFrame = requestAnimationFrame(tick);
+      else transitionTimer = window.setTimeout(finish, 180);
     }
-    requestAnimationFrame(tick);
+    transitionFrame = requestAnimationFrame(tick);
   }
   function nextUnfinishedIndex(fromIndex) {
     const start = Math.max(0, Math.min(MAIN_CHAPTER_COUNT - 1, fromIndex || 0));
@@ -320,14 +441,8 @@
   }
   function startMission() {
     armAudio().then(() => playSfx("launch")).catch(() => {});
-    if (chapters.every((chapter) => completed.has(chapter.id))) {
-      completed.clear();
-      saveProgress();
-      updateProgress();
-      memoryDeal = null;
-    }
     const first = nextUnfinishedIndex(0);
-    runTransition("CARGANDO RECUERDOS", () => {
+    runTransition("LLAMADA DE RADIO · MAPA POLAR", () => {
       if (first === -1) showFinal();
       else renderChapter(first);
     }, 1250);
@@ -346,9 +461,10 @@
   function renderChapter(index) {
     if (artResizeHandler) { window.removeEventListener("resize", artResizeHandler); artResizeHandler = null; }
     currentChapter = index;
-    chapterReady = completed.has(chapters[index].id);
+    chapterReady = false;
     currentSceneMode = "chapter";
     const chapter = chapters[index];
+    setMusicTheme(chapter.optional ? "secret" : "explore");
     showDialogue();
     document.getElementById("hudStatus").textContent = "CANAL DE DÚO · ABIERTO";
     const missionLabel = chapter.optional ? "RETO SECRETO" : "MISIÓN " + chapter.number + " · 07";
@@ -356,12 +472,8 @@
     const body = `<div class="scene-number"><b>${chapter.number}</b><i></i> ${chapter.optional ? "BONUS" : "MISIÓN " + chapter.number} <em>/</em> ${chapter.optional ? "✦" : "07"}</div><h1 class="scene-title">${chapter.title}<br><span>${chapter.highlight}</span></h1><p class="scene-description">${chapter.desc}</p><div class="objective-line"><b>✦</b><span>OBJETIVO</span><strong>${chapter.goal}</strong></div><div class="mission-loadout"><span><i>♧</i> RADIANITA <b>PLATA 3</b></span><span><i>◈</i> MISUMI <b>ORO 2</b></span></div><div class="mission-route"><span>RUTA DE LA MISIÓN · ✦ BONUS</span><div>${chapters.map((item, routeIndex) => `<i class="${completed.has(item.id) ? "is-cleared" : routeIndex === index ? "is-current" : ""}${item.optional ? " is-secret" : ""}" title="${item.optional ? "Misión secreta" : "Misión " + item.number}"></i>`).join("")}</div></div>`;
     sceneRoot.innerHTML = `<section class="scene scene--mission" data-mission="${chapter.type}" style="--scene-glow:${chapter.color}" aria-label="${chapter.optional ? "Reto secreto" : "Misión " + chapter.number}"><div class="mission-copy-panel"><div class="scene-copy">${body}</div></div><div class="board-wrap"><div class="board-coordinate board-coordinate--one">ROUND ${chapter.number} <i>·</i> CO-OP</div><div class="board-coordinate board-coordinate--two">POLAR SITE <i>●</i> ONLINE</div><div id="boardMount"></div></div><div class="mission-crosshair" aria-hidden="true"><i></i><b></b><em></em></div></section>`;
     renderMiniGame(chapter);
-    if (chapterReady) {
-      finishChapter(true);
-    } else {
-      setupConversation(chapter.lines);
-      updateDialogueButton();
-    }
+    setupConversation(completed.has(chapter.id) ? [["chamber", "Esta estrella ya la habíamos ganado, pero yo feliz de volver a jugarla contigo. A ver si hoy hacemos otro clutch jaja."], ["fade", "El recuerdo sigue desbloqueado. Vamos a recorrer la misión de nuevo; no se borra ningún avance."]] : chapter.lines);
+    updateDialogueButton();
   }
   function renderMiniGame(chapter) {
     if (chapter.type === "search") renderSearchGame(chapter);
@@ -525,6 +637,7 @@
     }));
   }
   function renderChoiceChallenge(chapter, config) {
+    setMusicTheme("challenge");
     const questions = config.questions || [];
     const order = freshPattern(chapter.id + "-choice-order", questions.map((_, index) => index));
     let round = 0, errors = 0, locked = false;
@@ -534,7 +647,9 @@
       const optionOrder = freshPattern(chapter.id + "-options-" + question.prompt, question.options.map((option) => option.key));
       const options = optionOrder.map((key) => question.options.find((option) => option.key === key));
       const isTactical = config.mode === "tactical";
-      mountBoard(chapter, '<div class="choice-mission choice-mission--' + (isTactical ? "tactical" : "riddle") + '"><div class="choice-mission-head"><span>' + escapeHtml(config.kicker) + '</span><b>RONDA ' + String(round + 1).padStart(2, "0") + ' / ' + String(questions.length).padStart(2, "0") + '</b></div><div class="choice-scene"><i>' + escapeHtml(question.mark || (isTactical ? "◈" : "?")) + '</i><small>' + escapeHtml(question.label || (isTactical ? "SIMULACIÓN DE COMBATE" : "ACERTIJO DEL DÚO")) + '</small></div><h3 class="choice-question">' + escapeHtml(question.prompt) + '</h3><p class="choice-hint" id="choiceHint">' + escapeHtml(question.hint || "Piénsalo con calma. Yo sigo en el canal.") + '</p><div class="choice-options">' + options.map((option, index) => '<button class="answer-choice" type="button" data-answer="' + escapeHtml(option.key) + '"><span>' + String.fromCharCode(65 + index) + '</span><b>' + escapeHtml(option.text) + '</b><i>↗</i></button>').join("") + '</div><div class="choice-footer"><span id="choiceErrors">ERRORES ' + String(errors).padStart(2, "0") + ' / ' + String(maxErrors).padStart(2, "0") + '</span><span id="choiceProgress">' + escapeHtml(config.progressText || "TU DÚO SIGUE CONTIGO") + '</span></div></div><div class="board-status" id="boardStatus"><span>' + escapeHtml(isTactical ? "Decisión de equipo" : "Pista del canal") + '</span><strong>' + String(round).padStart(2, "0") + ' / ' + String(questions.length).padStart(2, "0") + '</strong></div>', config.footer || "LEE LA SITUACIÓN · ELIGE TU RESPUESTA");
+      const isFinal = config.mode === "final";
+      const challengeClass = isFinal ? "final" : isTactical ? "tactical" : "riddle";
+      mountBoard(chapter, '<div class="choice-mission choice-mission--' + challengeClass + '"><div class="choice-mission-head"><span>' + escapeHtml(config.kicker) + '</span><b>RONDA ' + String(round + 1).padStart(2, "0") + ' / ' + String(questions.length).padStart(2, "0") + '</b></div><div class="choice-scene"><i>' + escapeHtml(question.mark || (isTactical ? "◈" : "?")) + '</i><small>' + escapeHtml(question.label || (isTactical ? "SIMULACIÓN DE COMBATE" : "ACERTIJO DEL DÚO")) + '</small></div><h3 class="choice-question">' + escapeHtml(question.prompt) + '</h3><p class="choice-hint" id="choiceHint">' + escapeHtml(question.hint || "Piénsalo con calma. Yo sigo en el canal.") + '</p><div class="choice-options">' + options.map((option, index) => '<button class="answer-choice" type="button" data-answer="' + escapeHtml(option.key) + '"><span>' + String.fromCharCode(65 + index) + '</span><b>' + escapeHtml(option.text) + '</b><i>↗</i></button>').join("") + '</div><div class="choice-footer"><span id="choiceErrors">ERRORES ' + String(errors).padStart(2, "0") + ' / ' + String(maxErrors).padStart(2, "0") + '</span><span id="choiceProgress">' + escapeHtml(config.progressText || "TU DÚO SIGUE CONTIGO") + '</span></div></div><div class="board-status" id="boardStatus"><span>' + escapeHtml(isFinal ? "Núcleo aurora" : isTactical ? "Decisión de equipo" : "Pista del canal") + '</span><strong>' + String(round).padStart(2, "0") + ' / ' + String(questions.length).padStart(2, "0") + '</strong></div>', config.footer || "LEE LA SITUACIÓN · ELIGE TU RESPUESTA");
       locked = false;
       document.querySelectorAll(".answer-choice").forEach((button) => button.addEventListener("click", () => {
         if (locked || button.disabled) return;
@@ -632,6 +747,7 @@
   function showOutcome(result) {
     document.getElementById("outcomeScreen")?.remove();
     const victory = result === "victory";
+    setMusicTheme(victory ? "victory" : "defeat");
     const shell = document.getElementById("gameShell");
     shell.dataset.round = result;
     const flash = document.getElementById("cinematicFlash");
@@ -639,6 +755,7 @@
     window.setTimeout(() => flash.classList.remove("is-active", "is-victory", "is-defeat"), 620);
     const chapter = chapters[currentChapter] || {};
     const quote = nextOutcomeLine(chapter.id, result);
+    speakLine("chamber", quote);
     const reward = chapter.reward || {};
     const rewardMedia = victory && Array.isArray(reward.media) ? reward.media.filter((item) => item && item.src) : [];
     const mediaMarkup = rewardMedia.length ? `<div class="outcome-memory-grid" aria-label="Recuerdos desbloqueados">${rewardMedia.map((item, index) => `<article class="outcome-memory-card"><div class="outcome-memory-frame">${item.kind === "video" ? `<video src="${escapeHtml(item.src)}" controls playsinline preload="none" aria-label="${escapeHtml(item.title || "Recuerdo en video")}" data-reward-video="${index}"></video>` : `<button class="outcome-memory-image" type="button" data-reward-image="${index}" aria-label="Ampliar ${escapeHtml(item.title || "recuerdo")}"><img src="${escapeHtml(item.src)}" alt="${escapeHtml(item.alt || item.title || "Recuerdo desbloqueado")}" loading="lazy"><span aria-hidden="true">⌕</span></button>`}</div><div class="outcome-memory-copy"><small>${item.kind === "video" ? "RECUERDO EN MOVIMIENTO" : "RECUERDO GUARDADO"}</small><strong>${escapeHtml(item.title || "Un recuerdo contigo")}</strong><p>${escapeHtml(item.voice || "Un momento bonito que quería compartir contigo.")}</p></div></article>`).join("")}</div>` : "";
@@ -689,7 +806,7 @@
       screen.remove();
       delete shell.dataset.round;
       if (victory) {
-        if (currentChapter >= MAIN_CHAPTER_COUNT - 1) showFinal();
+        if (currentChapter >= MAIN_CHAPTER_COUNT - 1) runTransition("CINEMÁTICA FINAL · LA CARTA TE ESTÁ ESPERANDO", showFinal, 1550);
         else goToNextChapter();
       } else {
         memoryDeal = null;
@@ -1238,7 +1355,26 @@
         cat: "El jefe felino puso su sello; ahora sí se siente completo el squad.",
         wishes: "Esos deseos son para ti. Ojalá el año te traiga cada cosa bonita que elegiste.",
         duo: "Y aquí estamos nosotros. Ya quedó, agente: la carta es tuya."
-      }
+      },
+      onComplete: () => renderFinalEncounter(chapter)
+    });
+  }
+
+  function renderFinalEncounter(chapter) {
+    setMusicTheme("challenge");
+    setMessage("fade", "El mapa quedó armado. Ahora coordina búsqueda, rutas y memoria en una última jugada; yo te cubro desde el canal.");
+    renderChoiceChallenge(chapter, {
+      mode: "final",
+      kicker: "ENCUENTRO FINAL · NÚCLEO AURORA",
+      footer: "COMBINA LO APRENDIDO · SIN CRONÓMETRO",
+      progressText: "LA CARTA ESTÁ A UN CLUTCH DE DISTANCIA",
+      maxErrors: 2,
+      missLines: ["Uy, el núcleo nos hizo un amague. Tranqui, Radianita: leemos otra vez la pista y lo sacamos." , "Esta ronda se puso seria jaja. Si nos tira Derrota, volvemos a empezar este reto y ya; las otras estrellas ni se mueven."],
+      questions: [
+        { label: "RADAR + RUTA", mark: "⌖", prompt: "El radar marca una baliza junto a un relé, pero el pasillo directo está cerrado. ¿Qué haces primero?", hint: "Recuerda el orden: leer el sector, abrir una ruta segura y recién entonces activar el relé.", answer: "scan-route", success: "Primero mapa, luego movimiento. Esa cabeza de IGL tuya nos acaba de ahorrar una ronda jaja.", options: [{ key: "rush", text: "Correr directo al relé, aunque el pasillo esté cerrado." }, { key: "scan-route", text: "Confirmar el sector y rodear por el pasillo abierto." }, { key: "split", text: "Separarnos sin avisar y que el radar decida." }, { key: "ignore", text: "Ignorar la señal y buscar una salida al azar." }] },
+        { label: "MEMORIA DE EQUIPO", mark: "✧", prompt: "Dos balizas se encienden y el núcleo copia su secuencia. ¿Qué nos ayuda a no perdernos?", hint: "Las señales de la ruta se repiten en orden; una pista vista no significa que debas adivinar la siguiente.", answer: "repeat", success: "Exacto: observar, guardar el orden y repetirlo juntos. Me encanta cuando te pones en modo concentración.", options: [{ key: "repeat", text: "Mirar la secuencia completa y repetirla en el mismo orden." }, { key: "random", text: "Tocar las luces rápido para ganarle al núcleo." }, { key: "reverse", text: "Cambiar el orden porque seguro lo espera." }, { key: "forget", text: "Dejar que Misumi toque todo por ti." }] },
+        { label: "CLUTCH DE DÚO", mark: "♡", prompt: "El último relé se abre, el núcleo baja la guardia y queda una sola decisión. ¿Cómo cerramos la ronda?", hint: "La mejor jugada que aprendimos fue coordinar, cuidar el objetivo y confiar en tu compañera.", answer: "together", success: "¡Núcleo apagado! Sabía que tú podías con todo esto. Y sí, yo también me divertí un montón jugando contigo.", options: [{ key: "together", text: "Confirmar la ruta, cubrirnos y activar el núcleo juntos." }, { key: "solo", text: "Ir por la jugada individual sin avisar." }, { key: "leave", text: "Dejar el objetivo y salir corriendo." }, { key: "wait", text: "Esperar a que el núcleo se apague por su cuenta." }] }
+      ]
     });
   }
 
@@ -1271,6 +1407,7 @@
 
   function showFinal() {
     currentSceneMode = "final";
+    setMusicTheme("final");
     chapterReady = false;
     showDialogue();
     document.getElementById("hudStatus").textContent = "MISIÓN COMPLETADA · GRACIAS, DÚO";
@@ -1279,7 +1416,7 @@
     const recipient = escapeHtml(content.recipient || "Agente especial");
     const title = escapeHtml(content.letterTitle || "Feliz Navidad");
     const sender = escapeHtml(content.sender || "Tu compañero de dúo");
-    sceneRoot.innerHTML = `<section class="scene scene--final" aria-label="Carta de Navidad"><div class="letter-scene"><div class="letter-snow-glow" aria-hidden="true">✧</div><p class="letter-overline">MENSAJE DESCIFRADO <i>·</i> SOLO PARA TI</p><article class="letter-card" id="letterCard" role="button" tabindex="0" aria-pressed="false" aria-label="Abrir la carta de Navidad"><div class="letter-card-inner"><div class="letter-face letter-front"><img src="assets/art/portada-carta.png" alt="Dibujo en blanco y negro de Fade y Chamber abrazándose, portada de la carta"><span class="letter-front-shade" aria-hidden="true"></span><span class="letter-front-label"><small>UNA CARTA · UN DESEO</small><b>Para ti, Radianita</b></span><span class="letter-front-seal" aria-hidden="true">♡</span></div><div class="letter-face letter-back"><div class="letter-back-scroll"><p class="eyebrow"><i></i> MENSAJE DESCIFRADO <em>·</em> SOLO PARA TI</p><h1 class="letter-title">${title},<br><span>${recipient}.</span></h1><div class="final-message">${paragraphs.map((paragraph) => '<p>' + escapeHtml(paragraph) + '</p>').join("")}</div><div class="final-signature"><span>Con mucho cariño,</span><strong>${sender}</strong></div><span class="letter-back-mark">✧</span></div></div></div></article><p class="letter-hint" id="letterHint">TOCA LA PORTADA PARA ABRIR LA CARTA</p>${completed.has("secret") ? '<p class="secret-cleared-note">✦ BÓVEDA SECRETA ABIERTA · FINAL BONUS CONSEGUIDO</p>' : '<button class="final-secret" id="startSecret" type="button">✦ &nbsp; DESCUBRIR MISIÓN SECRETA</button>'}<button class="final-replay" id="replayMission" type="button">↻ &nbsp; JUGAR OTRA VEZ · REINICIAR ESTRELLAS</button></div></section>`;
+    sceneRoot.innerHTML = `<section class="scene scene--final" aria-label="Carta de Navidad"><div class="letter-scene"><div class="letter-snow-glow" aria-hidden="true">✧</div><p class="letter-overline">MENSAJE DESCIFRADO <i>·</i> SOLO PARA TI</p><article class="letter-card" id="letterCard" role="button" tabindex="0" aria-pressed="false" aria-label="Abrir la carta de Navidad"><div class="letter-card-inner"><div class="letter-face letter-front"><img src="assets/art/portada-carta.png" alt="Dibujo en blanco y negro de Fade y Chamber abrazándose, portada de la carta"><span class="letter-front-shade" aria-hidden="true"></span><span class="letter-front-label"><small>UNA CARTA · UN DESEO</small><b>Para ti, Radianita</b></span><span class="letter-front-seal" aria-hidden="true">♡</span></div><div class="letter-face letter-back"><div class="letter-back-scroll"><p class="eyebrow"><i></i> MENSAJE DESCIFRADO <em>·</em> SOLO PARA TI</p><h1 class="letter-title">${title},<br><span>${recipient}.</span></h1><div class="final-message">${paragraphs.map((paragraph) => '<p>' + escapeHtml(paragraph) + '</p>').join("")}</div><div class="final-signature"><span>Con mucho cariño,</span><strong>${sender}</strong></div><span class="letter-back-mark">✧</span></div></div></div></article><p class="letter-hint" id="letterHint">TOCA LA PORTADA PARA ABRIR LA CARTA</p>${completed.has("secret") ? '<p class="secret-cleared-note">✦ BÓVEDA SECRETA ABIERTA · FINAL BONUS CONSEGUIDO</p>' : '<button class="final-secret" id="startSecret" type="button">✦ &nbsp; DESCUBRIR MISIÓN SECRETA</button>'}<button class="final-replay" id="replayMission" type="button">⌖ &nbsp; ABRIR MAPA · REPETIR CUALQUIER MISIÓN</button></div></section>`;
     if (completed.has("secret")) {
       document.querySelector(".letter-scene")?.classList.add("has-secret-cinematic");
       const bonus = document.createElement("div");
@@ -1303,13 +1440,7 @@
       if (event.key === "Enter" || event.key === " ") { event.preventDefault(); flipLetter(); }
     });
     document.getElementById("startSecret")?.addEventListener("click", () => runTransition("ABRIENDO LA BÓVEDA BONUS", () => renderChapter(chapters.findIndex((chapter) => chapter.id === "secret")), 1100));
-    document.getElementById("replayMission").addEventListener("click", () => runTransition("PREPARANDO UNA NUEVA PARTIDA", () => {
-      completed.clear();
-      saveProgress();
-      updateProgress();
-      memoryDeal = null;
-      renderChapter(0);
-    }, 1100));
+    document.getElementById("replayMission").addEventListener("click", openMissionMap);
     dialogueQueue = [["fade", "Que este pequeño viaje te acompañe con una sonrisa, cuando quieras volver."], ["chamber", completed.has("secret") ? "Y además abriste la bóveda secreta. Me la pasé demasiado bien armando esto contigo, Radianita." : "Feliz Navidad, Radianita. Si te quedaste con ganas de otra ronda, hay una bóveda secreta escondida por aquí jaja."]];
     setMessage("chamber", completed.has("secret") ? "Siete misiones, una bóveda secreta y un montón de recuerdos. Me encantó jugar esta aventura contigo." : "Siete misiones y una carta para ti. Y si todavía quieres jugar, dejé un reto secreto esperándote jaja.");
     updateDialogueButton();
@@ -1323,7 +1454,15 @@
     button.setAttribute("aria-label", enabled ? "Encender nieve" : "Apagar nieve");
     try { localStorage.setItem(settings.snow, enabled ? "off" : "on"); } catch (error) { /* La vista sigue funcionando sin almacenamiento. */ }
   }
-  const notes = [659.25, 783.99, 987.77, 783.99, 698.46, 587.33, 523.25, 587.33];
+  const musicThemes = {
+    intro: { notes: [523.25, 659.25, 783.99, 880, 783.99, 659.25, 587.33, 523.25], beat: 560, wave: "sine", bass: .5, volume: .023 },
+    explore: { notes: [587.33, 698.46, 880, 1046.5, 880, 698.46, 659.25, 523.25], beat: 450, wave: "sine", bass: .5, volume: .022 },
+    challenge: { notes: [392, 523.25, 587.33, 698.46, 587.33, 523.25, 440, 349.23], beat: 390, wave: "triangle", bass: .5, volume: .019 },
+    victory: { notes: [523.25, 659.25, 783.99, 1046.5, 1174.66, 1046.5, 1318.51, 1567.98], beat: 360, wave: "sine", bass: .5, volume: .025 },
+    defeat: { notes: [349.23, 392, 440, 392, 349.23, 293.66, 329.63, 392], beat: 520, wave: "triangle", bass: .5, volume: .018 },
+    final: { notes: [523.25, 587.33, 698.46, 783.99, 698.46, 659.25, 587.33, 523.25], beat: 610, wave: "sine", bass: .5, volume: .018 },
+    secret: { notes: [392, 466.16, 587.33, 698.46, 587.33, 466.16, 415.3, 349.23], beat: 470, wave: "triangle", bass: .5, volume: .019 }
+  };
   const soundCues = {
     launch: [523.25, 659.25, 783.99], warp: [392, 523.25, 784], flip: [783.99], match: [659.25, 987.77],
     miss: [392, 349.23], ping: [987.77, 1318.51], reveal: [523.25, 783.99, 1046.5],
@@ -1342,6 +1481,12 @@
       audioEchoGain.gain.value = .09;
       audioDelay.connect(audioEchoGain);
       audioEchoGain.connect(audioContext.destination);
+    }
+    if (!musicGain) {
+      musicGain = audioContext.createGain();
+      musicGain.gain.value = .0001;
+      musicGain.connect(audioContext.destination);
+      musicGain.connect(audioDelay);
     }
     if (audioContext.state !== "running") await audioContext.resume();
     return audioContext;
@@ -1389,42 +1534,91 @@
     gain.gain.setValueAtTime(.0001, time);
     gain.gain.exponentialRampToValueAtTime(volume || .035, time + .035);
     gain.gain.exponentialRampToValueAtTime(.0001, time + duration);
-    osc.connect(gain); gain.connect(audioContext.destination);
-    if (audioDelay) gain.connect(audioDelay);
+    osc.connect(gain);
+    if (musicGain) gain.connect(musicGain);
+    else gain.connect(audioContext.destination);
     osc.start(time); osc.stop(time + duration + .04);
   }
   function melodyLoop() {
     if (!musicActive || !audioContext) return;
+    const track = musicThemes[musicTheme] || musicThemes.intro;
     const now = audioContext.currentTime + .04;
-    notes.forEach((note, index) => {
-      const frequency = notes[(noteCursor + index) % notes.length];
-      playNote(frequency, now + index * .52, .49, .025);
-      if (index === 0 || index === 4) playNote(frequency * .5, now + index * .52, 1.9, .006, "triangle");
+    track.notes.forEach((note, index) => {
+      const frequency = track.notes[(noteCursor + index) % track.notes.length];
+      playNote(frequency, now + index * track.beat / 1000, track.beat / 1000 * .94, track.volume, track.wave);
+      if (index === 0 || index === 4) playNote(frequency * track.bass, now + index * track.beat / 1000, track.beat / 1000 * 2.2, .0055, "triangle");
     });
-    noteCursor = (noteCursor + notes.length) % notes.length;
-    musicTimer = window.setTimeout(melodyLoop, notes.length * 520);
+    noteCursor = (noteCursor + track.notes.length) % track.notes.length;
+    musicTimer = window.setTimeout(melodyLoop, track.notes.length * track.beat);
+  }
+  function setMusicTheme(theme) {
+    musicTheme = musicThemes[theme] ? theme : "intro";
+    if (!musicActive || !audioContext || !musicGain) return;
+    window.clearTimeout(musicTimer);
+    const now = audioContext.currentTime;
+    musicGain.gain.cancelScheduledValues(now);
+    musicGain.gain.setValueAtTime(Math.max(.0001, musicGain.gain.value), now);
+    musicGain.gain.linearRampToValueAtTime(.0001, now + .16);
+    musicTimer = window.setTimeout(() => {
+      if (!musicActive || !musicGain || !audioContext) return;
+      const startAt = audioContext.currentTime;
+      musicGain.gain.cancelScheduledValues(startAt);
+      musicGain.gain.setValueAtTime(.0001, startAt);
+      musicGain.gain.linearRampToValueAtTime(.36, startAt + .3);
+      noteCursor = 0;
+      melodyLoop();
+    }, 180);
   }
   async function toggleMusic() {
     const button = document.getElementById("musicToggle");
     if (musicActive) {
       musicActive = false; window.clearTimeout(musicTimer); document.body.classList.remove("music-active");
       button.setAttribute("aria-pressed", "false"); button.setAttribute("aria-label", "Activar música");
+      if (musicGain && audioContext) { const now = audioContext.currentTime; musicGain.gain.cancelScheduledValues(now); musicGain.gain.setValueAtTime(Math.max(.0001, musicGain.gain.value), now); musicGain.gain.linearRampToValueAtTime(.0001, now + .18); }
       if (!effectsActive && audioContext) await audioContext.suspend();
       return;
     }
     try {
-      await armAudio(); musicActive = true; noteCursor = 0; melodyLoop();
+      await armAudio(); musicActive = true; noteCursor = 0;
+      if (musicGain) { const now = audioContext.currentTime; musicGain.gain.cancelScheduledValues(now); musicGain.gain.setValueAtTime(.0001, now); musicGain.gain.linearRampToValueAtTime(.36, now + .28); }
+      melodyLoop();
       document.body.classList.add("music-active"); button.setAttribute("aria-pressed", "true"); button.setAttribute("aria-label", "Apagar música");
     } catch (error) { toastMessage("Este navegador no permite activar la melodía."); }
   }
 
   function initialize() {
     createWorld(); updateProgress(); renderIntro();
+    try { voiceEnabled = localStorage.getItem(settings.voices) === "on"; } catch (error) { voiceEnabled = false; }
+    updateVoiceButton();
     document.getElementById("snowToggle").addEventListener("click", toggleSnow);
     document.getElementById("musicToggle").addEventListener("click", toggleMusic);
     document.getElementById("effectsToggle").addEventListener("click", toggleEffects);
+    document.getElementById("voiceToggle").addEventListener("click", toggleVoice);
+    document.getElementById("mapToggle").addEventListener("click", openMissionMap);
+    document.getElementById("transitionSkip").addEventListener("click", () => { if (transitionDone) transitionDone(); });
     nextButton.addEventListener("click", advanceDialogue);
     document.getElementById("brandLink").addEventListener("click", (event) => { event.preventDefault(); showIntro(); });
+    const shell = document.getElementById("gameShell");
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      let pointerFrame = 0;
+      shell.addEventListener("pointermove", (event) => {
+        if (event.pointerType === "touch" || pointerFrame) return;
+        pointerFrame = window.requestAnimationFrame(() => {
+          pointerFrame = 0;
+          const bounds = shell.getBoundingClientRect();
+          const x = ((event.clientX - bounds.left) / bounds.width - .5) * 14;
+          const y = ((event.clientY - bounds.top) / bounds.height - .5) * 10;
+          shell.style.setProperty("--polar-aurora-x", (-x * .55).toFixed(1) + "px");
+          shell.style.setProperty("--polar-aurora-y", (-y * .55).toFixed(1) + "px");
+          shell.style.setProperty("--polar-tactical-x", (x * .8).toFixed(1) + "px");
+          shell.style.setProperty("--polar-tactical-y", (y * .8).toFixed(1) + "px");
+        });
+      }, { passive: true });
+      shell.addEventListener("pointerleave", () => {
+        shell.style.setProperty("--polar-aurora-x", "0px"); shell.style.setProperty("--polar-aurora-y", "0px");
+        shell.style.setProperty("--polar-tactical-x", "0px"); shell.style.setProperty("--polar-tactical-y", "0px");
+      }, { passive: true });
+    }
   }
   initialize();
 })();
