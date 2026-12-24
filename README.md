@@ -21,7 +21,7 @@ Una aventura navideña jugable desde el navegador, sin instalar nada ni desplaza
 
 ## Personalización
 
-Edita `content.js` para personalizar nombres, deseos, reacciones, las frases de resultado y la carta. Las fotos (`assets/photos/`), videos (`assets/clips/`) y dibujos (`assets/art/`) se desbloquean como recuerdos al ganar misiones; las imágenes se pueden ampliar y los videos se reproducen en esa misma escena. Los recortes transparentes de los agentes están en `assets/agents/`.
+Edita `content.js` para personalizar nombres, deseos, reacciones, las frases de resultado y el texto de `letterParagraphs`. La portada actual está en `assets/art/portada-carta.jpeg`. Las fotos (`assets/photos/`), videos (`assets/clips/`) y dibujos (`assets/art/`) se desbloquean como recuerdos al ganar misiones; las imágenes se pueden ampliar y los videos se reproducen en esa misma escena. Los recortes transparentes de los agentes están en `assets/agents/`.
 
 Los retratos pixel art de Fade y Chamber se incluyeron a partir de las imágenes suministradas para esta página. El crédito a 9NATTAN aparece en la banda de conversación. La captura del chat se usó solo como referencia privada del tono y no forma parte del sitio.
 
